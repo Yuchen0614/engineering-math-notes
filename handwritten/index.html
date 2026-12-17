@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程數學 課堂筆記</title>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$','$']], displayMath: [['$$','$$']]},
+  options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code']},
+  chtml: {scale: 1.04}
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  :root{
+    --ink:#1e2530; --muted:#6b7280; --line:#e5e7eb; --paper:#ffffff;
+    --bg:#f5f6f8; --accent:#2b5d8c; --blue:#1d5fa8; --red:#c0392b; --yellow:#b8860b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    font-size:16.5px; line-height:1.85;
+  }
+  .layout{display:flex; align-items:flex-start; gap:28px; max-width:1240px; margin:0 auto; padding:28px 20px 80px;}
+  /* TOC */
+  nav.toc{
+    flex:0 0 250px; position:sticky; top:24px; max-height:calc(100vh - 48px); overflow-y:auto;
+    background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px 16px;
+    box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  nav.toc h1{font-size:15px; letter-spacing:.14em; margin:0 0 10px; color:var(--muted); font-weight:600;}
+  nav.toc ol{list-style:none; margin:0; padding:0;}
+  nav.toc li{margin:0;}
+  nav.toc a{
+    display:flex; gap:8px; align-items:baseline; padding:5px 6px; border-radius:7px;
+    color:var(--ink); text-decoration:none; font-size:13.5px; line-height:1.45;
+  }
+  nav.toc a:hover{background:#eef2f7; color:var(--accent);}
+  .toc-p{flex:0 0 42px; font-variant-numeric:tabular-nums; color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.02em;}
+  /* main */
+  main{flex:1 1 auto; min-width:0; max-width:880px;}
+  .doc-title{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:26px 34px; margin-bottom:22px; box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  .doc-title h1{margin:0; font-size:27px; letter-spacing:.08em; font-weight:700;}
+  .doc-title .sub{margin-top:6px; color:var(--muted); font-size:13.5px; letter-spacing:.06em;}
+  section.page{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:26px 34px 30px; margin-bottom:22px; box-shadow:0 2px 10px rgba(0,0,0,.04);
+    scroll-margin-top:20px;
+  }
+  .page-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:16px;}
+  .pnum{
+    flex:0 0 auto; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:#fff;
+    background:var(--ink); padding:3px 10px; border-radius:999px; position:relative; top:-3px;
+  }
+  .page-head h2{margin:0; font-size:20px; font-weight:700; letter-spacing:.02em; line-height:1.4;}
+  .page-body ul{margin:6px 0 10px; padding-left:1.35em;}
+  .page-body ul ul{padding-left:1.25em; margin:2px 0;}
+  .page-body li{margin:4px 0;}
+  .page-body li::marker{color:#94a3b8;}
+  .page-body p.plain{margin:8px 0;}
+  h3{font-size:16.5px; margin:20px 0 8px; padding-left:10px; border-left:4px solid var(--accent); line-height:1.5;}
+  hr{border:none; border-top:1px dashed #cbd5e1; margin:18px 0;}
+  .math-block{margin:10px 0; overflow-x:auto; overflow-y:hidden; padding:2px 0;}
+  mjx-container[display="true"]{margin:.55em 0 !important;}
+  .c-blue{color:var(--blue); font-weight:600;}
+  .c-red{color:var(--red); font-weight:600;}
+  .c-yellow{color:var(--yellow); font-weight:600;}
+  strong{font-weight:700;}
+  ::selection{background:#fde68a;}
+  @media (max-width: 900px){
+    .layout{flex-direction:column; padding:16px 12px 60px;}
+    nav.toc{position:static; flex:none; width:100%; max-height:none;}
+    section.page,.doc-title{padding:20px 18px 24px;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <h1>工程數學 課堂筆記</h1>
+    <ol>
+<li><a href="#p1"><span class="toc-p">P.1</span>Complex number 複數</a></li>
+<li><a href="#p2"><span class="toc-p">P.2</span>Polar form of complex numbers 複數的極座標表示</a></li>
+<li><a href="#p3"><span class="toc-p">P.3</span>Multiplication &amp; division in polar form</a></li>
+<li><a href="#p4"><span class="toc-p">P.4</span>複數函數</a></li>
+<li><a href="#p5"><span class="toc-p">P.5</span>Inner Product（內積）</a></li>
+<li><a href="#p6"><span class="toc-p">P.6</span>（無大標題）</a></li>
+<li><a href="#p7"><span class="toc-p">P.7</span>Gradients of scalar field（藍字；下方紅字：梯度）</a></li>
+<li><a href="#p8"><span class="toc-p">P.8</span>divergence of a vector field（藍字；下方紅字：散度）</a></li>
+<li><a href="#p9"><span class="toc-p">P.9</span>e.g　curl of a vector function</a></li>
+<li><a href="#p10"><span class="toc-p">P.10</span>§ 向量積分與定理</a></li>
+<li><a href="#p11"><span class="toc-p">P.11</span>Green Theorem 格林定理</a></li>
+<li><a href="#p12"><span class="toc-p">P.12</span>（無大標題）</a></li>
+<li><a href="#p13"><span class="toc-p">P.13</span>球座標單位向量 $\hat{\theta}$</a></li>
+<li><a href="#p14"><span class="toc-p">P.14</span>Triple intergral (Divergence thevrem of Gauss)</a></li>
+<li><a href="#p15"><span class="toc-p">P.15</span>Stoke&#x27;s Theorem</a></li>
+<li><a href="#p16"><span class="toc-p">P.16</span>Chapter 7. 矩陣, 行列式</a></li>
+<li><a href="#p17"><span class="toc-p">P.17</span>（左上）矩陣相乘例題、轉置（transposition）的規則、對稱／對角／三角矩陣</a></li>
+<li><a href="#p18"><span class="toc-p">P.18</span>e.g（解聯立方程式、擴張矩陣、高斯消去）；電路示例與矩陣消去求解</a></li>
+<li><a href="#p19"><span class="toc-p">P.19</span>增廣矩陣消去法示例（無限多組解／無解）與解的個數判別</a></li>
+<li><a href="#p20"><span class="toc-p">P.20</span>linear independent / Rank of matrix（線性獨立、秩）</a></li>
+<li><a href="#p21"><span class="toc-p">P.21</span>線性系統的解的存在與唯一</a></li>
+<li><a href="#p22"><span class="toc-p">P.22</span>克萊姆公式</a></li>
+<li><a href="#p23"><span class="toc-p">P.23</span>求反矩陣</a></li>
+<li><a href="#p24"><span class="toc-p">P.24</span>微分方程 — 一階常微分</a></li>
+<li><a href="#p25"><span class="toc-p">P.25</span>積分因子（integrating factor）</a></li>
+<li><a href="#p26"><span class="toc-p">P.26</span>The Matrix Eigenvalue problem（矩陣特徵值）</a></li>
+<li><a href="#p27"><span class="toc-p">P.27</span>（本頁無大標題，延續 Matrix Eigenvalue problem）</a></li>
+<li><a href="#p28"><span class="toc-p">P.28</span>（本頁無大標題，上半為 Matrix diagonalization 例題、下半為 一、線性微分方程）</a></li>
+<li><a href="#p29"><span class="toc-p">P.29</span>（本頁無大標題，線性微分方程之公式與例題）</a></li>
+<li><a href="#p30"><span class="toc-p">P.30</span>（本頁無大標題：Bernoulli 型降階 + 二階線性微分方程）</a></li>
+<li><a href="#p31"><span class="toc-p">P.31</span>初值問題：通解</a></li>
+<li><a href="#p32"><span class="toc-p">P.32</span>降階法（Reduction of order）與 Homogeneous Linear ODE</a></li>
+<li><a href="#p33"><span class="toc-p">P.33</span>常係數齊次線性 ODE（重根、共軛複數根、微分算子）</a></li>
+<li><a href="#p34"><span class="toc-p">P.34</span>等維線性 ODE（Euler 方程式）與 $x^2y&#x27;&#x27;+axy&#x27;+by=0$</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="doc-title">
+      <h1>工程數學 課堂筆記</h1>
+      <div class="sub">P.1 – P.34 ・ 原文逐頁整理</div>
+    </div>
+<section class="page" id="p1">
+  <header class="page-head"><span class="pnum">P.1</span><h2>Complex number 複數<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>Complex number
+</li><li><span class="c-blue">（藍字）</span>複數
+</li><li><span class="c-red">（紅字）</span>$i = \sqrt{-1}$
+</li><li><span class="c-red">（紅字）</span>若 $x = 0$, $z = iy$, 稱為「純虛數」（黃色波浪底線，黃色箭頭由「純虛數」指向 $Im(z)$）
+</li><li><span class="c-yellow">（黃字）</span>Imaginary
+</li><li><span class="c-yellow">（黃字）</span>$Im(z)$ ； $Re(z)$（$Re(z)$ 下方黃字：實部）
+</li><li>e.g $z_1 = 8 + 3i$, $z_2 = 9 - 2i$ 求：$Re(z_1)$, $Im(z_1)$
+<br>$z_1 + z_2$, $z_1 \cdot z_2$
+</li><li>$Re(z_1) = 8$, $Im(z_1) = 3$
+</li><li>$z_1 + z_2 = 17 + i$
+</li><li>$z_1 \cdot z_2 = 72 + 6 + 27i - 16i$
+<br>$= 78 + 11i$
+</ul>
+<h3><span class="c-red">（紅字）</span>除法：有理化</h3>
+<ul class="lvl1"><li>
+$z_1 = x_1 + iy_1$, $z_2 = x_2 + iy_2$
+</li><li>$z = \dfrac{z_2}{z_1} = \dfrac{x_2 + iy_2}{x_1 + iy_1} = \dfrac{(x_2 + iy_2)(x_1 - iy_1)}{(x_1 + iy_1)(x_1 - iy_1)} = \dfrac{(x_2 + iy_2)(x_1 - iy_1)}{x_1^2 + y_1^2}$
+</li><li>e.g $z_1 = 8 + 3i$, $z_2 = 9 - 2i$ 求 $\dfrac{z_1}{z_2}$
+</li><li>$\dfrac{8 + 3i}{9 - 2i} = \dfrac{(8 + 3i)(9 + 2i)}{81 + 4} = \dfrac{72 - 6 + 16i + 27i}{85} = \dfrac{66 + 43i}{85}$
+</ul>
+<h3><span class="c-blue">（藍字）</span>Complex conjugate numbers （共軛複數）</h3>
+<ul class="lvl1"><li>
+<span class="c-red">（紅字）</span>$z = x + iy$
+</li><li><span class="c-red">（紅字）</span>$\bar{z} = x - iy$
+</li><li>e.g $z_1 = 4 + 3i$, $z_2 = 2 + 5i$
+</li><li>證 $Im(z_1) = \dfrac{1}{2i}(z_1 - \bar{z}_1)$
+</li><li>$z_1 = 4 + 3i$
+</li><li>$\bar{z}_1 = 4 - 3i$
+</li><li>$z_1 - \bar{z}_1 = 6i$
+</li><li>$\dfrac{6i}{2i} = 3$
+</li><li>又 $Im(z_1) = 3$ $\therefore$ $Im(z_1) = \left(\dfrac{z_1 - \bar{z}_1}{2i}\right)$
+</li></ul>
+<p class="plain">（紅色虛線框，右側）<span class="c-red">（紅字）</span></p>
+<ul class="lvl1"><li>
+$\overline{(z_1 + z_2)} = \bar{z}_1 + \bar{z}_2$
+</li><li>$(\bar{z}_1 - \bar{z}_2) = \bar{z}_1 - \bar{z}_2$
+</li><li>$\overline{z_1 z_2} = \bar{z}_1 \cdot \bar{z}_2$
+</li><li>$\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\bar{z}_1}{\bar{z}_2}$
+</li></ul>
+<p class="plain">（框內右側黃字）H.W / （黃字，直寫）證明 ←（黃色箭頭指向第二式）</p>
+<ul class="lvl1"><li>
+（頁面右上方紅色虛線框內，紅字）
+<ul class="lvl2"><li>
+Commutation ：交換率
+</li><li>Associative law ：結合率
+</li><li>Distributive law ：分配率
+</li></ul></li></ul>
+  </div>
+</section>
+<section class="page" id="p2">
+  <header class="page-head"><span class="pnum">P.2</span><h2>Polar form of complex numbers 複數的極座標表示<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>Polar form of complex numbers
+</li><li><span class="c-blue">（藍字）</span>複數的極座標表示
+</li><li><span class="c-red">（紅字）</span>以極座標 $r, \theta$ 表示
+</li><li>（黃色虛線框，黃字）補：利用 Euler formula
+</ul>
+<div class="math-block">$$e^{i\theta} = \cos\theta + i\sin\theta$$</div>
+<ul class="lvl1"><li>
+[圖：直角坐標軸（水平軸向右有箭頭），原點出發之一線段連到點 $P = x + iy$，線段旁標 $|z| = r$，線段與水平軸夾角標 $\theta$]
+<ul class="lvl2"><li>
+$x = r\cos\theta$
+</li><li>$y = r\sin\theta$
+</li></ul>
+</li><li>$\therefore$ $z = x + iy$ 的極座標
+</li><li>$z = r\cos\theta + i\,r\sin\theta$
+<br>$= r(\cos\theta + i\sin\theta)$
+</li><li>$r$ 以 $|z|$ 表示
+</li><li>（黃色方框）$|z| = r = \sqrt{x^2 + y^2} = \sqrt{z \cdot \bar{z}}$
+</li><li>（右側）$\theta$ 為 $z$ 的 argument ，以 $\arg z$ 表示
+<ul class="lvl2"><li>
+<span class="c-red">（紅字）</span>(輻角)
+</li></ul>
+</li><li>$\therefore \theta = \arg z$ , $\tan\theta = \dfrac{y}{x}$
+</li><li><span class="c-red">（紅字）</span>$\theta$ 單位 (rad)
+</li><li><span class="c-red">（紅字）</span>當 $z \neq 0$, $\because$ $\sin\theta$ &amp; $\cos\theta$ 的週期為 $2\pi$
+<br>$\therefore$ $2\pi$ 範圍中 $\theta$ 的 principal value（主值）
+<br><span class="c-red">（紅字）</span>以 $\mathrm{Arg}\,z$ 表示
+<ul class="lvl2"><li>
+（黃字，箭頭往上指向上式）要大寫，$-\pi &lt; \mathrm{Arg}\,z \leq \pi$
+</li></ul>
+</li><li>[圖：以原點為圓心之圓（坐標軸十字交於圓心），圓與四軸交點以黑點標出：右交點標 $z_1$，左交點標 $z_2$，上交點標 $z_3$，下交點標 $z_4$]
+<ul class="lvl2"><li>
+$z_1 = 1$ $\mathrm{Arg}\,z = 0$
+</li><li>$z_2 = -1$ $\mathrm{Arg}\,z = \pi$
+</li><li>$z_3 = i$ $\mathrm{Arg}\,z = \dfrac{\pi}{2}$
+</li><li>$z_4 = -i$ $\mathrm{Arg}\,z = \dfrac{3\pi}{2}$
+</li></ul>
+</li><li>$z \neq 0$ 與主值相同的其他解為
+</li><li>$\arg z = \mathrm{Arg}\,z \pm 2n\pi$
+</li><li>e.g $z = 1 + i$
+<br>求 polar form, $|z|$, $\mathrm{Arg}\,z$, $\arg z$
+</li><li>$|z| = \sqrt{2} = r$
+</li><li>$\dfrac{1}{\sqrt{2}} + \dfrac{1}{\sqrt{2}}i$
+</li><li>$z = \sqrt{2}\left(\dfrac{1}{\sqrt{2}} + \dfrac{1}{\sqrt{2}}i\right)$
+<br>$= \sqrt{2}\left(\cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}\right) = \sqrt{2}\,e^{i\frac{\pi}{4}}$（指數 $i\frac{\pi}{4}$ 為紅字）
+</li><li>（右側）
+<ul class="lvl2"><li>
+$\mathrm{Arg}\,z = \dfrac{\pi}{4}$
+</li><li>$\arg z = \dfrac{\pi}{4} \pm 2n\pi$
+</li></ul></li></ul>
+  </div>
+</section>
+<section class="page" id="p3">
+  <header class="page-head"><span class="pnum">P.3</span><h2>Multiplication &amp; division in polar form<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>Multiplication &amp; division in polar form
+<ul class="lvl2"><li>
+（藍字，寫在 Multiplication 下方）(乘)
+</li><li>（藍字，寫在 division 下方）(除)
+</li></ul>
+</li><li>令 $z_1 = r_1(\cos\theta_1 + i\sin\theta_1)$
+<br>$z_2 = r_2(\cos\theta_2 + i\sin\theta_2)$
+</li><li>（黃色框）若 Multiplication
+</ul>
+<div class="math-block">$$z_1 z_2 = r_1 r_2 + r_1(\cos\theta_2 + i\sin\theta_2) + r_2(\cos\theta_1 + i\sin\theta_1) + (\cos\theta_1 + i\sin\theta_1)(\cos\theta_2 + i\sin\theta_2)$$</div>
+<div class="math-block">$$= r_1 r_2$$</div>
+<ul class="lvl1"><li>
+$|z_1 z_2| = r_1 r_2 = |z_1||z_2|$
+</li><li><span class="c-red">（紅字）</span>$\therefore$ $|z_1 z_2| = |z_1||z_2|$
+</li><li>（右側，紅字）若 $z_1 = z_2$
+</ul>
+<div class="math-block">$$z^n = r^n[\cos(n\theta) + i\sin(n\theta)] = r^n e^{in\theta}$$</div>
+<p class="plain">（式末有一小記號）</p>
+<h3>Root（開根號）</h3>
+<ul class="lvl1"><li>
+Root（開根號）
+</li><li>若 $z = w^n$
+</li><li><span class="c-red">（紅字）</span>給一個 $w$ 得一個 $z$
+</li><li><span class="c-red">（紅字）</span>給一個 $z$ 得 $n$ 個 $w$
+</li><li>$n$ 個 $w$ 分佈在半徑 $\sqrt[n]{r}$, 圓心在 $O$ 點
+</li><li>在圓上有 $n$ 個 $w$ 的連線形成 $n$ 邊形
+<ul class="lvl2"><li>
+（箭頭指向下方圖與例子）
+</li></ul>
+</li><li>[圖：坐標軸（水平向右、垂直向上各有箭頭）與圓，圓心在 $O$；圓上三點（右交點 (1) 及左側上下兩點）以黃色線段連成內接三角形]
+</li><li>$\sqrt[3]{1} = (1),\; \left(-\dfrac{1}{2}, \dfrac{i\sqrt{3}}{2}\right),\; \left(-\dfrac{1}{2}, -\dfrac{i\sqrt{3}}{2}\right)$ ； $z \neq 0$
+</li><li>（右側，紅字）$\therefore$ 設 $z = r(\cos\theta + i\sin\theta)$
+<ul class="lvl2"><li>
+$w = R(\cos\phi + i\sin\phi)$
+</li><li>$\Rightarrow w^n = R^n(\cos n\phi + i\sin n\phi)$
+</li><li>$\because z = w^n = R^n(\cos n\phi + i\sin n\phi) = r(\cos\theta + i\sin\theta)$
+</li><li>又 $n\phi = \theta + 2\pi k$ （$k = 1, 2 \cdots$）
+</li><li>$\Rightarrow \phi = \dfrac{\theta}{n} + \dfrac{2\pi k}{n}$
+</li><li>；$z \neq 0$
+</li><li>$\sqrt[n]{z} = \sqrt[n]{r}\left(\cos\dfrac{\theta + 2\pi k}{n} + i\sin\dfrac{\theta + 2\pi k}{n}\right)$
+</li><li>$k = 0, 1, 2 \cdots (n-1)$
+</li></ul>
+</li><li>[圖：坐標軸與圓，圓上四點（右 1、左 $-1$、上 $i$、下 $-i$）以黃色線段連成內接四邊形] 旁標 $\sqrt[4]{1}$
+</li><li>[圖：坐標軸與圓（略小），圓上五點以黃色線段連成內接五邊形]
+<ul class="lvl2"><li>
+旁標：（黑字）$\sqrt[5]{1} = ([無法辨認])\,\dfrac{2\pi k}{5} + i\sin\dfrac{2\pi k}{5}$（括號內字跡似 cos）
+</li></ul></li></ul>
+  </div>
+</section>
+<section class="page" id="p4">
+  <header class="page-head"><span class="pnum">P.4</span><h2>複數函數<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>複數函數
+</li><li><span class="c-red">（紅字）</span>(1) $f$ 為定義在 $S$ 的函數
+</li><li><span class="c-red">（紅字）</span>每個對應一個 $w$
+</li><li>$w = f(z)$
+</li><li>$z$ 為 complex variable（旁註：變數）
+</li><li>$w$ 為在 $z$ 的值（「值」下有底線）
+</li><li>$w = u + iv$
+</li><li>$u = u(x, y)$
+</li><li>$v = v(x, y)$
+</li><li>$W(x, y) = u(x, y) + i\,v(x, y)$
+</ul>
+<h3>（右側）例題</h3>
+<ul class="lvl1"><li>
+e.g $w = f(z) = z^2 + 3z$, 求 $u$ &amp; $v$ 和 $f$ 在 $z = 1 + 3i$ 之值
+</li><li>$z = 1 + 3i$
+</li><li>$w = u + iv = (x + yi)^2 + 3(x + yi)$
+<br>$= x^2 - y^2 + 2ixy + 3x + 3yi$
+<br>$= x^2 - y^2 + 3x + i(2xy + 3y)$
+</li><li>$u = (x^2 - y^2 + 3x)$
+</li><li>$v = (2xy + 3y)$
+</li><li>$f(1 + 3i) = (1 + 3i)^2 + 3(1 + 3i)$
+</li><li><span class="c-yellow">（黃字）</span>$= 1 - 9 + 9 + i(6 + 9)$
+</li><li><span class="c-yellow">（黃字）</span>$= 1 + 15i$
+</ul>
+<h3><span class="c-blue">（藍字）</span>向量</h3>
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>向量
+</li><li>Vector ：具方向 &amp; 大小
+</li><li>[圖：一條線段，左端點標「起點」，右端點標「終點」；線段上方有雙向箭頭並標 $x$（或為 $\vec{x}$）]
+</li><li><span class="c-yellow">（黃字）</span>$(x, y, z)$ 卡式座標
+</li><li><span class="c-yellow">（黃字）</span>$(a, b, c)$
+<ul class="lvl2"><li>
+（黃色箭頭）$a \downarrow\downarrow x_2 - x_1$
+</li><li>（黃色箭頭）$b \searrow\, y_2 - y_1$
+</li></ul>
+</li><li>向量有大小無方向（「無」下有波浪底線；最前方有箭號記號）
+</li><li>向量相加：若 $\vec{a} = [a_1, a_2, a_3]$
+<br>$\vec{b} = [b_1, b_2, b_3]$
+</li><li>$\vec{a} + \vec{b} = \vec{b} + \vec{a}$
+</ul>
+<h3>（右側）例題</h3>
+<ul class="lvl1"><li>
+e.g: $P(4, 4, 2)$, $Q(6, -1, 2)$
+</li><li>求 $\overrightarrow{PQ}$
+</li><li>$\overrightarrow{PQ} = (2, -1, 0) = \sqrt{5}$
+</li><li>將數與向量相乘有分配率
+</li><li>e.g: $\vec{a} = [4, 4, 1]$, $\vec{b} = [2, 5, \tfrac{1}{2}]$
+</li><li>$\vec{a} + \vec{b} = [6, 5, \tfrac{9}{2}]$
+</li><li>單位向量大小為 1, 有特定方向 $\langle \hat{i}, \hat{j}, \hat{k} \rangle$
+</li><li>$\vec{OP} = x\hat{i} + y\hat{j} + z\hat{k}$
+</ul>
+<h3>（右側）例題</h3>
+<ul class="lvl1"><li>
+e.g, $\vec{a} = 4\hat{i} + \hat{j} + \hat{k}$
+<br>$\vec{b} = 2\hat{i} - 5\hat{j} + \tfrac{1}{3}\hat{k}$
+</li><li>$\vec{a} + \vec{b} = 6\hat{i} - 5\hat{j} + \tfrac{4}{3}\hat{k}$
+<br>$= [6, -5, \tfrac{4}{3}]$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p5">
+  <header class="page-head"><span class="pnum">P.5</span><h2>Inner Product（內積）<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>Inner Product（內積）
+</li><li>定義：$\vec{a}$, $\vec{b}$ 內積 $\vec{a}\cdot\vec{b} = |\vec{a}||\vec{b}|\cos\theta$
+</li><li>$\vec{a}\cdot\vec{b} = [a_1, a_2, a_3]\cdot[b_1, b_2, b_3]$
+</li><li>$\therefore (a_1 b_1, a_2 b_2, a_3 b_3) = a_1 b_1 + a_2 b_2 + a_3 b_3$
+</li><li>$\vec{a}\cdot\vec{b} = 0$ 表示正交(垂直)
+</li><li>$\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}$ , $|\vec{a}|, |\vec{b}| \neq 0$
+</ul>
+<h3>（右側）例題</h3>
+<ul class="lvl1"><li>
+e.g $\vec{a} = [1, 2, 0]$, $\vec{b} = [3, -2, 1]$
+</li><li>$\vec{a}\cdot\vec{b} = 3 - 4 + 0 = -1$
+</li><li>$|\vec{a}| = \sqrt{5}$
+</li><li>$|\vec{b}| = \sqrt{14}$
+</li><li><span class="c-yellow">（黃字）</span>內積亦滿足分配律
+</li><li><span class="c-yellow">（黃字）</span>若一向量 $\vec{b} = |\vec{a}|\cos\theta$
+</li><li><span class="c-yellow">（黃字）</span>則稱 $\vec{p}$ 為 $\vec{a}$ 在 $\vec{b}$ 上之投影
+<ul class="lvl2"><li>
+（黃字，箭頭向上指向 $\vec{b}$）單位向量
+</ul></ul>
+<h3><span class="c-blue">（藍字）</span>外積 Cross</h3>
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>外積 Cross
+</li><li>定義：$\vec{v}$ 為一向量，$\vec{a}, \vec{b}$ 為另外向量
+</li><li>若 $\vec{v} = \vec{a}\times\vec{b}$，則 $\vec{v}$ 為 $\vec{a}$ 與 $\vec{b}$ 之外積
+</li><li>$|\vec{v}| = |\vec{a}\times\vec{b}| = |\vec{a}||\vec{b}|\sin\theta$
+</li><li><span class="c-yellow">（黃字）</span>方向為 $\vec{a}$ &amp; $\vec{b}$ 形成之平面
+</li><li><span class="c-yellow">（黃字）</span>$\vec{v} = \vec{a}\times\vec{b}$
+</li><li>$\vec{v} = \vec{a}\times\vec{b} = \begin{vmatrix} \hat{i} &amp; \hat{j} &amp; \hat{k} \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix}$
+<br>$= \hat{i}\begin{vmatrix} a_2 &amp; a_3 \\ b_2 &amp; b_3 \end{vmatrix} - \hat{j}\begin{vmatrix} a_1 &amp; a_3 \\ b_1 &amp; b_3 \end{vmatrix} + \hat{k}\begin{vmatrix} a_1 &amp; a_2 \\ b_1 &amp; b_2 \end{vmatrix}$
+<br>$= (a_2 b_3 - a_3 b_2)\hat{i} - \cdots\cdots = v_1\hat{i} + v_2\hat{j} + v_3\hat{k}$
+</li><li><span class="c-red">（紅字）</span>外積具有方向性 $\hat{i}\times\hat{j} = -\hat{j}\times\hat{i}$
+</ul>
+<h3>（右側）例題</h3>
+<ul class="lvl1"><li>
+e.g $\vec{a} = [1, 1, 0]$, $\vec{b} = [3, 2, 0]$
+</li><li>求 $\vec{v} = \vec{a}\times\vec{b}$
+</li><li>$\begin{vmatrix} \hat{i} &amp; \hat{j} &amp; \hat{k} \\ 1 &amp; 1 &amp; 0 \\ 3 &amp; 2 &amp; 0 \end{vmatrix} = 0\hat{i} + 0\hat{j} - 3\hat{k}$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p6">
+  <header class="page-head"><span class="pnum">P.6</span><h2>（無大標題）</h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+$\vec{a}\cdot(\vec{b}\times\vec{c})=$
+</li><li><span class="c-yellow">（黃字）</span>一個由 $\vec{a},\vec{b},\vec{c}$ 形成的平行四面體的體積
+</li><li>（右上紅字）若向量函數可微分 $\Rightarrow$ 極限存在
+</li><li><span class="c-red">（紅字）</span>$\therefore \vec{v}(\ell)=\lim_{\Delta\ell\to 0}\dfrac{\vec{v}(\ell+\Delta\ell)-\vec{v}(\ell)}{\Delta\ell}$
+</li><li><span class="c-red">（紅字）</span>稱 $\vec{v}\,'(\ell)$ 為 $\vec{v}(\ell)$ 之導數
+</li><li><span class="c-red">（紅字）</span>[圖：直角三角形，斜邊標 $\vec{v}(\ell+\Delta\ell)$，底邊標 $v(\ell)$，右側弧線旁標 $\vec{v}\,'(\ell)$]
+</ul>
+<h3><span class="c-blue">（藍字）</span>向量微分</h3>
+<ul class="lvl1"><li>
+若 $\vec{v}=\vec{v}(P)=[\,v_1(P_1),\vec{v}_2(P_2),\vec{v}_3(P_3)\,]$
+</li><li>一無窮數列 $a_n\ (n:1,2,3\cdots)$
+</li><li>若 $\lim_{n\to\infty}|a_n-a|=0\Rightarrow \lim_{n\to\infty}a_n=a$
+<ul class="lvl2"><li>
+（黃色波浪線標示）
+</li><li><span class="c-yellow">（黃字）</span>收斂
+</li></ul>
+</li><li><span class="c-yellow">（黃字）</span>$\lim_{\ell\to\ell_0}|v(\ell)-\ell|=0\Rightarrow \lim_{\ell\to 0}v(\ell)=\lambda$
+</li><li><span class="c-yellow">（黃字）</span>$\therefore \lim_{\ell\to\ell_0}v(\ell)=v(\ell_0)\Rightarrow$ 連續
+</ul>
+<h3><span class="c-blue">（藍字）</span>向量偏微分</h3>
+<ul class="lvl1"><li>
+$\vec{v}=[\,v_1,v_2,v_3\,]=v_1\hat{i}+v_2\hat{j}+v_3\hat{k}$
+</li><li>$\dfrac{\partial\vec{v}}{\partial lim}=\dfrac{\partial v_1}{\partial lim}\hat{i}+\dfrac{\partial v_2}{\partial lim}\hat{j}+\dfrac{\partial v_3}{\partial lim}\hat{k}$
+</li><li>[圖：三維座標，$z$ 軸向上、$y$ 軸向右、$x$ 軸向左下；一曲線標 $l$；曲線上取點 $P(x,y,z)$；自原點連向該點的紅色向量標 $\vec{r}(x,y,z)$]
+</li><li>$\vec{r}(\ell)=[\,x,y,z\,]$
+</li><li>$\therefore$ 一曲線的切線
+</li><li>$\vec{r}\,'(\ell)=\lim_{\Delta\ell\to 0}\dfrac{\vec{r}(\ell+\Delta\ell)-r(\ell)}{\Delta\ell}$
+</li><li>曲線長度：$\ell=\displaystyle\int_a^b\sqrt{\vec{r}\cdot\vec{r}}\;d\ell$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p7">
+  <header class="page-head"><span class="pnum">P.7</span><h2>Gradients of scalar field（藍字；下方紅字：梯度）</h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-yellow">（黃字）</span>The setting is that we are given a scalar function $f(x,y,z)$ that is defined and differentiable in a domain in 3-space with cartesian coordinates $x,y,z$. we denote the gradient of that function
+</li><li>（右欄黃字）by grad $f$ or $\vec{\nabla}f$
+</li><li><span class="c-yellow">（黃字）</span>The gradient of $f(x,y,z)$
+</li><li><span class="c-yellow">（黃字）</span>$\mathrm{grad}\,f=\vec{\nabla}f=\left[\dfrac{\partial f(x,y,z)}{\partial x},\ \dfrac{\partial f(x,y,z)}{\partial y},\ \dfrac{\partial f(x,y,z)}{\partial z}\right]$
+</li><li><span class="c-yellow">（黃字）</span>$=\dfrac{\partial f(x,y,z)}{\partial x}\hat{i}+\dfrac{\partial f(x,y,z)}{\partial y}\hat{j}+\dfrac{\partial f(x,y,z)}{\partial z}\hat{k}$
+</li><li><span class="c-yellow">（黃字）</span>$\vec{\nabla}=\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}$
+</ul>
+<h3><span class="c-blue">（藍字）</span>Directional Derivative</h3>
+<ul class="lvl1"><li>
+$D_a f$ or $\dfrac{df}{ds}\ \Leftarrow$ 代表一個 $f(x,y,z)$ 函數
+</li><li>在向量 $\vec{a}$ 的方向上的一個點 $P$ 的表示
+</li><li>$\Rightarrow D_a f=\dfrac{df}{ds}=\lim_{s\to 0}\dfrac{f(a)-f(p)}{s}$
+</li><li>$\Rightarrow D_a f=\dfrac{df}{ds}=\vec{a}\cdot \mathrm{grad}\,f$
+<ul class="lvl2"><li>
+（紅字箭頭註記）$\vec{a}$ 為單位向量
+</ul></ul>
+<h3>（虛線框內）定理 gradient as surface Normal vector（藍字，底線；下方紅字：法向量）</h3>
+<ul class="lvl1"><li>
+<span class="c-yellow">（黃字）</span>Let $f(x,y,z)$ be a differentiable scalar in space $\Rightarrow f(x,y,z)=C$, $C$ is constant represent a surface $S$. Then if the gradient of $f(x,y,z)$ at point $p$ of $S$ is the Zero vector, it is a normal vector of $S$ at $P$
+</ul>
+<h3>eg</h3>
+<ul class="lvl1"><li>
+$f(x,y,z)=2x^2+3y^2+z^2$
+</li><li>$P(2,1,3)$ at $\vec{a}=[1,0,-2]$ 方向
+</li><li>$\mathrm{grad}\,f=\dfrac{\partial f(x,y,z)}{\partial x}\hat{i}+\dfrac{\partial f(x,y,z)}{\partial y}\hat{j}+\dfrac{\partial f(x,y,z)}{\partial z}\hat{k}$
+</li><li>$=[4x,\ 6y,\ 2z]$
+</li><li>$\vec{\nabla}f(P)=(8,6,6)$
+</li><li>$|\vec{a}|=\sqrt{5}$
+</li><li>$\therefore D_a f=\dfrac{[1,0,-2]}{\sqrt{5}}\cdot[8,6,6]=\dfrac{1}{\sqrt{5}}(8+0-12)=\dfrac{-4}{\sqrt{5}}$
+</ul>
+<h3>e.g</h3>
+<ul class="lvl1"><li>
+Find a unit vector $\hat{n}$ of the cone（紅字：錐體）of revolution $z^2=4(x^2+y^2)$ at $P(1,0,2)$
+</li><li>$\vec{u}=\dfrac{[8,0,-4]}{|\mathrm{grad}\,f(P)|}=\left[\dfrac{2}{\sqrt{5}},\ 0,\ \dfrac{-1}{\sqrt{5}}\right]$
+</li><li>$f=0,\ f(x,y,z)=4(x^2+y^2)-z^2$
+</li><li>$\mathrm{grad}\,f=[8x,\ 8y,\ -2z]$
+</li><li>$\mathrm{grad}\,f(P)=[8,\ 0,\ -4]$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p8">
+  <header class="page-head"><span class="pnum">P.8</span><h2>divergence of a vector field（藍字；下方紅字：散度）</h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-yellow">（黃字）</span>$\vec{v}(x,y,z)\Rightarrow \vec{v}=\left[v_1(x,y,z),\ v_2(x,y,z),\ v_3(x,y,z)\right]=\left[v_1(x,y,z)\hat{i}+v_2(x,y,z)\hat{j}+v_3(x,y,z)\hat{k}\right]$
+</li><li><span class="c-yellow">（黃字）</span>$\mathrm{div}\,\vec{v}=\dfrac{\partial v_1(x,y,z)}{\partial x}+\dfrac{\partial v_2(x,y,z)}{\partial y}+\dfrac{\partial v_3(x,y,z)}{\partial z}$
+</li><li><span class="c-yellow">（黃字）</span>$\Rightarrow \mathrm{div}\,\vec{v}=\vec{\nabla}\cdot\vec{v}=\left[\dfrac{\partial}{\partial x},\dfrac{\partial}{\partial y},\dfrac{\partial}{\partial z}\right]\cdot\left[v_1(x,y,z),v_2(x,y,z),v_3(x,y,z)\right]$
+</li><li><span class="c-yellow">（黃字）</span>$=\left(\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}\right)\cdot\left(v_1(x,y,z)\hat{i}+v_2(x,y,z)\hat{j}+v_3(x,y,z)\hat{k}\right)=$ ○（此處畫一圓圈，並以一條黃色長箭頭指回上面 $\mathrm{div}\,\vec{v}$ 的式子）
+</li><li><span class="c-red">（紅字）</span>$\vec{\nabla}=\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}$
+</li><li><span class="c-red">（紅字）</span>$\nabla^2=$ Laplacian operator
+<ul class="lvl2"><li>
+<span class="c-red">（紅字）</span>拉普拉斯操作子
+</li></ul>
+</li><li><span class="c-yellow">（黃字）</span>若 $\vec{v}=\mathrm{grad}\,f$
+</li><li><span class="c-yellow">（黃字）</span>$=\left[\dfrac{\partial f}{\partial x},\dfrac{\partial f}{\partial y},\dfrac{\partial f}{\partial z}\right]$
+</li><li><span class="c-yellow">（黃字）</span>$=\dfrac{\partial f}{\partial x}\hat{i}+\dfrac{\partial f}{\partial y}\hat{j}+\dfrac{\partial f}{\partial z}\hat{k}$
+</li><li><span class="c-yellow">（黃字）</span>$\mathrm{div}\,\vec{v}=\mathrm{div}(\mathrm{grad}\,f)=\left(\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}\right)\cdot\left(\dfrac{\partial f}{\partial x}\hat{i}+\dfrac{\partial f}{\partial y}\hat{j}+\dfrac{\partial f}{\partial z}\hat{k}\right)$
+</li><li><span class="c-yellow">（黃字）</span>$=\dfrac{\partial^2 f}{\partial x^2}+\dfrac{\partial^2 f}{\partial y^2}+\dfrac{\partial^2 f}{\partial z^2}=\nabla^2 f$
+</li><li><span class="c-yellow">（黃字）</span>the divergence of the gradient is the Laplacian
+</ul>
+<h3><span class="c-yellow">（黃字）</span>curl of a vector field（curl 下方紅字：旋度）</h3>
+<ul class="lvl1"><li>
+<span class="c-yellow">（黃字）</span>$\vec{v}(x,y,z)=\left[v_1(x,y,z),v_2(x,y,z),v_3(x,y,z)\right]$
+</li><li><span class="c-yellow">（黃字）</span>$=v_1(x,y,z)\hat{i}+v_2(x,y,z)\hat{j}+v_3(x,y,z)\hat{k}$
+</li><li><span class="c-yellow">（黃字）</span>$\mathrm{curl}\,\vec{v}=\vec{\nabla}\times\vec{v}=\left(\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}\right)\times\left[v_1(x,y,z)\hat{i}+v_2(x,y,z)\hat{j}+v_3(x,y,z)\hat{k}\right]$
+</li><li><span class="c-yellow">（黃字）</span>$=\begin{vmatrix}\hat{i}&amp;\hat{j}&amp;\hat{k}\\[4pt]\dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\[4pt]v_1(x,y,z)&amp;v_2(x,y,z)&amp;v_3(x,y,z)\end{vmatrix}=\bigcirc\,\hat{i}-\bigcirc\,\hat{j}+\bigcirc\,\hat{k}$（圓圈代表未寫出的式子）
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p9">
+  <header class="page-head"><span class="pnum">P.9</span><h2>e.g　curl of a vector function</h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+let $\vec{v}=[\,yz,\ 3zx,\ z\,]=yz\,\hat{i}+3zx\,\hat{j}+z\,\hat{k}$
+</li><li>$\mathrm{curl}\,\vec{v}=\left(\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}\right)\times\left(yz\,\hat{i}+3zx\,\hat{j}+z\,\hat{k}\right)$
+</li><li>$=\begin{vmatrix}\hat{i}&amp;\hat{j}&amp;\hat{k}\\[4pt]\dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\[4pt]yz&amp;3zx&amp;z\end{vmatrix}=(0-3x)\hat{i}-(0-y)\hat{j}+(3z-z)\hat{k}$
+</li><li>$=-3x\,\hat{i}+y\,\hat{j}+2z\,\hat{k}$
+</ul>
+<h3><span class="c-yellow">（黃字）</span>定理：$\mathrm{curl}(\mathrm{grad}\,f)=0\ \Leftarrow$ 如果一個連續可微分的向量函數的梯度則其旋度為 0</h3>
+<ul class="lvl1"><li>
+<span class="c-yellow">（黃字）</span>$\because \mathrm{grad}\,f=\left(\dfrac{\partial f}{\partial x}\hat{i}+\dfrac{\partial f}{\partial y}\hat{j}+\dfrac{\partial f}{\partial z}\hat{k}\right)$ , $\mathrm{curl}(\mathrm{grad}\,f)=\vec{\nabla}\times(\mathrm{grad}\,f)$
+</li><li><span class="c-yellow">（黃字）</span>$=\left(\dfrac{\partial}{\partial x}\hat{i}+\dfrac{\partial}{\partial y}\hat{j}+\dfrac{\partial}{\partial z}\hat{k}\right)\times\left(\dfrac{\partial f}{\partial x}\hat{i}+\dfrac{\partial f}{\partial y}\hat{j}+\dfrac{\partial f}{\partial z}\hat{k}\right)$
+</li><li><span class="c-yellow">（黃字）</span>$\mathrm{curl}(\mathrm{grad}\,f)=\begin{vmatrix}\hat{i}&amp;\hat{j}&amp;\hat{k}\\[4pt]\dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\[4pt]\dfrac{\partial f}{\partial x}&amp;\dfrac{\partial f}{\partial y}&amp;\dfrac{\partial f}{\partial z}\end{vmatrix}=0$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p10">
+  <header class="page-head"><span class="pnum">P.10</span><h2><span class="c-blue">（藍字）</span>§ 向量積分與定理</h2></header>
+  <div class="page-body">
+<ul class="lvl1"><li>
+<span class="c-blue">（藍字）</span>[2.1]
+</li><li><span class="c-blue">（藍字）</span>Line integral　<span class="c-yellow">（黃字）</span>( 與路徑無關，跟起、終點有關
+</li><li><span class="c-yellow">（黃字）</span>$\displaystyle\int_a^b f(x)\,dx$
+</li><li>[圖：三維座標軸，原點 $O$，$x$ 軸向左下、$y$ 軸向右、$z$ 軸向上]
+</li><li><span class="c-red">（紅字）</span>① 若 $\vec{F}=\mathrm{grad}\,f$，其中 $f$ 為任意函數
+</li><li><span class="c-red">（紅字）</span>② 若在一封閉曲線中 $\oint_C \vec{F}\cdot d\vec{r}=0$
+</li><li><span class="c-red">（紅字）</span>③ 若 $\vec{F}$ 向量函數，其旋度為 $0\Rightarrow \vec{\nabla}\times\vec{F}=0$
+</li><li>[圖：一條黑色曲線通過點 $a$ 與點 $b$；紅色封閉路徑由兩段組成：上方一段標 $C_1$（$a$ 到 $b$），下方一段標 $C_2$（$b$ 回到 $a$）；紅色標 $C$ 以箭頭指向黑色曲線 $a$ 到 $b$ 的段落]
+</li><li>[圖：一封閉橢圓形迴路，線上標點 $A$ 與點 $B$，另有紅字 $C$ 與紅色勾號；圖下方<span class="c-yellow">（黃字）</span>close Loop]
+</ul>
+<h3><span class="c-yellow">（黃字）</span>Path of integral</h3>
+<ul class="lvl1"><li>
+<span class="c-yellow">（黃字）</span>$d\vec{r}=\dfrac{d\vec{r}}{dt}dt=\vec{r}\,'\,dt$
+</li><li><span class="c-yellow">（黃字）</span>$\Rightarrow\displaystyle\int_C \vec{F}(r)\cdot d\vec{r}=\int_a^b \vec{F}(r(t))\cdot\vec{r}\,'(t)\,dt$，其中 $\vec{r}\,'(t)=\dfrac{d\vec{r}}{dt}$
+</li><li><span class="c-yellow">（黃字）</span>$\Rightarrow\displaystyle\int_C \vec{F}(r)\cdot d\vec{r}=\int_C\left(\vec{F}_1\,d\vec{x}+\vec{F}_2\,d\vec{y}+\vec{F}_3\,d\vec{z}\right)$
+</li><li><span class="c-yellow">（黃字）</span>$=\displaystyle\int_a^b\left(F_1 x'(t)+F_2 y'(t)+F_3 z'(t)\right)dt$
+<ul class="lvl2"><li>
+（紅字，箭頭指上式）t 為 [無法辨認] 積分
+</ul></ul>
+<h3>e.g（右上）</h3>
+<ul class="lvl1"><li>
+$\vec{F}=[2x,\ 2y,\ 4z]$ , $f=x^2+y^2+2z^2$
+</li><li>$\Rightarrow\because \mathrm{grad}\,f=[2x,\ 2y,\ 4z]$
+</li><li>$\therefore$ 若 $A(1,1,1)$ , $B(0,0,0)$
+</li><li>則 $f(A)-f(B)=16$
+</li><li>若有一路徑 $C\equiv r(t)=[t,t,t]$ , $0\le t\le 2$
+</li><li>$\vec{F}(r(t))=[2t,\ 2t,\ 4t]$
+</li><li>$\therefore \vec{F}(r(t))\cdot\vec{r}\,'(t)$
+</li><li>$=2t+2t+4t=8t$
+</li><li>$\displaystyle\int_C \vec{F}(r(t))\cdot\vec{r}\,'(t)\,dt$
+</li><li>$=\displaystyle\int_0^2 8t\,dt=4t^2\Big|_0^2=16$
+</ul>
+<h3>e.g（左下）</h3>
+<ul class="lvl1"><li>
+[圖：$x$-$y$ 平面座標，$x$ 軸向右、$y$ 軸向上；四分之一圓弧標 $x^2+y^2=r^2$；$x$ 軸上點<span class="c-red">（紅字）</span>$A$、$y$ 軸上點<span class="c-red">（紅字）</span>$B$；弧上一點標<span class="c-red">（紅字）</span>$C$，以直線連自原點，並標 $(cost,sint)$]
+</li><li>$\vec{F}=[-y,\ -xy]$
+</li><li>$\vec{r}(t)=[cost,\ sint]=cost\,\hat{i}+sint\,\hat{j}$
+</li><li>$0\le t\le\dfrac{\pi}{2}$
+</li><li>$x(t)=\cos t$
+</li><li>$y(t)=\sin t$
+</li><li>$\therefore \vec{F}(r(t))=-y(t)\,\hat{i}-x(t)y(t)\,\hat{j}$
+</li><li>$=[-sint,\ cost\,sint]$
+</li><li>$=-sint\,\hat{i}-cost\,sint\,\hat{j}$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p11">
+  <header class="page-head"><span class="pnum">P.11</span><h2>Green Theorem 格林定理</h2></header>
+  <div class="page-body">
+<div class="math-block">$$\therefore \int_C \vec{F}(\vec{r})\,d\vec{r} = \int_0^{\frac{\pi}{2}}[-\sin t-\cos t\sin t]\cdot[-\sin t,\cos t]\,dt$$</div>
+<div class="math-block">$$= \int_0^{\frac{\pi}{2}}(\sin^2 t-\cos^2 t\sin t)\,dt$$</div>
+<div class="math-block">$$= \int_0^{\frac{\pi}{2}}\sin^2 t\,dt-\int_0^{\frac{\pi}{2}}\cos^2 t\sin t\,dt = \frac{\pi}{4}-\frac{1}{3}\simeq 0.4521$$</div>
+<div class="math-block">$$\int_C(\vec{F}+\vec{G})\cdot d\vec{r} = \int_C \vec{F}\cdot d\vec{r}+\int_C \vec{G}\cdot d\vec{r}$$</div>
+<div class="math-block">$$\int_C \vec{F}\cdot d\vec{r} = \int_{C_1}\vec{F}\cdot d\vec{r}+\int_{C_2}\vec{F}\cdot d\vec{r}$$</div>
+<p class="plain"><span class="c-blue">（藍字）</span>定理：在 $C$ 上給定任何相同正向表示，<br>其產生的線積分的值不同</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>$pf$ : $a\le t\le b\ \Rightarrow\ a^*\le t^*\le b^*$</p>
+<p class="plain"><span class="c-yellow">（黃字）</span><strong>Green Theorem　格林定理</strong></p>
+<div class="math-block">$$\iint_R\left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)\underline{\,dx\,dy\,} = \oint_C(F_1\,dx+F_2\,dy)$$</div>
+<p class="plain">（$dx\,dy$ 下方畫底線並標示為 $dA$）</p>
+<div class="math-block">$$\iint_R(\vec{\nabla}\times\vec{F})\cdot\vec{k}\;dx\,dy = \oint\vec{F}\cdot d\vec{r}$$</div>
+<hr>
+<h3>e.g</h3>
+<div class="math-block">$$F_1 = y^2-7y\ ;\ F_2 = 2xy+2x\ ,\ C\text{為 }x^2+y^2=1$$</div>
+<p class="plain">prf Green Theorem</p>
+<p class="plain">(1) $\because$</p>
+<div class="math-block">$$\iint_R\left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)dx\,dy = \iint_R[\,2y+2-(2y-7)\,]\,dx\,dy$$</div>
+<div class="math-block">$$= 9\iint_R dx\,dy = 9\pi$$</div>
+<p class="plain">(2) $F_1: y^2-7y = \sin^2 t-7\sin t\ ;\ F_2: 2xy+2x = 2\cos t\sin t+2\cos t$</p>
+<div class="math-block">$$\oint_C(\vec{F}_1 x'+F_2 y')\,dt$$</div>
+<div class="math-block">$$= \int_0^{2\pi}[\sin^2 t-7\sin t][-\sin t]+2(\cos t\sin t+2\cos t)\,dt$$</div>
+<div class="math-block">$$= 7\pi+2\pi = 9\pi$$</div>
+  </div>
+</section>
+<section class="page" id="p12">
+  <header class="page-head"><span class="pnum">P.12</span><h2>（無大標題）</h2></header>
+  <div class="page-body">
+<p class="plain">$(x,y,z)$</p>
+<p class="plain">$\hat{i},\hat{j},\hat{k}\ \Rightarrow\ $ 直角座標的單位向量</p>
+<p class="plain">[圖：圓柱圖。三軸 $x$（左下）、$y$（右）、$z$（上）；圓柱高度旁有黃色大括號標 $h$；底面半徑處有黃色/綠色箭頭標 $u$，底面半徑標 $a$；柱面上有綠色點 $P(u,v)$；右側文字「圓柱座標 $(r,\phi,z)$」]</p>
+<p class="plain">$\vec{r}=|\vec{r}|\cdot\hat{r}$</p>
+<div class="math-block">$$\begin{bmatrix}a_x\\a_y\\a_z\end{bmatrix}=\begin{bmatrix}\cos\phi&amp;-\sin\phi&amp;0\\ \sin\phi&amp;\cos\phi&amp;0\\ 0&amp;0&amp;1\end{bmatrix}\begin{bmatrix}a_r\\a_\phi\\a_z\end{bmatrix}$$</div>
+<p class="plain">（黃字，打勾記號）座標</p>
+<p class="plain">[圖：平面圓。橫軸 $x$，縱軸 $y$；第一象限圓上有一點，連至原點長度標 $a$，與 $x$ 軸夾角標 $u$（寫作 $gn$ 形之 $u$），點的座標標 $[a\cos u,a\sin u]$；第四象限另有一點，連至原點長度標 $r$，與負 $y$ 軸夾角標 $\phi$，黃色標 $d\phi$、$r\,d\phi$，旁標 $r$]</p>
+<p class="plain">$\vec{r}(u,v)=[a\cos u,a\sin u]$</p>
+<hr>
+<p class="plain">（貼一張黑板照片）[圖：教室黑板。黑板上粉筆畫一球面（黃色圓），標 $x,y,z$ 軸，球面上 $x^2+y^2+z^2=a^2$，$\vec{r}(u,v)=?$，有一點標 $P$?（箭頭指向球面），球面上一點標 $a\sin v$，有角度 $\phi$ 等註記；黑板上方寫「天頂」；黑板下方板書「球座標」]<br>（照片右側文字）</p>
+<div class="math-block">$$\vec{r}(u,v)=a\cos v\cos u\,\hat{i}+a\cos v\sin u\,\hat{j}+a\sin v\,\hat{k}$$</div>
+<div class="math-block">$$0\le u\le 2\pi\ ,\ -\frac{\pi}{2}\le v\le\frac{\pi}{2}$$</div>
+<div class="math-block">$$x=a\cos v\sin u\ ,\ y=a\cos v\sin u\ ,\ z=a\sin v\,\hat{k}$$</div>
+<p class="plain">球座標與直角座標距離</p>
+<div class="math-block">$$0\le\theta\le\pi\ \text{為天頂}$$</div>
+<hr>
+<div class="math-block">$$\vec{r}=x\hat{i}+y\hat{j}+z\hat{k}$$</div>
+<p class="plain">$\because\ x=r\sin\theta\cos\phi\ ;\ y=r\sin\theta\sin\phi\ ;\ z=r\cos\theta$</p>
+<p class="plain">代入位置向量</p>
+<div class="math-block">$$\vec{r}=r\sin\theta\cos\phi\,\hat{i}+r\sin\theta\sin\phi\,\hat{j}+r\cos\theta\,\hat{k}\ ,\ \vec{r}=\vec{r}(r,\theta,\phi)$$</div>
+<p class="plain">（右側）</p>
+<p class="plain">對 $\vec{r}$ 偏微</p>
+<div class="math-block">$$\frac{\partial\vec{r}}{\partial r}=\frac{\partial x}{\partial r}\hat{i}+\frac{\partial y}{\partial r}\hat{j}+\frac{\partial z}{\partial r}\hat{k}$$</div>
+<div class="math-block">$$\frac{\partial\vec{r}}{\partial r}=\sin\theta\cos\phi\,\hat{i}+\sin\theta\sin\phi\,\hat{j}+\cos\theta\,\hat{k}-\text{ⓐ}$$</div>
+<div class="math-block">$$\frac{\partial\vec{r}}{\partial\theta}=\frac{\partial x}{\partial\theta}\hat{i}+\frac{\partial y}{\partial\theta}\hat{j}+\frac{\partial z}{\partial\theta}\hat{k}$$</div>
+<div class="math-block">$$\frac{\partial\vec{r}}{\partial\theta}=r\cos\theta\cos\phi\,\hat{i}+r\cos\theta\sin\phi\,\hat{j}-r\sin\theta\,\hat{k}-\text{ⓑ}$$</div>
+<div class="math-block">$$\frac{\partial\vec{r}}{\partial\phi}=-r\sin\theta\sin\phi\,\hat{i}+r\sin\theta\cos\phi\,\hat{j}-\text{ⓒ}$$</div>
+  </div>
+</section>
+<section class="page" id="p13">
+  <header class="page-head"><span class="pnum">P.13</span><h2>球座標單位向量 $\hat{\theta}$</h2></header>
+  <div class="page-body">
+<div class="math-block">$$\left|\frac{\partial\vec{r}}{\partial\theta}\right|=\sqrt{r^2\cos^2\theta\cos^2\phi+r^2\cos^2\theta\sin^2\phi+r^2\sin^2\theta}$$</div>
+<div class="math-block">$$=\sqrt{r^2\cos^2\theta(\cos^2\phi+\sin^2\phi)+r^2\sin^2\theta}$$</div>
+<div class="math-block">$$=\sqrt{r^2\cos^2\theta+r^2\sin^2\theta}$$</div>
+<div class="math-block">$$=\sqrt{r^2(\cos^2\theta+\sin^2\theta)}$$</div>
+<div class="math-block">$$=r$$</div>
+<p class="plain">（右側小字）$\therefore$ 得 $\dfrac{\partial r}{\partial\theta}$</p>
+<div class="math-block">$$\begin{bmatrix}\hat{r}\\ \hat{\theta}\\ \hat{\phi}\end{bmatrix}=\begin{bmatrix}\sin\theta\cos\phi&amp;\sin\theta\sin\phi&amp;\cos\theta\\ \cos\theta\cos\phi&amp;\cos\theta\sin\phi&amp;-\sin\theta\\ -\sin\phi&amp;\cos\phi&amp;0\end{bmatrix}\begin{bmatrix}\hat{i}\\ \hat{j}\\ \hat{k}\end{bmatrix}$$</div>
+<p class="plain"><span class="c-blue">（藍字）</span>Surface  intergral<br><span class="c-blue">（藍字）</span>(面積分)</p>
+<p class="plain">可在 $x,y,z$ 空間中</p>
+<hr>
+<h3>e.g　Trasformation of Double intergral of the</h3>
+<p class="plain">（紅字於 Laplacian 下畫線並註）$\nabla^2 f$</p>
+<p class="plain">Laplacian of a function into a line</p>
+<p class="plain">intergral of its Normal  Derivative<br>（紅字於 Normal Derivative 下畫線並註）法向導數</p>
+<div class="math-block">$$z=\sqrt{a^2-x^2-y^2}$$</div>
+<div class="math-block">$$z^2=a^2-x^2-y^2\ \Rightarrow\ z^2+x^2+y^2=a^2$$</div>
+<p class="plain">sol :</p>
+<p class="plain">$\because$ 函數 $f$ $\Rightarrow$ 令 $F_1=\dfrac{\partial f}{\partial y}$ ；$F_2=\dfrac{\partial f}{\partial x}$</p>
+<div class="math-block">$$\Rightarrow\ \left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}=\nabla^2 f\ \cdots\text{ⓐ}$$</div>
+<div class="math-block">$$\therefore\ \oint_C(F_1\,dx+F_2\,dy)=\oint_C\left(F_1\frac{dx}{ds}+F_2\frac{dy}{ds}\right)ds$$</div>
+<div class="math-block">$$=\oint_C\left(-\frac{\partial f}{\partial y}\frac{dx}{ds}+\frac{\partial f}{\partial x}\frac{dy}{ds}\right)ds\ \cdots\text{ⓑ}$$</div>
+<p class="plain">$S$ 為 $C$ 的弧長</p>
+<p class="plain">（黃色箭頭由 $[\ \frac{dy}{ds},-\frac{dx}{ds}\ ]$ 指向右上黃字）即 $C$ 的單位法向量</p>
+<div class="math-block">$$\therefore\ grad\ f\cdot\hat{n}=\left[\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right]\cdot\left[\frac{dy}{ds},-\frac{dx}{ds}\right]$$</div>
+<div class="math-block">$$=\frac{\partial f}{\partial x}\frac{dy}{ds}-\frac{\partial f}{\partial y}\frac{dx}{ds}$$</div>
+<p class="plain">（右側）</p>
+<div class="math-block">$$\therefore\ \vec{r}\,'(s)=\frac{d\vec{r}}{ds}=\left[\frac{dx}{ds},\frac{dy}{ds}\right]$$</div>
+<p class="plain">normal dirivate of $f$</p>
+<div class="math-block">$$\Rightarrow\ \frac{\partial f}{\partial n}=(grad)\cdot\hat{n}$$</div>
+  </div>
+</section>
+<section class="page" id="p14">
+  <header class="page-head"><span class="pnum">P.14</span><h2>Triple intergral (Divergence thevrem of Gauss)</h2></header>
+  <div class="page-body">
+<p class="plain">（以下為藍字）</p>
+<p class="plain">$\because\ \vec{F}=[F_1,F_2,F_3]$</p>
+<div class="math-block">$$=F_1\hat{i}+F_2\hat{j}+F_3\hat{k}$$</div>
+<div class="math-block">$$div\ \vec{F}=\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}$$</div>
+<p class="plain"><span class="c-yellow">（黃字）</span>定理1</p>
+<p class="plain">（黃字，右上小字）$dxdydz$<br><span class="c-yellow">（黃字）</span>$\displaystyle\iiint_T div\vec{F}\,dV$（下方畫波浪底線，$T$ 上方另標 $T$）$=$（綠色框內）$\displaystyle\iint_S \vec{F}\cdot\hat{n}\,dA$（$S$ 寫於框內下緣）</p>
+<p class="plain">（綠色框下方箭頭指向）通量 Flux</p>
+<div class="math-block">$$\hat{n}=[\cos\alpha,\cos\beta,\cos\gamma]$$</div>
+<div class="math-block">$$\iiint_T\left(\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z}\right)dx\,dy\,dz$$</div>
+<div class="math-block">$$=\iint_S(F_1\cos\alpha+F_2\cos\beta+F_3\cos\gamma)\,dA$$</div>
+<div class="math-block">$$=\iint_S(F_1\,dy\,dz+F_2\,dz\,dx+F_3\,dx\,dy)$$</div>
+<hr>
+<h3>e.g</h3>
+<p class="plain">[圖：圓柱圖。三軸 $x$（左下）、$y$（右）、$z$（上）；底面有角度 $\theta$；右側黃字「$0\le z\le b$」、「$\Rightarrow x^2+y^2=a^2$」]</p>
+<div class="math-block">$$\vec{F}=[x^2,xy,xz]$$</div>
+<div class="math-block">$$div\ \vec{F}=3x^2+x^2+x^2=5x^2$$</div>
+<div class="math-block">$$x=a\cos\theta\ ,\ y=a\sin\theta$$</div>
+<div class="math-block">$$\therefore\ dx\,dy\,dz=r\,dr\,d\theta\,dz$$</div>
+<div class="math-block">$$\therefore\ \iiint_T(div\vec{F})\,dV=\iiint_T 5x^2\,dx\,dy\,dz$$</div>
+<div class="math-block">$$\int_0^{2\pi}\int\qquad\qquad\qquad\qquad\qquad\qquad$$</div>
+<p class="plain">（其後為一條長波浪線，未寫完）</p>
+  </div>
+</section>
+<section class="page" id="p15">
+  <header class="page-head"><span class="pnum">P.15</span><h2>Stoke's Theorem</h2></header>
+  <div class="page-body">
+<p class="plain"><span class="c-blue">（藍字）</span>10.9</p>
+<p class="plain"><span class="c-blue">（藍字）</span>Stoke's Theorem</p>
+<p class="plain"><span class="c-blue">（藍字）</span>$\Rightarrow$ 表面積分 $\Rightarrow$ 線積分，線積分 $\Rightarrow$ 面積分</p>
+<p class="plain"><span class="c-blue">（藍字）</span></p>
+<div class="math-block">$$\vec{\nabla}\times\vec{F}=\begin{vmatrix}\hat{i}&amp;\hat{j}&amp;\hat{k}\\ \dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\ F_1&amp;F_2&amp;F_3\end{vmatrix}$$</div>
+<div class="math-block">$$\iint_S(curl\vec{F})\,\hat{n}\,dA=\oint_C\vec{F}\cdot\vec{r}\,'(s)\,ds$$</div>
+<hr>
+<h3>e.g</h3>
+<div class="math-block">$$z=f(x,y)=1-(x^2+y^2)\ ,\ z\ge 0$$</div>
+<p class="plain">sol :</p>
+<div class="math-block">$$\vec{r}(s)=[-\sin s,\cos s,0]$$</div>
+<div class="math-block">$$\vec{r}(rs)=[\sin s,0,\cos s]$$</div>
+<div class="math-block">$$\oint_C\vec{F}\cdot d\vec{r}=\int_0^{2\pi}\vec{F}(r)\,\vec{r}\,'(s)\,ds$$</div>
+<div class="math-block">$$=\int_0^{2\pi}[\sin s(-\sin s)+0+0]\,ds$$</div>
+<div class="math-block">$$:\ -\pi$$</div>
+<p class="plain">（右側）</p>
+<div class="math-block">$$Curl\ \vec{F}=curl(F_1,F_2,F_3)$$</div>
+<div class="math-block">$$=(curl(y,z,x))$$</div>
+<div class="math-block">$$=(-1,-1,-1)$$</div>
+<div class="math-block">$$\vec{N}:\ grad(z-f(x,y))=(2x,2y,1)$$</div>
+<div class="math-block">$$curl\vec{F}\cdot\vec{N}=-2x-2y-1\ ,\quad \hat{n}\,dA=\vec{N}\,dx\,dy$$</div>
+<div class="math-block">$$\therefore\ \iint_S(curl\vec{F})\,\hat{n}\,dA=\iint_R(curl\vec{F})\cdot\vec{N}\,dx\,dy$$</div>
+<div class="math-block">$$=\iint_R(-2x-2y-1)\,dx\,dy$$</div>
+<div class="math-block">$$=\int_0^{2\pi}\int_0^1(-2r(\cos\theta+\sin\theta)-1)$$</div>
+<div class="math-block">$$:\ -\pi$$</div>
+  </div>
+</section>
+<section class="page" id="p16">
+  <header class="page-head"><span class="pnum">P.16</span><h2>Chapter 7. 矩陣, 行列式</h2></header>
+  <div class="page-body">
+<p class="plain"><span class="c-blue">（藍字）</span>Chapter 7.<br><span class="c-blue">（藍字）</span>矩陣, 行列式</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>A matrix is a rectangular array<br><span class="c-yellow">（黃字）</span>of number or function will be<br><span class="c-yellow">（黃字）</span>enclose in a brackets</p>
+<p class="plain">e.g</p>
+<div class="math-block">$$
+\begin{bmatrix} 0.3 &amp; 1 &amp; -5 \\ 0 &amp; -0.2 &amp; 16 \end{bmatrix}
+$$</div>
+<p class="plain">（黃字，矩陣右下方）方矩陣<br>（黃色箭頭 ↓ 指下）</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>2) Square</p>
+<div class="math-block">$$
+\begin{bmatrix} a_{11} &amp; a_{12} &amp; a_{13} \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{bmatrix}
+$$</div>
+<p class="plain"><span class="c-yellow">（黃字）</span>若矩陣只有單一個行或列稱為 Vector（向量）<br><span class="c-yellow">（黃字）</span>Row vector（列向量）<br><span class="c-yellow">（黃字）</span>column Vector（行向量）</p>
+<hr>
+<h3>（右上）liner system</h3>
+<p class="plain"><span class="c-blue">（藍字）</span>liner system</p>
+<div class="math-block">$$
+\begin{array}{ccc} x_1 &amp; x_2 &amp; x_3 \\ \downarrow &amp; \downarrow &amp; \downarrow \end{array}
+$$</div>
+<p class="plain">（箭頭下方中文）變數</p>
+<div class="math-block">$$
+a_1x_1 + a_2x_2 + a_3x_3 = b_1 \Rightarrow \text{方程式}
+$$</div>
+<div class="math-block">$$
+\begin{cases} 4x_1 + 6x_2 + 9x_3 = 6 \\ 6x_1 \phantom{+0x_2} - 2x_3 = 20 \\ 5x_1 - 8x_2 + x_3 = 10 \end{cases}
+$$</div>
+<div class="math-block">$$
+B = \begin{bmatrix} 6 \\ 20 \\ 10 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+A = \begin{bmatrix} 4 &amp; 6 &amp; 9 \\ 6 &amp; 0 &amp; -2 \\ 5 &amp; -8 &amp; 1 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+x = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+Ax = B
+$$</div>
+<hr>
+<h3>（左中）矩陣乘向量</h3>
+<div class="math-block">$$
+\begin{bmatrix} 4 &amp; 6 &amp; 9 \\ 6 &amp; 0 &amp; -2 \\ 5 &amp; -8 &amp; 1 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+=
+\begin{bmatrix} 6 \\ 20 \\ 10 \end{bmatrix}
+$$</div>
+<p class="plain">（矩陣左側有一個手繪小箭頭／標記指向矩陣）</p>
+<h3>矩陣相等</h3>
+<p class="plain">（黑字）矩陣相等</p>
+<div class="math-block">$$
+A = [a_{jk}] \quad B = [b_{jk}]
+$$</div>
+<p class="plain">if $A=B$</p>
+<p class="plain">則其 size 與對應 Vector 要相等</p>
+<p class="plain">so that</p>
+<div class="math-block">$$
+a_{11} = b_{11} \,;\; a_{12} = b_{12} \; \cdots
+$$</div>
+<p class="plain">e.g</p>
+<div class="math-block">$$
+A = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+B = \begin{bmatrix} 4 &amp; 0 \\ 3 &amp; -1 \end{bmatrix}
+$$</div>
+<p class="plain">則 $a_{11}: 4$<br>$\phantom{則 }a_{12}: 0 \; \cdots$</p>
+<hr>
+<h3>（右中）矩陣的相加</h3>
+<p class="plain">矩陣的相加</p>
+<p class="plain">$A+B$<span class="c-yellow">（黃字）</span>(size 須相同)</p>
+<div class="math-block">$$
+A = \begin{bmatrix} -4 &amp; 6 &amp; 3 \\ 0 &amp; 1 &amp; 2 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+B = \begin{bmatrix} 5 &amp; -1 &amp; 0 \\ 3 &amp; 0 &amp; 0 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+A+B = \begin{bmatrix} 1 &amp; 5 &amp; 3 \\ 3 &amp; 1 &amp; 2 \end{bmatrix}
+$$</div>
+<p class="plain">矩陣乘上常數 $c$</p>
+<p class="plain">$= cA$</p>
+<h3>規則</h3>
+<div class="math-block">$$
+A+B = B+A
+$$</div>
+<div class="math-block">$$
+(A+B)+C = A+(B+C)
+$$</div>
+<div class="math-block">$$
+A+0 = A
+$$</div>
+<div class="math-block">$$
+A+(-A) = 0
+$$</div>
+<div class="math-block">$$
+C(A+B) = CA+CB
+$$</div>
+<div class="math-block">$$
+(C+k)A = CA+kA
+$$</div>
+<div class="math-block">$$
+IA = A
+$$</div>
+<p class="plain">（$I$ 下方有向上箭頭 ↑ 指著，註記）單位矩陣</p>
+<hr>
+<h3>（右中）矩陣相乘</h3>
+<p class="plain">矩陣相乘</p>
+<p class="plain">$A$ 為 $m \times n$ 矩陣　$A = [a_{jk}]$</p>
+<p class="plain">$B$ 為 $n \times p$ 矩陣　$B = [b_{jk}]$</p>
+<div class="math-block">$$
+AB = C
+$$</div>
+<div class="math-block">$$
+[m \times n][n \times p] = [m \times p]
+$$</div>
+<hr>
+  </div>
+</section>
+<section class="page" id="p17">
+  <header class="page-head"><span class="pnum">P.17</span><h2>（左上）矩陣相乘例題、轉置（transposition）的規則、對稱／對角／三角矩陣</h2></header>
+  <div class="page-body">
+<p class="plain">e.g</p>
+<div class="math-block">$$
+A = \begin{bmatrix} 3 &amp; 5 &amp; -1 \\ 4 &amp; 0 &amp; 2 \\ -6 &amp; -3 &amp; 2 \end{bmatrix},
+\qquad
+B = \begin{bmatrix} 2 &amp; -2 &amp; 3 &amp; 1 \\ 5 &amp; 0 &amp; 7 &amp; 8 \\ 9 &amp; -4 &amp; 1 &amp; 1 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+AB = \begin{bmatrix} 22 &amp; -2 &amp; 43 &amp; 42 \\ 26 &amp; -16 &amp; 14 &amp; 6 \\ -9 &amp; 4 &amp; -37 &amp; -28 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+AB \neq BA
+$$</div>
+<div class="math-block">$$
+[m \times n][r \times p] \qquad [r \times p][m \times n]
+$$</div>
+<hr>
+<h3>（右上）轉置的規則</h3>
+<p class="plain">The rules of transposition of matrix</p>
+<div class="math-block">$$
+(A^T)^T = A
+$$</div>
+<div class="math-block">$$
+(A+B)^T = A^T + B^T
+$$</div>
+<div class="math-block">$$
+(CA)^T = CA^T
+$$</div>
+<div class="math-block">$$
+\bbox[3px,border:1px solid #444]{(AB)^T = B^T A^T}
+$$</div>
+<p class="plain">（黃色框框起此式）</p>
+<hr>
+<h3>（左中）轉置</h3>
+<div class="math-block">$$
+A = A^T
+$$</div>
+<div class="math-block">$$
+[a_{jk}] = [a_{kj}]
+$$</div>
+<p class="plain">e.g</p>
+<div class="math-block">$$
+A = \begin{bmatrix} 5 &amp; -8 &amp; 1 \\ 4 &amp; 0 &amp; 0 \end{bmatrix}
+$$</div>
+<div class="math-block">$$
+A^T = \begin{bmatrix} 5 &amp; 4 \\ -8 &amp; 0 \\ 1 &amp; 0 \end{bmatrix}
+$$</div>
+<hr>
+<h3>（左下，紅字）對稱矩陣</h3>
+<p class="plain"><span class="c-red">（紅字）</span>對稱矩陣</p>
+<p class="plain"><span class="c-red">（紅字）</span>(對稱) : 一個正方矩陣</p>
+<div class="math-block">$$
+A^T = A
+$$</div>
+<div class="math-block">$$
+A^T = A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 0 &amp; 4 \\ 3 &amp; 4 &amp; 0 \end{bmatrix}
+$$</div>
+<hr>
+<h3>（右下，紅字）對角矩陣</h3>
+<p class="plain"><span class="c-red">（紅字）</span>對角矩陣<br><span class="c-red">（紅字）</span>(Diagonal matrix)</p>
+<div class="math-block">$$
+\begin{bmatrix} a_{11} &amp; 0 &amp; 0 \\ 0 &amp; a_{22} &amp; 0 \\ 0 &amp; 0 &amp; a_{33} \end{bmatrix}
+$$</div>
+<p class="plain"><span class="c-red">（紅字）</span>$a_{11}, a_{22}, a_{33}$ 均不為 0</p>
+<p class="plain"><span class="c-red">（紅字）</span>若皆為 $S$ 且稱為純量矩陣<br><span class="c-red">（紅字）</span>(Scalar matrix)</p>
+<p class="plain"><span class="c-red">（紅字）</span>若 $S$ 為 $1$ 則為 $I$ (unit matrix)</p>
+<hr>
+<h3>（右下，紅字）上三角與下三角矩陣</h3>
+<p class="plain"><span class="c-red">（紅字）</span>上三角與下三角矩陣<br><span class="c-red">（紅字）</span>(upper and lower triangular matrix)</p>
+<p class="plain">[圖：兩個矩陣圖形，中間以 or 分隔，各畫一條斜對角線穿越矩陣</p>
+<ul class="lvl1"><li>
+左圖：$2\times2$ 矩陣，元素 $\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix}$，斜線由左上至右下
+</li><li>右圖：$3\times3$ 矩陣，元素 $\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 4 &amp; 5 \\ 0 &amp; 0 &amp; 6 \end{bmatrix}$，斜線由左上至右下]
+</li></ul>
+<p class="plain"><span class="c-red">（紅字）</span>某一側元素均為 0</p>
+<hr>
+  </div>
+</section>
+<section class="page" id="p18">
+  <header class="page-head"><span class="pnum">P.18</span><h2>e.g（解聯立方程式、擴張矩陣、高斯消去）；電路示例與矩陣消去求解</h2></header>
+  <div class="page-body">
+<p class="plain">e.g</p>
+<div class="math-block">$$
+2x_1 + 5x_2 = 2
+$$</div>
+<div class="math-block">$$
+-4x_1 + 3x_2 = -30
+$$</div>
+<p class="plain">Sol:</p>
+<p class="plain">Coefficient matrix $A = \begin{bmatrix} 2 &amp; 5 \\ -4 &amp; 3 \end{bmatrix}$, $B = \begin{bmatrix} 2 \\ -30 \end{bmatrix}$</p>
+<p class="plain">$\therefore$ 其擴張矩陣 (augmented matrix) $[A|B] = \left[\begin{array}{cc|c} 2 &amp; 5 &amp; 2 \\ -4 &amp; 3 &amp; -30 \end{array}\right]$<br>（矩陣右側手繪標記：弧線加 ×2）</p>
+<div class="math-block">$$
+= \left[\begin{array}{cc|c} 2 &amp; 5 &amp; 2 \\ 0 &amp; 13 &amp; -26 \end{array}\right]
+$$</div>
+<div class="math-block">$$
+13x_2 = -26
+$$</div>
+<div class="math-block">$$
+x_2 = -2
+$$</div>
+<div class="math-block">$$
+x_1 = 6
+$$</div>
+<hr>
+<h3>[圖：雙迴路電路圖]</h3>
+<p class="plain">[圖：兩個相鄰迴路的電路圖</p>
+<ul class="lvl1"><li>
+左迴路：左側電源 $80\text{V}$（標記 $I$ 旁，紅色標 $x_1$，紅色箭頭向下），上方電阻 $20\Omega$，中間（共用）垂直支路電阻 $10\Omega$（紅色標 $x_2$，紅色箭頭向上），黑筆逆時針迴路箭頭
+</li><li>右迴路：上方電阻 $10\Omega$（被紅筆圈起），右側電源 $90\text{V}$（紅色箭頭向下），下方電阻 $15\Omega$（被紅筆圈起，標記 $I$），黑筆迴路箭頭，紅色標 $x_3$
+</li><li>節點：上方中間節點標 $Q$，下方中間節點標 $P$
+</li><li>紅筆從右上方電阻的紅圈畫一條弧線連到下方 $25$ 字樣的紅圈
+</li><li>各支路電流標記為 $I$]
+</li></ul>
+<p class="plain">$i_1, i_2, i_3$</p>
+<p class="plain">$\Rightarrow x_1, x_2, x_3$</p>
+<div class="math-block">$$
+\begin{cases} x_1 - x_2 + x_3 = 0 \\ -x_1 + x_2 - x_3 = 0 \end{cases}
+$$</div>
+<div class="math-block">$$
+20x_1 + 10x_2 = 80
+$$</div>
+<div class="math-block">$$
+10x_2 + 25x_3 = 90
+$$</div>
+<p class="plain">（其中 25 被紅筆圈起，紅筆箭頭指向它）</p>
+<hr>
+<h3>矩陣化簡（高斯消去）</h3>
+<p class="plain">初始矩陣：前有 $bracket$ 標記（見下方說明）</p>
+<div class="math-block">$$
+\left[\begin{array}{ccc|c} 1 &amp; -1 &amp; 1 &amp; 0 \\ -1 &amp; 1 &amp; -1 &amp; 0 \\ 20 &amp; 10 &amp; 0 &amp; 80 \\ 0 &amp; 10 &amp; 25 &amp; 90 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣右側手繪括弧與向下箭頭，旁邊註記：$\times -20$）</p>
+<p class="plain">$\Rightarrow$</p>
+<div class="math-block">$$
+\left[\begin{array}{ccc|c} 1 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 30 &amp; -20 &amp; 80 \\ 0 &amp; 10 &amp; 25 &amp; 90 \end{array}\right]
+$$</div>
+<p class="plain">$\Rightarrow$</p>
+<div class="math-block">$$
+\left[\begin{array}{ccc|c} 1 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 30 &amp; -20 &amp; 80 \\ 0 &amp; 10 &amp; 25 &amp; 90 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣右側標記：$5-3$）</p>
+<p class="plain">$\Rightarrow$</p>
+<div class="math-block">$$
+\left[\begin{array}{ccc|c} 1 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; -95 &amp; -190 \\ 0 &amp; 10 &amp; 25 &amp; 90 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣左側手繪括弧與向下箭頭，旁邊註記：$\times -20$）</p>
+<div class="math-block">$$
+95x_3 = 190
+$$</div>
+<div class="math-block">$$
+x_3 = 2
+$$</div>
+<div class="math-block">$$
+10x_2 = 40
+$$</div>
+<div class="math-block">$$
+x_2 = 4
+$$</div>
+<div class="math-block">$$
+x_1 = 2
+$$</div>
+<hr>
+  </div>
+</section>
+<section class="page" id="p19">
+  <header class="page-head"><span class="pnum">P.19</span><h2>增廣矩陣消去法示例（無限多組解／無解）與解的個數判別</h2></header>
+  <div class="page-body">
+<h3>（左上）例</h3>
+<div class="math-block">$$
+\left[\begin{array}{cccc|c} 3 &amp; 2 &amp; 2 &amp; -5 &amp; 8 \\ 0,6 &amp; 1,5 &amp; 0,5 &amp; -5,4 &amp; 2,7 \\ 1,2 &amp; -0,3 &amp; -0,3 &amp; 2,4 &amp; 2,1 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣右側手繪弧線箭頭標記：$-0,2$ 與 $-0,4$）<br>（右側註記）$x_1 = x_3$</p>
+<div class="math-block">$$
+= \left[\begin{array}{cccc|c} 3 &amp; 2 &amp; 2 &amp; -5 &amp; 8 \\ 0 &amp; 1,1 &amp; 1,1 &amp; -4,4 &amp; 1,1 \\ 0 &amp; -1,1 &amp; -1,1 &amp; 4,4 &amp; -1,1 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣右側手繪標記：$-1$）</p>
+<div class="math-block">$$
+= \left[\begin{array}{cccc|c} 3 &amp; 2 &amp; 2 &amp; -5 &amp; 8 \\ 0 &amp; 1,1 &amp; 1,1 &amp; -4,4 &amp; 1,1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right]
+$$</div>
+<p class="plain">（中文）無限多組解</p>
+<hr>
+<h3>（右上）例</h3>
+<div class="math-block">$$
+\left[\begin{array}{ccc|c} 3 &amp; 2 &amp; 1 &amp; 3 \\ 2 &amp; 1 &amp; 1 &amp; 0 \\ 6 &amp; 2 &amp; 4 &amp; 6 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣右側手繪弧線箭頭標記：$-\frac{1}{2}$ 與 $-\frac{1}{3}$）</p>
+<div class="math-block">$$
+= \left[\begin{array}{ccc|c} 6 &amp; 2 &amp; 4 &amp; 6 \\ 0 &amp; \frac{1}{3} &amp; -\frac{1}{3} &amp; -2 \\ 0 &amp; 1 &amp; -1 &amp; 0 \end{array}\right]
+$$</div>
+<p class="plain">（矩陣右側標記：$-3$）</p>
+<div class="math-block">$$
+= \left[\begin{array}{ccc|c} -6 &amp; 2 &amp; 4 &amp; 6 \\ &amp; &amp; -\frac{1}{3} &amp; -2 \\ 0 &amp; 0 &amp; 0 &amp; -6 \end{array}\right]
+$$</div>
+<div class="math-block">$$
+0 = -6
+$$</div>
+<p class="plain">（中文）[塗改]無解</p>
+<hr>
+<h3>（左下，黃色框圖）</h3>
+<p class="plain">[圖：黃色大括號／方括號內的矩陣結構圖</p>
+<ul class="lvl1"><li>
+第一列：$r_{11} \quad r_{12} \;\cdots\; r_{1n} \mid f_1$
+</li><li>第二列：$r_{22} \;\cdots\; r_{2n} \mid f_2$
+</li><li>直向省略點 ⋮（在 $r_{pn}$ 上方與 $f$ 欄）
+</li><li>第 p 列：$r_{pn}$
+</li><li>最下方右側：紅字 $r_{mn}$，右欄 $f_m$
+</li><li>左下角有一個紅色直角三角形（斜邊由左上到右下，並有虛線延長）
+</li><li>圖中另有一條黃色虛線橫貫]
+</li></ul>
+<p class="plain"><span class="c-yellow">（黃字）</span>$p \le m \;,\; r_{ii} \neq 0$</p>
+<p class="plain"><span class="c-red">（紅字）</span>紅色部分皆為 0</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>高斯消去法最簡表示</p>
+<hr>
+<h3>（右中，藍字）</h3>
+<p class="plain"><span class="c-blue">（藍字）</span>if $p &lt; m$, 只要有一項為 0 ⇒ 則無解</p>
+<p class="plain"><span class="c-blue">（藍字）</span>若 $p = m = n$ (方形矩陣)，則有唯一解</p>
+<p class="plain"><span class="c-blue">（藍字）</span>若 $p = n$, $n \neq m$, 則有無限多組解</p>
+<hr>
+  </div>
+</section>
+<section class="page" id="p20">
+  <header class="page-head"><span class="pnum">P.20</span><h2>linear independent / Rank of matrix（線性獨立、秩）</h2></header>
+  <div class="page-body">
+<p class="plain"><span class="c-blue">（藍字）</span>linear independent ，<span class="c-blue">（藍字）</span>Rank of matrix<br>（藍字，linear independent 下方）線性獨立<br>（藍字，Rank 下方，雙底線）秩</p>
+<div class="math-block">$$
+c_1a_1 + c_2a_2 + \cdots + c_na_n
+$$</div>
+<p class="plain">（黃色底線畫在此式下方，並引出黃色註記）</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>若方程組為 0，則線性獨立</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>若有一不全為 0 之解，則其線性組合為 0 則稱為<span class="c-red">（紅字）</span>linear dependent<span class="c-yellow">（黃字）</span>(線性相依)</p>
+<hr>
+<h3>Rank of Matrix</h3>
+<p class="plain"><span class="c-blue">（藍字）</span>Rank of Matrix</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>定義：矩陣的 Rank 為其線性獨立行向量的最大數 $\Rightarrow$ 寫成 Rank A</p>
+<p class="plain"><span class="c-red">（紅字）</span>若 $A=0$，則 Rank A = 0（紅字，寫作 "Rank A = 0" 的位置在右側）</p>
+<p class="plain">e.g</p>
+<div class="math-block">$$
+\left[\begin{array}{ccc|c} 3 &amp; 0 &amp; 2 &amp; 2 \\ -6 &amp; 42 &amp; 24 &amp; 54 \\ 21 &amp; -21 &amp; 0 &amp; 15 \end{array}\right]
+$$</div>
+<div class="math-block">$$
+\Rightarrow \left[\begin{array}{ccc|c} 3 &amp; 0 &amp; 2 &amp; 2 \\ 0 &amp; 42 &amp; 28 &amp; 58 \\ 0 &amp; -21 &amp; -14 &amp; 1 \end{array}\right]
+$$</div>
+<div class="math-block">$$
+= \left[\begin{array}{ccc|c} 3 &amp; 0 &amp; -2 &amp; 2 \\ 0 &amp; 42 &amp; 28 &amp; 58 \\ 0 &amp; 0 &amp; 0 &amp; 30 \end{array}\right]
+$$</div>
+<p class="plain">Rank A $= 2$</p>
+<p class="plain"><span class="c-yellow">（黃字）</span>定理：一個矩陣 $A$ 的 Rank<br><span class="c-yellow">（黃字）</span>等於其向量線性獨立的最大數<br><span class="c-yellow">（黃字）</span>因此，矩陣 $A$ 與其轉置<br><span class="c-yellow">（黃字）</span>$\mathrm{Rank}\;A^T = \mathrm{Rank}\;A$</p>
+<hr>
+<h3>（右下紅圈）作業</h3>
+<p class="plain">[圖：紅筆畫一個大圈，圈內為]<br><span class="c-red">（紅字）</span>h.w</p>
+<p class="plain">e.g $A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 4 &amp; 6 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}$</p>
+<p class="plain">$\Rightarrow$ Rank A = ? ；Rank $A^T$ = ?</p>
+<hr>
+  </div>
+</section>
+<section class="page" id="p21">
+  <header class="page-head"><span class="pnum">P.21</span><h2>線性系統的解的存在與唯一</h2></header>
+  <div class="page-body">
+<p class="plain"><span class="c-yellow">（黃字）</span></p>
+<ul class="lvl1"><li>
+線性系統的解的存在與唯一
+</li><li>$\Rightarrow$ 一個方程組有 $n$ 個未知數，只有一個唯一解
+</li><li>如果係數矩陣與增廣矩陣有相同的
+</li><li>① $Rank\ A = n$
+<ul class="lvl2"><li>
+$Rank\ A = n\ ;\ Rank\ \widehat{A} = n$
+</li></ul>
+</li><li>② 若一般係數矩陣 $Rank\ A &lt; Rank\ \widehat{A}$，則有無限多組解
+</ul>
+<hr>
+<p class="plain">## Determinant（行列式）</p>
+<ul class="lvl1"><li>
+$n$ 階行列式為一個 $n \times n$ 矩陣
+</li><li>$A := [a_{ij}]$
+</li><li>$D := det A = \begin{vmatrix} a_{11} &amp; \cdots &amp; a_{1n} \\ \vdots &amp; &amp; \vdots \\ a_{m1} &amp; \cdots &amp; a_{mn} \end{vmatrix}$
+</li></ul>
+<p class="plain">（右側）</p>
+<ul class="lvl1"><li>
+對於 $n=1$，$D := \det A = a_{11}$
+</li><li>$n \ge 2$，$D = a_{j1}C_{j1} + a_{j2}C_{j2} + \cdots + a_{jn}C_{jn}\ (j=1\cdots n)$
+</li><li>or
+</li><li>$D := a_{1k}C_{1k} + a_{2k}C_{2k} + \cdots\ a_{nk}C_{nk}\ (k=1,2\cdots n)$
+</li><li>$C_{jk} = (-1)^{j+k} M_{jk}\ \cdots$
+</li><li>其中 $M_{jk}\ \cdots\ Minor\ of\ a_{jk}\ in\ D\ ;\ C_{jk}\ \cdots\ the\ cofaction\ of\ a_{jk}\ in\ D$
+</li></ul>
+<p class="plain">（左下）</p>
+<div class="math-block">$$D = \sum_{k=1}^{n} (-1)^{j+k} a_{jk} M_{jk}\ (j=1,2,\cdots n)$$</div>
+<div class="math-block">$$D = \sum_{j=1}^{n} (-1)^{j+1} a_{jk} M_{jk}\ (k=1,2,\cdots n)$$</div>
+<ul class="lvl1"><li>
+符號：$\begin{vmatrix} + &amp; - &amp; + \\ - &amp; + &amp; - \\ + &amp; - &amp; + \end{vmatrix}$
+</li></ul>
+<p class="plain">（右下）</p>
+<ul class="lvl1"><li>
+e.g $D = \begin{vmatrix} 1 &amp; 3 &amp; 0 \\ 2 &amp; 6 &amp; 4 \\ -1 &amp; 0 &amp; 2 \end{vmatrix} \Rightarrow 3\times 3$
+</ul>
+<div class="math-block">$$\Rightarrow D = 1 \times \begin{vmatrix} 6 &amp; 4 \\ 0 &amp; 2 \end{vmatrix} - 3 \times \begin{vmatrix} 2 &amp; 4 \\ -1 &amp; 2 \end{vmatrix} + 0 \times \begin{vmatrix} 2 &amp; 6 \\ -1 &amp; 0 \end{vmatrix}$$</div>
+<div class="math-block">$$\phantom{\Rightarrow D} = 12 - 24 = -12$$</div>
+  </div>
+</section>
+<section class="page" id="p22">
+  <header class="page-head"><span class="pnum">P.22</span><h2>克萊姆公式<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<p class="plain">（左上，黃字）</p>
+<ul class="lvl1"><li>
+若
+</ul>
+<div class="math-block">$$\begin{cases} a_{11}x_1 + a_{12}x_2 = b_1 \\ a_{21}x_1 + a_{22}x_2 = b_2 \end{cases}$$</div>
+<ul class="lvl1"><li>
+$\Rightarrow x_1 = \dfrac{\begin{vmatrix} b_1 &amp; a_{12} \\ b_2 &amp; a_{22} \end{vmatrix}}{\det A} \quad ; \quad x_2 = \dfrac{\begin{vmatrix} a_{11} &amp; b_1 \\ a_{21} &amp; b_2 \end{vmatrix}}{\det A}$
+</li><li>$= \dfrac{b_1 a_{22} - a_{12} b_2}{\det A} \qquad = \dfrac{a_{11} b_2 - b_1 a_{21}}{\det A}$
+</li><li>（紅字，沿紅色曲線標註）$det\ A \neq 0$
+</li></ul>
+<p class="plain">（右上，黑字）</p>
+<ul class="lvl1"><li>
+$a_1 x + b_1 y = c_1$
+</li><li>$a_2 x + b_2 y = c_2$
+</li><li>$\begin{vmatrix} a_1 &amp; b_1 &amp; c_1 \\ a_2 &amp; b_2 &amp; c_2 \end{vmatrix}$
+</li><li>$x = \dfrac{D_x}{D} \ , \ y = \dfrac{D_y}{D}$
+</li><li>$D = \begin{vmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{vmatrix} \ , \ D_x = \begin{vmatrix} c_1 &amp; b_1 \\ c_2 &amp; b_2 \end{vmatrix} \ , \ D_y = \begin{vmatrix} a_1 &amp; c_1 \\ a_2 &amp; c_2 \end{vmatrix}$
+</li></ul>
+<p class="plain">（中左，黑字）</p>
+<ul class="lvl1"><li>
+同理 3 階
+</ul>
+<div class="math-block">$$\begin{cases} a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\ a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \\ a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3 \end{cases}$$</div>
+<ul class="lvl1"><li>
+$x_1 = \dfrac{\begin{vmatrix} b_1 &amp; a_{12} &amp; a_{13} \\ b_2 &amp; a_{22} &amp; a_{23} \\ b_3 &amp; a_{32} &amp; a_{33} \end{vmatrix}}{\det A}$　（分子行列式被紅圈圈起，旁有紅字）$\Rightarrow det \neq 0$
+</li><li>$\cdots$
+</li><li>$det\ A$ : 行列式值
+</li></ul>
+<p class="plain">（左下，黃字）</p>
+<ul class="lvl1"><li>
+定理：$n$ 階行列式的性質
+</li><li>(a) 二個列彼此互換，行列式值乘 $(-1)$
+</li><li>(b) 加任一列的值到其他列，不改變行列式值
+</li><li>(c) 若某列乘上 $C$ 則其值乘 $C$
+</li></ul>
+<p class="plain">（右下，黃字）</p>
+<ul class="lvl1"><li>
+Inverse of a matrix
+</li><li>$A \cdot A^{-1} = A^{-1} \cdot A = I$
+</li><li>若 $A$ 有一個 Inverse 且 inverse 為 unique
+</li><li>若 $A$ 有一個 Inverse，$A$ 為 nonsingular matrix
+</li><li>若 $A$ 沒有 inverse 則稱為 singular matrix
+</li><li>若 $B$ , $C$ 為 $A$ 的 inverse
+</li><li>則 $AB = I$ , $CA = I$ ; $B = IB = (CA)B$
+</li><li>$= CI = C$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p23">
+  <header class="page-head"><span class="pnum">P.23</span><h2>求反矩陣<span class="c-yellow">（黃字）</span></h2></header>
+  <div class="page-body">
+<p class="plain">（左上，黃字）</p>
+<ul class="lvl1"><li>
+求反矩陣
+</li><li>例 $A = \begin{bmatrix} -1 &amp; 1 &amp; 2 \\ 3 &amp; -1 &amp; 1 \\ -1 &amp; 3 &amp; 4 \end{bmatrix}$，求 $A^{-1} = ?$
+</li></ul>
+<p class="plain">（上半，黑字）</p>
+<ul class="lvl1"><li>
+$Sol : [A \ I] = \left[\begin{array}{ccc|ccc} -1 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 3 &amp; -1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ -1 &amp; 3 &amp; 4 &amp; 0 &amp; 0 &amp; 1 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} -1 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 7 &amp; 3 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 2 &amp; -1 &amp; 0 &amp; 1 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} -1 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 7 &amp; 3 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; -5 &amp; -4 &amp; -1 &amp; 1 \end{array}\right]$
+</li><li>（紅字，以紅線指向上式）轉成單位矩陣
+</li></ul>
+<p class="plain">（接續下一列）</p>
+<ul class="lvl1"><li>
+$\Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; -1 &amp; 2 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 3.5 &amp; 1.5 &amp; 0.5 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0.8 &amp; 0.2 &amp; -0.2 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; -1 &amp; 0 &amp; 0.6 &amp; 0.4 &amp; -0.4 \\ 0 &amp; 1 &amp; 0 &amp; 1.3 &amp; -0.2 &amp; 0.7 \\ 0 &amp; 0 &amp; 1 &amp; 0.8 &amp; 0.2 &amp; -0.2 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; 0 &amp; 0 &amp; -0.7 &amp; 0.2 &amp; 0.3 \\ 0 &amp; 1 &amp; 0 &amp; -1.3 &amp; -0.2 &amp; 0.7 \\ 0 &amp; 0 &amp; 1 &amp; 0.8 &amp; 0.2 &amp; -0.2 \end{array}\right]$
+</li><li>（下方標註）$\underline{I} \qquad A^{-1}$　（分別對應虛線左、右兩部分）
+</li></ul>
+<p class="plain">（中段，第二次重寫）</p>
+<ul class="lvl1"><li>
+$[A \ I] = \left[\begin{array}{ccc|ccc} -1 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 3 &amp; -1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ -1 &amp; 3 &amp; 4 &amp; 0 &amp; 0 &amp; 1 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; -1 &amp; -2 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 7 &amp; 3 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 2 &amp; -1 &amp; 0 &amp; 1 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; -1 &amp; -2 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 7 &amp; 3 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; -5 &amp; -4 &amp; -1 &amp; 1 \end{array}\right]$
+</li><li>$\Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; -1 &amp; -2 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 3.5 &amp; 1.5 &amp; 0.5 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0.8 &amp; 0.2 &amp; -0.2 \end{array}\right] \Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; -1 &amp; -2 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -1.3 &amp; -0.2 &amp; 0.7 \\ 0 &amp; 0 &amp; 1 &amp; 0.8 &amp; 0.2 &amp; -0.2 \end{array}\right]$
+</li><li>$\Rightarrow \left[\begin{array}{ccc|ccc} 1 &amp; 0 &amp; 0 &amp; -0.7 &amp; 0.2 &amp; 0.3 \\ 0 &amp; 1 &amp; 0 &amp; -1.3 &amp; -0.2 &amp; 0.7 \\ 0 &amp; 0 &amp; 1 &amp; 0.8 &amp; 0.2 &amp; -0.2 \end{array}\right]$
+</li></ul>
+<p class="plain">（零散算草）</p>
+<ul class="lvl1"><li>
+$\dfrac{3.5}{0.8}$ ，其下 $280$
+</li><li>$-2.3$、其下 $1.6$
+</li><li>$-0.2$
+</li></ul>
+<p class="plain">（左下，黃字）</p>
+<ul class="lvl1"><li>
+Inverse of Matrix Determination
+</li><li>$\Rightarrow$ 一個非單位矩陣之反矩陣
+</li><li>$A^{-1} = \dfrac{1}{\det A}[C_{jk}]^{T} = \dfrac{1}{\det A}\begin{bmatrix} C_{11} &amp; C_{21} &amp; C_{31} \\ C_{12} &amp; C_{22} &amp; C_{32} \\ C_{13} &amp; C_{23} &amp; C_{33} \end{bmatrix}$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p24">
+  <header class="page-head"><span class="pnum">P.24</span><h2>微分方程 — 一階常微分<span class="c-blue">（藍字）</span></h2></header>
+  <div class="page-body">
+<p class="plain">（左上，黃字）</p>
+<ul class="lvl1"><li>
+A first-order ODE（ODE 下方箭頭）Ordinary Differential Equation
+</li><li>second-order $\Downarrow$ 常微分方程
+</li><li>partial Differential Equation（底線）PDE
+</li></ul>
+<p class="plain">（右上，黑字）</p>
+<ul class="lvl1"><li>
+$M(x,y) + N(x,y)y' = 0$
+</li><li>$\Rightarrow M(x,y) + N(x,y)\dfrac{dy}{dx} = 0$
+</li><li>$\Rightarrow M(x,y)dx + N(x,y)dy = 0 \cdots$ ①
+</li><li>若 (1) 為函數 $u(x,y) = c$ 的全微分形式
+<ul class="lvl2"><li>
+$du = 0$
+</li></ul>
+</li><li>$\Rightarrow du = \dfrac{\partial u}{\partial x}dx + \dfrac{\partial u}{\partial y}dy = 0$
+</li><li>則 (1) 稱為 exact Differential equation
+<ul class="lvl2"><li>
+（黃字，畫底線）正合微分方程
+</li><li>（黑字）正合微分方程
+</li></ul>
+</li><li>因此 (1) 的通解為 $u(x,y) = c$
+</li><li>比較 ① 與 ② 可知，若函數 $u(x,y)$ 須使
+</li><li>$\dfrac{\partial u}{\partial x} = M \ ; \ \dfrac{\partial u}{\partial y} = N$ ，則 (1) 為 exact differential equation
+</li></ul>
+<p class="plain">（左中，黑字 / 紅字）</p>
+<ul class="lvl1"><li>
+$M(x,y)dx + N(x,y)dy = 0$
+</li><li>因此判定 $M(x,y)dx + N(x,y)dy = 0$ 是否為 exact differential equation
+</li><li>$\Rightarrow \dfrac{\partial M}{\partial y} = \dfrac{\partial^{2} u}{\partial x \partial y}$
+</li><li>$\dfrac{\partial N}{\partial x} = \dfrac{\partial^{2} u}{\partial x \partial y}$
+</li><li>$\Rightarrow$ （紅框）$\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$　<span class="c-red">（紅字）</span>必要條件
+</li><li>若其為 exact Differential Equation
+</li><li>則 $u(x,y) = \displaystyle\int M dx + k(y)$
+</li><li>or
+</li><li>$u(x,y) = \displaystyle\int N dy + \ell(x)$
+</ul>
+<hr>
+<p class="plain">（例）</p>
+<ul class="lvl1"><li>
+e.g $\cos(x+y)\,dx + (3y^{2} + 2y + \cos(x+y))\,dy = 0$
+</li><li>solve : 1. 測試是否為 exact
+</li><li>$M(x,y) = \cos(x+y) \Rightarrow \dfrac{\partial M}{\partial y} = -\sin(x+y)$
+</li><li>$N(x,y) = 3y^{2} + 2y + \cos(x+y) \Rightarrow \dfrac{\partial N}{\partial x} = -\sin(x+y)$
+</li><li>$\therefore \dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x} \quad \therefore$ 其為正合微分方程
+</li><li>（箭頭 $\longrightarrow$ 指向右欄）
+</li><li>$\therefore$ 比較　（黃框）$\sin(x+y) + k(y)$　（紅底線標「與」）與　（黃框）$y^{3}+y^{2}+\sin(x+y) + \ell(x)$
+</li><li>可令 $k(y) = y^{3}+y^{2}$ ; $\ell(x) = 0$　（紅字標 $k(y)$）
+</li><li>得 $u(x,y) = y^{3}+y^{2}+\sin(x+y)$　且<span class="c-red">（紅字）</span>$\dfrac{\partial u(x,y)}{\partial y} = 3y^{2}+2y+\cos(x+y) =$
+</li></ul>
+<p class="plain">（右欄）</p>
+<ul class="lvl1"><li>
+$\therefore u(x,y) = \displaystyle\int M dx + k(y)$
+</li><li>$= \displaystyle\int \cos(x+y)\,dx + k(y)$
+</li><li>$= \sin(x+y) + k(y)$　（黃圈）
+</li><li>$\oint$（黃框圈起整段）$u(x,y) = \displaystyle\int N dy + \ell(x)$
+</li><li>$= \displaystyle\int (3y^{2}+2y+\cos(x+y))\,dy + \ell(x)$
+</li><li>$= y^{3}+y^{2} + \sin(x+y) + \ell(x)$　（黃框圈起 $y^{3}+y^{2}$）
+</li><li>（箭頭 $\longrightarrow$ 指向左欄）
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p25">
+  <header class="page-head"><span class="pnum">P.25</span><h2>積分因子（integrating factor）</h2></header>
+  <div class="page-body">
+<p class="plain">（左上例）</p>
+<ul class="lvl1"><li>
+e.g
+</ul>
+<div class="math-block">$$\begin{cases} (\cos y \sinh x + 1)\,dx - (\sin y \cosh x)\,dy = 0 \\ y(1) = 2 \end{cases}$$</div>
+<ul class="lvl1"><li>
+solve : let $\cos y\sinh x + 1 = M(x,y) \Rightarrow \dfrac{\partial M}{\partial y} = -\sin y\sinh x$
+</li><li>$-\sin y\cosh x = N(x) \Rightarrow \dfrac{\partial N}{\partial x} = -\sin y\sinh x$
+</li><li>且 $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x} \ \therefore$ 為正則
+</li><li>$\therefore u(x,y) = \displaystyle\int M dx + k(y)$
+</li><li>or
+</li><li>$u(x,y) = \displaystyle\int N dy + \ell(x)$
+</li></ul>
+<p class="plain">（黃框）</p>
+<ul class="lvl1"><li>
+$\cosh = \dfrac{e^{x}+e^{-x}}{2}$
+</li><li>$\sinh = \dfrac{e^{x}-e^{-x}}{2}$
+</li></ul>
+<p class="plain">（中上，黃字）</p>
+<ul class="lvl1"><li>
+$\therefore u = \displaystyle\int N(x,y)\,dy + \ell(x)$
+</li><li>$= -\cosh x \displaystyle\int \sin y\,dy + \ell(x)$
+</li><li>$= \cos y \cosh x + \ell(x)$　（紅底線）
+</li><li>$M(x,y) = \dfrac{\partial u}{\partial x} = \cos y \cdot \sinh x + \ell(x)$
+</li><li>$= \cos y \cdot \sinh x + \dfrac{d\ell(x)}{dx}$
+</li><li>$\therefore u(x,y) = \cos y \cdot \cosh x + x + C$
+</li><li>$u(1,2)$
+</li><li>$\therefore \ell(x) = x + C$
+</li></ul>
+<p class="plain">（右上，黃字直欄）</p>
+<ul class="lvl1"><li>
+$\displaystyle\int M(x,y)\,dx + k(y)$
+</li><li>$= \cos y \displaystyle\int (\sinh x + 1)\,dx + k(y)$
+</li><li>$= \cos y \cosh x + x + k(y)$　（紅底線）
+</li><li>$\ell(x) = x + k(y)$
+</li><li>$\ell(x) - x = k(y) = C$
+</li><li>$\ell(x) = C + x$
+</li><li>$\cos y \cosh x + x + C$
+</li><li>$x + 1$ [無法辨認]
+</ul>
+<hr>
+<p class="plain">（左中）</p>
+<ul class="lvl1"><li>
+e.g $-y\,dx + x\,dy = 0$
+</li><li>solve $-y = M \ ;\ \dfrac{\partial M}{\partial y} = -1$　$\uparrow$ 非正則
+</li><li>$x = N \ ;\ \dfrac{\partial N}{\partial x} = 1$
+</li><li>化正則
+</li><li>$\Rightarrow$ 原式乘上 $\dfrac{1}{x^{2}}$（紅圈圈起）$= \dfrac{-y\,dx + x\,dy}{x^{2}} = 0$（紅框）
+</li><li><span class="c-red">（紅字）</span>商數微分方程 $\Rightarrow d\left(\dfrac{y}{x}\right) = 0$
+</li><li>$\Downarrow$<span class="c-red">（紅字）</span>$\dfrac{-y\,dx+x\,dy}{x^{2}} = 0$
+</li><li>$\therefore \dfrac{y}{x} = C$
+</li><li>$y = Cx$
+</li></ul>
+<p class="plain">（右中，黃字）</p>
+<ul class="lvl1"><li>
+Nonexact Differential equation
+</li><li>$p(x,y)\,dx + q(x,y)\,dy = 0$
+</li><li>$\Rightarrow$ 以函數 $F(x,y)$ 乘進去
+</li><li>$F(x,y)\cdot p(x,y)\,dx + q(x,y)\cdot F(x,y)\,dy = 0 \cdots$ ①
+</li><li>若 (1) 為 exact $\Rightarrow$ 則 $F(x,y)$ 為積分因子
+</li></ul>
+<p class="plain">（紅字，指左式）積分因子　integrating factor</p>
+<p class="plain">（方框內，例）</p>
+<ul class="lvl1"><li>
+e.g $-y\,dx + x\,dy = 0$，積分因子 $\dfrac{1}{x^{2}}$
+</li><li>$\therefore -\dfrac{y}{x^{2}}dx + \dfrac{1}{x}dy = 0$
+</li><li>$\Rightarrow d\left(\dfrac{y}{x}\right) = 0$
+</li><li>$\Rightarrow \dfrac{y}{x} = C \Rightarrow y = xC$
+</li><li>整理係數以 $\dfrac{1}{y^{2}} \ ;\ \dfrac{1}{xy} \ ;\ \dfrac{1}{x^{2}+y^{2}}$ 亦為積分因子
+</li><li>H.W $\uparrow$ prove 有　（箭頭）化三個進去
+</li></ul>
+<p class="plain">（右中算草）</p>
+<ul class="lvl1"><li>
+積分因子 $\dfrac{1}{x^{2}}$
+</li><li>$\dfrac{-y}{x^{2}+y^{2}} + \dfrac{x}{x^{2}+y^{2}}$
+</li><li>$\dfrac{\partial}{\partial y}\dfrac{-y}{x^{2}+y^{2}}$　　$\dfrac{\partial}{\partial x}\dfrac{x}{x^{2}+y^{2}}$
+</li><li>$\dfrac{(-1)(x^{2}+y^{2}) - (-y)(2y)}{(x^{2}+y^{2})^{2}} = \dfrac{-x^{2}-y^{2}+2y^{2}}{(x^{2}+y^{2})^{2}} = \dfrac{-x^{2}+y^{2}}{(x^{2}+y^{2})^{2}}$
+</li><li>$\dfrac{(1)(x^{2}+y^{2}) - (x)(2x)}{(x^{2}+y^{2})^{2}} = \dfrac{x^{2}+y^{2}-2x^{2}}{(x^{2}+y^{2})^{2}} = \dfrac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}$
+</ul>
+<hr>
+<p class="plain">（底部）</p>
+<ul class="lvl1"><li>
+How to find integrating factor
+</li><li>若 $F(x,y)\,p(x,y)\,dx + F(x,y)\,Q(x,y)\,dy = 0$ 是 exact
+</li><li>則 $\dfrac{\partial}{\partial y}(FP) = \dfrac{\partial}{\partial x}(FQ)$
+</li><li>$\Rightarrow p\dfrac{\partial F}{\partial y} + F\dfrac{\partial p}{\partial y} = Q\dfrac{\partial F}{\partial x} + F\dfrac{\partial Q}{\partial x}$ ; let $F(x,y)$ 為 $F(x)$ 之函數 則 $\dfrac{\partial F}{\partial y} = 0$
+</li><li>$\because F\cdot\dfrac{\partial P}{\partial y} = Q\dfrac{\partial F}{\partial x} + P\dfrac{\partial Q}{\partial x}F$
+</li><li>（黃框）$\therefore Q\dfrac{\partial F}{\partial x} = F\cdot\dfrac{\partial P}{\partial y} - FP\cdot\dfrac{\partial Q}{\partial x}$
+</li><li>（黃框）$= F\left(\dfrac{\partial P}{\partial y} - P\dfrac{\partial Q}{\partial x}\right)$
+</li><li>（黃框）$\Rightarrow \dfrac{1}{F}\left(\dfrac{\partial F}{\partial x}\right) = \dfrac{1}{Q}\left(\dfrac{\partial P}{\partial y} - \dfrac{\partial Q}{\partial x}\right)$
+</li></ul>
+<p class="plain">（右側紅字）</p>
+<ul class="lvl1"><li>
+$\dfrac{\partial}{\partial x}(FM) = \dfrac{\partial}{\partial y}(FN)$
+</li><li>$F\dfrac{\partial M}{\partial x} + M\dfrac{\partial F}{\partial x} = F\dfrac{\partial M}{\partial y} + M\dfrac{\partial F}{\partial y}$
+</li><li>$\dfrac{1}{F}\left(\dfrac{\partial F}{\partial x}\right) = \dfrac{1}{N}\left(\dfrac{\partial M}{\partial y} - \dfrac{\partial N}{\partial x}\right)$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p26">
+  <header class="page-head"><span class="pnum">P.26</span><h2>The Matrix Eigenvalue problem（矩陣特徵值）</h2></header>
+  <div class="page-body">
+<div class="math-block">$$\frac{1}{F}\left(\frac{\partial F}{\partial x}\right)=\frac{1}{Q}\left(\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}\right)=\mathbb{R}$$</div>
+<div class="math-block">$$\Rightarrow \frac{1}{F}\left(\frac{\partial F}{\partial x}\right)=\mathbb{R}$$</div>
+<div class="math-block">$$F := \exp\int \mathbb{R}(x)\,dx=\exp\int \frac{1}{Q}\left(\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}\right)dx$$</div>
+<p class="plain">（黃字標題）<strong>The Matrix Eigenvalue problem</strong>（黃字，雙底線）矩陣特徵值</p>
+<ul class="lvl1"><li>
+$Ax=\lambda x$
+<ul class="lvl2"><li>
+（$x$ 下方黃字）value
+</li></ul>
+</li><li>$\lambda$ 使得存在 $x\neq 0$ 的解
+</li><li>稱為 Eigenvalue
+</li><li><span class="c-yellow">（黃字）</span>其對應的解稱為 Eigenvector
+</li></ul>
+<p class="plain">（左側紅字）</p>
+<div class="math-block">$$-4x_1+2x_2=0$$</div>
+<div class="math-block">$$2x_1-x_2=0$$</div>
+<div class="math-block">$$-6x_1=-3x_2$$</div>
+<div class="math-block">$$2x_1=x_2$$</div>
+<div class="math-block">$$\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}$$</div>
+<p class="plain">（左側紅字）</p>
+<div class="math-block">$$10+\lambda^2+7\lambda-4$$</div>
+<div class="math-block">$$\lambda^2+7\lambda+6=0$$</div>
+<div class="math-block">$$(\lambda+1)(\lambda+6)$$</div>
+<div class="math-block">$$-1,\,-6$$</div>
+<p class="plain">（右側主要推導）</p>
+<ul class="lvl1"><li>
+e.g. $A=\begin{bmatrix}-5&amp;2\\2&amp;-2\end{bmatrix}$；$x=\begin{bmatrix}x_1\\x_2\end{bmatrix}$
+</li><li>$Ax=\begin{bmatrix}-5&amp;2\\2&amp;-2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=\lambda\begin{bmatrix}x_1\\x_2\end{bmatrix}$
+</li><li>$-5x_1+2x_2=\lambda x_1$
+</li><li>$2x_1-2x_2=\lambda x_2$
+</li><li>$(-5-\lambda)x_1+2x_2=0$
+</li><li>$2x_1+(-2-\lambda)x_2=0$
+</li><li>$\Rightarrow (A-\lambda I)x_1=0$（紅線底線）
+</li><li>$\therefore \mathrm{Det}(\lambda')=\det(A-\lambda I)$
+</li><li>$=\begin{vmatrix}-5-\lambda&amp;2\\2&amp;-2-\lambda\end{vmatrix}=\lambda^2+7\lambda+6=0$
+</li><li>$\lambda=-1\ \text{or}\ -6$
+</li></ul>
+<p class="plain">（最右側）</p>
+<ul class="lvl1"><li>
+$\therefore$ 當 $\lambda=-1$ 時其對應的 eigenvector
+</li><li>代入
+</li><li>$\therefore -4x_1+2x_2=0$
+</li><li>$2x_1-x_2=0$
+</li><li>$\therefore$ 得 $x_2=2x_1$
+</li><li>其 eigenvector $x=\begin{bmatrix}1\\2\end{bmatrix}$
+</li><li>以 $\lambda=-6$ 代入
+</li><li>$x_1+2x_2=0$
+</li><li>$2x_1+4x_2=0$
+</li><li>$x=-2x_2$
+</li><li>其 eigenvector $x=\begin{bmatrix}-2\\1\end{bmatrix}$
+</li></ul>
+<p class="plain">（右側黃字）</p>
+<ul class="lvl1"><li>
+以 eigenvector 形成的向量空間
+</li><li>稱為 eigenspace
+</li><li>其為 $A$ 矩陣對應的 $\lambda$
+</ul>
+<hr>
+<ul class="lvl1"><li>
+e.g.
+</li><li>$A=\begin{bmatrix}-2&amp;2&amp;-3\\2&amp;1&amp;-6\\-1&amp;-2&amp;0\end{bmatrix}$ 求其 eigenvalue &amp; eigenvector
+</li><li>解 $AX=\lambda X$；$X=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$
+</li><li>$AX=\begin{bmatrix}-2&amp;2&amp;-3\\2&amp;1&amp;-6\\-1&amp;-2&amp;0\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\lambda\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$
+</li><li>$\Rightarrow$
+</li><li>$-2x_1+2x_2-3x_3=\lambda x_1$
+</li><li>$2x_1+x_2-6x_3=\lambda x_2$
+</li><li>$-x_1-2x_2=\lambda x_3$
+</li><li>$A-\lambda I=\begin{bmatrix}-2-\lambda&amp;2&amp;-3\\2&amp;1-\lambda&amp;-6\\-1&amp;-2&amp;-\lambda\end{bmatrix}$
+</li><li>$\det(A-\lambda I)=0$
+</li></ul>
+<p class="plain">（右欄）</p>
+<ul class="lvl1"><li>
+$\det(A-\lambda I)=\begin{vmatrix}2-\lambda&amp;2&amp;-3\\2&amp;(1-\lambda)&amp;-6\\1&amp;-2&amp;0-\lambda\end{vmatrix}$
+</li><li>$=(-2-\lambda)\begin{vmatrix}(1-\lambda)&amp;-6\\-2&amp;-\lambda\end{vmatrix}-2\begin{vmatrix}2&amp;-6\\-1&amp;(-\lambda)\end{vmatrix}-3\begin{vmatrix}2&amp;(1-\lambda)\\-1&amp;-2\end{vmatrix}$
+</li><li>$=(-2-\lambda)\left[-\lambda\cdot(1-\lambda)-12\right]-2\left[2(-\lambda)-6\right]-3\left[4+(1-\lambda)\right]$
+</li><li>$=(-2-\lambda)(\lambda^2-\lambda-12)-2(-2\lambda-6)-3(-\lambda-3)$
+</li><li>$=-\lambda^3-\lambda^2+21\lambda+45=0$
+</li><li>$-(\lambda+3)^2(\lambda-5)=0$
+</li><li>得 $\lambda=5$，$\lambda=-3$（重根）
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p27">
+  <header class="page-head"><span class="pnum">P.27</span><h2>（本頁無大標題，延續 Matrix Eigenvalue problem）</h2></header>
+  <div class="page-body">
+<p class="plain">（左上）</p>
+<ul class="lvl1"><li>
+$\lambda=5$ 代入
+</li><li>$\Rightarrow (A-5I)=\begin{bmatrix}-7&amp;2&amp;-3\\2&amp;-4&amp;-6\\-1&amp;-2&amp;-5\end{bmatrix}$
+</li><li>由高斯消去法 $=\begin{bmatrix}-1&amp;2&amp;-3\\0&amp;-\frac{24}{7}&amp;-\frac{48}{7}\\0&amp;0&amp;0\end{bmatrix}$
+</li><li>得 $-\frac{24}{7}x_2+\left(-\frac{48}{7}\right)x_3=0$
+</li><li>$-\dfrac{x_1}{7}+2x_2-3x_3=0$
+</li><li>若設 $x_3=-1$，$x_2=2$，$x_1=1$
+</li><li>$\therefore \lambda=5$ 時
+</li><li>其 eigenvector $=\begin{bmatrix}1\\2\\-1\end{bmatrix}$
+</li></ul>
+<p class="plain">（右上）</p>
+<ul class="lvl1"><li>
+$\lambda=-3$ 代入 $\Rightarrow A-\lambda I=\begin{bmatrix}1&amp;2&amp;-3\\2&amp;4&amp;-6\\-1&amp;-2&amp;3\end{bmatrix}$
+</li><li>由高斯消去法得 $\begin{bmatrix}1&amp;2&amp;-3\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}$
+</li><li>$x_1+2x_2-3x_3=0$
+</li><li>若設 $x_3=0 \Rightarrow x_1=-2x_2 \Rightarrow x=\begin{bmatrix}-2\\1\\0\end{bmatrix}$
+</li><li>設 $x_2=0 \Rightarrow 3x_3=x_1 \Rightarrow x=\begin{bmatrix}3\\0\\1\end{bmatrix}$
+</li></ul>
+<p class="plain"><span class="c-yellow">（黃字）</span></p>
+<ul class="lvl1"><li>
+<strong>eigen base</strong>（底線）→ 本徵基底
+</li><li><strong>Diagonalization</strong>（底線）→ 對角化
+</li><li>矩陣對角化：矩陣可因為基底轉而得到一個最簡單矩陣形式
+</li><li>但缺點是[無法辨認]性均不容易對角化，故找尋一組最佳基底使得矩陣對角陣
+</li></ul>
+<p class="plain">（右側例題）</p>
+<ul class="lvl1"><li>
+e.g. $A=\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}$
+</li><li>求 $\lambda$:
+</li><li>其行列式值 $\det(A)=\begin{vmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;1\end{vmatrix}=0$
+</li><li>$\therefore A^{-1}$ 不存在
+</li><li>$\det(A-\lambda I)=\begin{vmatrix}(1-\lambda)&amp;1&amp;0\\1&amp;(1-\lambda)&amp;0\\0&amp;0&amp;(1-\lambda)\end{vmatrix}$
+</li><li>$=(1-\lambda)\begin{vmatrix}(1-\lambda)&amp;0\\0&amp;(1-\lambda)\end{vmatrix}-\begin{vmatrix}1&amp;0\\0&amp;1-\lambda\end{vmatrix}+\begin{vmatrix}1&amp;1-\lambda\\0&amp;0\end{vmatrix}$
+</li><li>$=(1-\lambda)(1-\lambda)(1-\lambda)-(1-\lambda)=0$
+</li><li>$(1-\lambda)(\lambda^2-2\lambda)=0 \Rightarrow -\lambda(\lambda-1)(\lambda-2)=0$
+</li><li>$\lambda=0,1,2$
+</li><li>$\lambda=0$ 代入解 $\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=0$
+</li><li>$\Rightarrow x_3=0\ ;\ x_2+x_1=0$ 故 $x=\begin{bmatrix}-1\\1\\0\end{bmatrix}$
+</li><li>$\therefore x_2=-x_1$
+</li></ul>
+<p class="plain">（左下圓圈內）</p>
+<ul class="lvl1"><li>
+由 $\lambda=1$ 代入 $\begin{bmatrix}0&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}$
+</li><li>$x_2=0$，$x_1=0$，$x_3=2$（底線）
+</li><li>$x_3=1 \Rightarrow \begin{bmatrix}0\\0\\1\end{bmatrix}$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p28">
+  <header class="page-head"><span class="pnum">P.28</span><h2>（本頁無大標題，上半為 Matrix diagonalization 例題、下半為 一、線性微分方程）</h2></header>
+  <div class="page-body">
+<p class="plain">（左上）</p>
+<ul class="lvl1"><li>
+$\lambda=2$ 代入
+</li><li>$\begin{bmatrix}-1&amp;1&amp;0\\1&amp;-1&amp;0\\0&amp;0&amp;-1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}$
+</li><li>$-x_3=0\ ;\ x_1=x_2\quad \therefore x=\begin{bmatrix}1\\1\\0\end{bmatrix}$
+</li><li>$\Rightarrow P=\begin{bmatrix}1&amp;0&amp;1\\-1&amp;0&amp;1\\0&amp;1&amp;0\end{bmatrix}$
+</li><li>$\downarrow$
+</li><li>$P^{-1}AP=D$
+</li><li>$D$ 即為對角化矩陣
+</li><li>$\therefore D=P^{-1}AP$
+</li><li>$\therefore A=PDP^{-1}$
+</li></ul>
+<p class="plain">（右上）</p>
+<ul class="lvl1"><li>
+$-1-1=-2$
+</li><li>$-\dfrac{1}{2}\begin{bmatrix}1&amp;-1&amp;0\\0&amp;0&amp;1\\1&amp;1&amp;0\end{bmatrix}\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0&amp;1\\-1&amp;0&amp;1\\0&amp;1&amp;0\end{bmatrix}$
+</li><li>$=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;1\\2&amp;2&amp;0\end{bmatrix}\begin{bmatrix}1&amp;0&amp;1\\-1&amp;0&amp;1\\0&amp;1&amp;0\end{bmatrix}=\begin{bmatrix}0&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;4\end{bmatrix}$
+</li></ul>
+<p class="plain"><span class="c-red">（紅字）</span></p>
+<ul class="lvl1"><li>
+$\therefore A^n=PD^nP^{-1}$
+</li><li>$A^{20}=PD^{20}P^{-1}$
+</li><li>$=\begin{bmatrix}1&amp;0&amp;1\\-1&amp;0&amp;1\\0&amp;1&amp;0\end{bmatrix}\begin{bmatrix}0&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;2^{20}\end{bmatrix}\begin{bmatrix}\frac{1}{2}&amp;\frac{1}{2}&amp;0\\0&amp;0&amp;1\\\frac{1}{2}&amp;-\frac{1}{2}&amp;0\end{bmatrix}=\begin{bmatrix}2^{19}&amp;2^{19}&amp;0\\2^{19}&amp;2^{19}&amp;0\\0&amp;0&amp;1\end{bmatrix}$
+</ul>
+<hr>
+<p class="plain"><span class="c-yellow">（黃字）</span></p>
+<ul class="lvl1"><li>
+一、線性微分方程
+</li><li>若微分方程為 $y'+p(x)y=r(x)$
+</li><li>則此微分方程為非線性
+</li><li>(a) 以 $y$ 及 $y'$ 之[無法辨認]，為 $y(x)$ or $y'(t)$
+</li><li>(b) $p(x),\,r(x)$ 為 $x$ 之函數
+</li><li>若整理 $f(x)y'+p(x)y=r(x)$
+</li><li>$f(x)$ 為只含 $x$ 之函數
+</li></ul>
+<p class="plain">（黃字，虛線箭頭連出）</p>
+<ul class="lvl1"><li>
+$y'+\dfrac{p(x)}{f(x)}y=\dfrac{r(x)}{f(x)}$
+</li><li>$y'+Q(x)y=D(x)$
+</li></ul>
+<p class="plain">（黑字，右側）</p>
+<ul class="lvl1"><li>
+若 $r(x)=0$ 時
+</li><li>$\Rightarrow$ 齊次微分方程
+</li><li>$y'+p(x)y=0$
+</li><li>$\dfrac{dy}{dx}+p(x)y=0 \Rightarrow \dfrac{dy}{y}+p(x)\,dx=0$
+</li><li>$\therefore$ 其解 $\displaystyle\int \frac{dy}{y}+\int p(x)\,dx=0$
+</li><li>$\Rightarrow \displaystyle\int \frac{dy}{y}=-\int p(x)\,dx$
+</li><li>$\Rightarrow \ln y=-\int p(x)\,dx+C$
+</li><li>故 $y=e^{-\int p(x)\,dx+C}$
+</li><li>$=e^C\cdot e^{-\int p(x)\,dx}$
+</li><li>$=C_1 e^{\int p(x)\,dx}$
+</li></ul>
+<p class="plain">（黃字，左下）</p>
+<ul class="lvl1"><li>
+非齊次線性微分方程
+</li><li>若 $r(x)\neq 0$，則此方程稱為非齊次方程
+</li><li>$y'+p(x)y=r(x)$
+</li><li>$\Rightarrow \dfrac{dy}{dx}+p(x)y-r(x)=0$
+</li><li>$dy+\left[p(x)y-r(x)\right]dx=0$
+</li></ul>
+<p class="plain">（黃字，中）</p>
+<ul class="lvl1"><li>
+設積分因子 $F(x)$
+</li><li>$F(x)y'+F(x)p(x)y=r(x)\cdot F(x)$
+</li><li>$\because (F(x)y)'=F(x)y'+F'(x)y$
+</li><li>$Let\ h(x)=\int p(x)\,dx$ 則 $h'(x)=p(x)$
+</li><li>$\dfrac{dF(x)}{F}=p(x)\,dx \Rightarrow \ln|F(x)|=\int p(x)\,dx$
+</li><li>則 $\ln|F(x)|=\int p(x)\,dx=h(x)$
+</li><li>$\therefore F(x)=e^{h(x)}$
+</li><li>則 $F(x)y'+F(x)p(x)y=r(x)F(x)$
+</li></ul>
+<p class="plain">（黃字，右）</p>
+<ul class="lvl1"><li>
+$\therefore (y\,e^{h(x)})'=r(x)\,e^{h(x)}$
+</li><li>積分 $y\,e^{h(x)}=\displaystyle\int e^{h(x)}r(x)\,dx+C$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p29">
+  <header class="page-head"><span class="pnum">P.29</span><h2>（本頁無大標題，線性微分方程之公式與例題）</h2></header>
+  <div class="page-body">
+<p class="plain">（左上）</p>
+<ul class="lvl1"><li>
+$\therefore y(x)=e^{-h(x)}\left[\displaystyle\int e^{h(x)}r(x)\,dx+C\right]$
+</li><li>其中 $h(x)=\int p(x)\,dx$
+</li><li>（紅線弧線標示，下方小字）do
+</li></ul>
+<p class="plain">（黃字，右上）</p>
+<ul class="lvl1"><li>
+整理 $y'+p(x)y=r(x)$ 之解題步驟
+</li><li>① 先算 $h(x)=\int p(x)\,dx$
+</li><li>② 代入公式
+</li><li>$\Rightarrow y(x)=e^{-h(x)}\left[\displaystyle\int e^{h(x)}r(x)\,dx+C\right]$
+</li></ul>
+<p class="plain">（例題）</p>
+<ul class="lvl1"><li>
+e.g.
+</li><li>$y'+\tan x\,y=\sin 2x$（$\sin 2x$ 下畫紅線）
+</li><li>sol: $\because r(x)=\sin 2x\neq 0 \therefore$ 非齊次線性微分方程
+</li><li>由標準式 $y'+p(x)y=r(x)$
+</li><li>$y(0)=1$
+</li><li>求 $y(x)=$
+</li></ul>
+<p class="plain">（左側紅字）</p>
+<ul class="lvl1"><li>
+$p(x)=\tan x$
+</li><li>$r(x)=\sin 2x$
+</li><li>$h(x)$
+</li></ul>
+<p class="plain">（中）</p>
+<ul class="lvl1"><li>
+$p(x)=\tan x\ ;\ r(x)=\sin 2x$
+</li><li>$\therefore h(x)=\displaystyle\int \tan x\,dx=\int \frac{\sin x}{\cos x}\,dx=-\int \frac{d\cos x}{\cos x}=-\ln|\cos x|=\ln|\sec x|$
+</li><li>Step 2
+</li><li>$e^{h(x)}=e^{\ln|\sec x|}=\sec x$
+</li><li>$e^{h(x)}r(x)=\sec x\cdot\sin 2x=\sec x\cdot 2\sin x\cos x=\dfrac{1}{\cos x}\cdot 2\sin x\cos x$（箭頭）$=2\sin x$
+</li><li><span class="c-red">（紅字）</span>$\sin 2x=2\sin x\cos x$
+</li><li>$e^{-h(x)}=e^{-\ln|\sec x|}=\cos x$
+</li><li><span class="c-red">（紅字）</span>$y(x)=\cos x\left[\displaystyle\int \sec x\sin 2x\,dx+C\right]$
+</li></ul>
+<p class="plain">（右下紅字）</p>
+<ul class="lvl1"><li>
+$=\cos x\left[\displaystyle\int \frac{1}{\cos x}\sin x\cos x\,dx+C\right]$
+</li><li>$=\cos x(-2\cos x+C)$
+</li><li>$=-2\cos^2 x+C\cos x$
+</li><li>代入 $y(0)=1$
+</li><li>$-2+C=1$
+</li><li>$C=3$
+</li><li>（紅框）$y(x)=3\cos x-2\cos^2 x$
+</li></ul>
+<p class="plain">（中下）</p>
+<ul class="lvl1"><li>
+$\therefore y(x)=e^{-h(x)}\left[\displaystyle\int e^{h(x)}r(x)\,dx+C\right]$
+</li><li>$=\cos x\left[\displaystyle\int 2\sin x\,dx+C\right]$
+</li><li>$=\cos x\left[-2\cos x+C\right]$
+</li><li>$=\cos x\cdot -2\cos^2 x$
+</li><li>又 $y(0)=1$ 代入 $C=3$
+</li><li>$\therefore y(x)=3\cos x-2\cos^2 x$
+</ul>
+<hr>
+<p class="plain">（左下電路）</p>
+<ul class="lvl1"><li>
+[圖：單迴路電路。左側直流電源（上長下短）標 48V；上方電阻標 $11\Omega$；下方電感（線圈）標 $L=0.1H$；右上標 $I(0)=0$，其下寫「求 $I(t)=$」]
+</li><li>由 KVL:
+</li><li>$E(t)=RI+L\dfrac{dI}{dt}$
+</li><li>$=RI+L\cdot I'$
+</li><li>$ODE=y'+p(x)y=r(x)$
+</li><li>$\Rightarrow I'+\dfrac{R}{L}I=\dfrac{E(t)}{L}$
+</li><li>$\therefore p(x)=\dfrac{R}{L}$，$r(x)=\dfrac{E(t)}{L}\neq 0$
+</li></ul>
+<p class="plain">（中下）</p>
+<ul class="lvl1"><li>
+$\Rightarrow$ 非齊次線性微分方程
+</li><li>$I(t)=e^{-\frac{R}{L}t}\left[\displaystyle\int e^{\frac{R}{L}t}\cdot\frac{E}{L}\,dt+C\right]$
+</li><li>$=e^{-\frac{R}{L}t}\left[\dfrac{E}{L}\cdot\dfrac{L}{R}e^{\frac{R}{L}t}+C\right]$
+</li><li>$=\dfrac{E}{R}+C\cdot e^{-\frac{R}{L}t}$
+</li><li>$I(0)=\dfrac{E}{R}+C=0 \Rightarrow C=-\dfrac{E}{R}$
+</li><li>$\therefore I(t)=\dfrac{E}{R}\left(1-e^{-\frac{R}{L}t}\right)$
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p30">
+  <header class="page-head"><span class="pnum">P.30</span><h2>（本頁無大標題：Bernoulli 型降階 + 二階線性微分方程）</h2></header>
+  <div class="page-body">
+<p class="plain">（第一欄）</p>
+<ul class="lvl1"><li>
+$y'+p(x)y=q(x)\cdot y^a$
+</li><li>$\Rightarrow$ 如何降至 Linear 微分方程
+</li><li>$\Rightarrow y'=q(x)\cdot y^a-p(x)y$
+</li><li>令 $u=y^{1-a}$
+</li><li>$u'=(1-a)y^{-a}\cdot\left[q(x)\cdot y^a-p(x)y\right]$
+</li><li>$=(1-a)\cdot\left[q(x)-p(x)\dfrac{y}{y^a}\right]$
+</li><li>$\therefore u'=(1-a)\cdot\left[q(x)-p(x)u\right]$
+</li><li>用公式去解非齊次微分方程
+</li><li>$h(x)=(1-a)\displaystyle\int p(x)\,dx$
+</li><li>$u(x)=e^{-h(x)}\cdot\left[\displaystyle\int e^{h(x)}(1-a)q(x)\,dx+C\right]=y^{1-a}$
+</li><li>$y''+y=1$
+</li><li>pf $y_1=1+\cos x,\,y_2=1+\sin x$ 為其解
+</li><li>但 $y_1+y_2$ 非其解
+</li><li>pf: $y_1'=-\sin x,\,y_1''=-\cos x$
+</li><li>$\Rightarrow y_1''+y_1=-\cos x+1+\cos x=1$
+</li><li>$\therefore y_1$ 為其解
+</li></ul>
+<p class="plain">（第二欄）</p>
+<ul class="lvl1"><li>
+e.g. $y'=Ay-By^2$，求 $y=$
+</li><li>其中 $A,B$ 為 constant
+</li><li>sol: $y'-Ay=-By^2$
+</li><li>$Let\ u=y^{1-2}=y^{-1}$
+</li><li>則 $u'=-y^{-2}\cdot y'$
+</li><li>$=-y^{-2}\left(Ay-By^2\right)$
+</li><li>$=B-Ay^{-1}$
+</li><li>$=B-Au$
+</li><li>$\Rightarrow u'+Au=B$
+</li><li>（箭頭標示）$p(x)$　$r(x)$
+</li><li>$h(x)=\int p(x)\,dx=\int A\,dt=At$
+</li><li>$u=e^{-h(x)}\left[\displaystyle\int e^{h(x)}\cdot B\,dt+C\right]$
+</li><li>$=e^{-At}\cdot\left[\displaystyle\int e^{At}\cdot B\,dt+C\right]$
+</li><li>$=e^{-At}\cdot\left[\dfrac{e^{At}}{A}B+C\right]$
+</li><li>$=\dfrac{B}{A}+Ce^{-At}=\dfrac{B+CAe^{-At}}{A}$
+</li><li>$\Rightarrow y=u^{-1}=\dfrac{A}{B+CAe^{-At}}$
+</li></ul>
+<p class="plain">（第三欄）</p>
+<ul class="lvl1"><li>
+二階線性微分方程
+</li><li>$y''+p(x)y'+q(x)y=r(x)$
+</li><li>若 $r(x)=0 \Rightarrow$ 齊次
+</li><li>$r(x)\neq 0 \Rightarrow$ 非齊次
+</li><li>$y''=\dfrac{d^2y}{dx^2}\ ;\ y''=\dfrac{d^2y}{dt^2}$
+</li><li>$y''+25y=e^{-x}\cos x \Rightarrow$ 非齊次
+</li><li>$xy''+y'+xy=0\ \text{or}\ y''+\dfrac{1}{x}y'+y=0 \Rightarrow$ 齊次
+</li><li>$y''+{y'}^2=0\ \text{or}\ y''+\dfrac{{y'}^2}{y}=0 \Rightarrow$ 非線性
+</li><li>微分方程之解
+</li><li>若存在一函數 $h(x)$ 以 $h(x)$ 取代 $y(x)$
+</li><li>$h'(x)$ 取代 $y'(x)$，$h''(x)$ 取代 $y''(x)$
+</li><li>則稱 $h(x)$ 式為 $y''+p(x)y'+q(x)y=0$
+</li><li>e.g: $y_1=\cos x,\,y_2=\sin x,\,y_3=4$，則 $y_1-2y_2$
+</li><li>是否為 $y''+y=0$ 之解
+</li><li>sol: $y_1'=-\sin x,\,y_1''=-\cos x$
+</li><li>代入 $y''+y=-\cos x+\cos x=0 \Rightarrow y_1$ 為其解
+</li><li>$y_2'=\cos x,\,y_2''=-\sin x$
+</li><li>$y''+y=-\sin x+\sin x=0 \Rightarrow y_2$ 為其解
+</li><li>$y_3=4.7\cos x-2\sin x$，$y_3''=-4.7\cos x+2\sin x$
+</li><li>$y_3'=-4.7\sin x-2\cos x$
+</li><li>$y''+y=(-4.7\cos x+2\sin x)+(4.7\cos x-2\sin x)=0$
+</li><li>$\Rightarrow y_3$ 為其解
+</li><li>$\therefore$ 若 $y_1,y_2$ 為齊次線性微分方程之解
+</li><li>則 $y_1$ 與 $y_2$ 的線性疊加也是其解 $y_3=c_1y_1+c_2y_2$
+</li></ul>
+<p class="plain">（左下）</p>
+<ul class="lvl1"><li>
+$\therefore y_1$ 為其解
+</li><li>$y_3=y_1-y_2=2+\sin x+\cos x$
+</li><li>$y_3'=\cos x-\sin x,\,y_3''=-\sin x-\cos x$
+</li><li>$\Rightarrow y_3''+y_3=(-\sin x-\cos x)+(2+\sin x+\cos x)\neq 1$
+</li><li>$\therefore y_3$ 非其解
+</li><li>e.g 以代入公式法驗 $y_1=x^2,\,y_2=1$
+</li><li>為 $y''y-x{y'}^2=0$ 之解
+</li><li>但 $y_3=y_1+y_2$ 非其解
+</li><li>pf: $y_1'=2x,\,y_1''=2$
+</li><li>$\Rightarrow y_1''y_1-xy_1'^2=2x^2-x\cdot 2x=0$
+</li><li>$\therefore y_1$ 為其解
+</li><li>$y_2=0,\,y_2''=0$
+</li><li>$\Rightarrow y_2''y_2-xy_2'^2=0-0=0$
+</li><li>$\therefore y_2$ 為其解
+</li><li>$y_3=x^2+1,\,y_3'=2x,\,y_3''=2$
+</li><li>$\Rightarrow y_3''y_3-xy_3'^2=2(x^2+1)-x\cdot 2x\neq 0$
+</li><li>$\therefore y_3$ 非其解
+</li></ul>
+<p class="plain">（右下）</p>
+<ul class="lvl1"><li>
+$y''+p(x)y'+q(x)y=0$，若 $y_1$ 與 $y_2$ 為其解
+</li><li>試證 $y_3=c_1y_1+c_2y_2$ 亦為其解
+</li><li>pf: $\because y_1''+p(x)y_1'+q(x)y_1=0$
+</li><li>$y_2''+p(x)y_2'+q(x)y_2=0$
+</li><li>$y_3=c_1y_1+c_2y_2$，$y_3'=c_1y_1'+c_2y_2'$，$y_3''=c_1y_1''+c_2y_2''$
+</li><li>$\therefore y_3''+p(x)y_3'+q(x)y_3$
+</li><li>$=(c_1y_1''+c_2y_2'')+p(x)\cdot(c_1y_1'+c_2y_2')+q(x)(c_1y_1+c_2y_2)$
+</li><li>$=c_1y_1''+c_2y_2''+c_1p(x)y_1'+c_2p(x)y_2'+c_1q(x)y_1+c_2q(x)y_2$
+</li><li>$=c_1\cdot 0+c_2\cdot 0=0\ ,\ y_3$ 為其解
+</li></ul>
+  </div>
+</section>
+<section class="page" id="p31">
+  <header class="page-head"><span class="pnum">P.31</span><h2>初值問題：通解</h2></header>
+  <div class="page-body">
+<p class="plain"><span class="c-blue">（藍字）</span><strong>初值問題：通解</strong></p>
+<div class="math-block">$$y''+p(x)y'+q(x)y=0$$</div>
+<div class="math-block">$$y(x_0)=k_0\ ;\ y'(x_0)=k_1$$</div>
+<p class="plain">（黃字，分別在 $y(x_0)=k_0$ 與 $y'(x_0)=k_1$ 下畫底線並引出箭頭註記）</p>
+<ul class="lvl1"><li>
+通過 $(x_0,k_0)$ 之點
+</li><li>在 $(x_0,k_1)$ 之斜率
+</li></ul>
+<p class="plain"><span class="c-red">（紅字）</span><strong>通解：</strong> $y=C_1y_1+C_2y_2$<br>其中 $y_1$ 與 $y_2$ 為通解</p>
+<p class="plain">[圖：黃色座標軸，縱軸標 $y_2$、橫軸標 $y_1$；圖旁黃字註記「其中 $y_1$ 與 $y_2$ 要獨立解」]</p>
+<p class="plain"><span class="c-red">（紅字）</span><strong>特解：</strong><br>以 $y(x_0)=k_0$ 與 $y'(x_0)=k_1$ 之條件代入 $y''+p(x)y'+q(x)y=0$<br>可以解出 $C_1$ 與 $C_2$ 之特別值，<br>使解為唯一，稱為特解</p>
+<p class="plain"><strong>e.g.</strong> $y''+y=0,\ y(0)=3\ ;\ y'(0)=-0.5$<br>求 $y=$<br>Sol: 以例題知 $y=\cos x$ 與 $y=\sin x$ 為其解<br>$\therefore\ y=C_1\cos x+C_2\sin x$<br>$\therefore$ 其特解：$y'=-C_1\sin x+C_2\cos x=C_2=-0.5$<br>$y(0)=3=C_1\cos 0-0.5\sin 0$<br>$C_1=3$<br>$y=3\cos x-0.5\sin x$ 　#</p>
+<hr>
+<p class="plain"><span class="c-yellow">（黃字）</span><strong>定義：通解、基底、特解</strong></p>
+<p class="plain">在一個開區間中，若 $y_1$ 與 $y_2$ 為 ODE<br>$\Rightarrow\ y''+p(x)y'+q(x)y=0$ 的解<br>且 $y_1$ 和 $y_2$ 是不成比例的（獨立）<br>$C_1$ 與 $C_2$ 是任意常數<br>而 $y_1$ 和 $y_2$ 稱為此方程式的基底：其 $y=C_1y_1+C_2y_2$ 為通解</p>
+<p class="plain">（黃字，箭頭指向通解式中 $C_1,C_2$ 之處）<br>以特定 $C_1$ 與 $C_2$ 之值為特解</p>
+<p class="plain"><span class="c-yellow">（黃字）</span><br>若(2) $y_1=ky_2$<br>or<br>$y_2=\ell y_1$<br>稱 $y_1$ 與 $y_2$ 為比例關係<br>若 $\ell y_1+ky_2=0$ 則為線性獨立<br>只有在 $k$ 與 $\ell$ 為零時才成立<br>則稱 $y_1$ 與 $y_2$ 為線性獨立</p>
+<p class="plain"><span class="c-yellow">（黃字）</span><br>若存在不同時為零的常數 $k$ 及 $\ell$ 使<br>$\ell y_1+ky_2=0$ 仍成立<br>則稱線性相依<br>$\Rightarrow\ y_1=-\dfrac{\ell}{k}y_2$</p>
+<hr>
+<p class="plain"><strong>基底：</strong> $y''+p(x)y'+q(x)y=0$<br>基底就是其二個線性獨立解</p>
+<p class="plain"><strong>e.g.</strong> 用代入證明法 $y_1=e^{x}$，$y_2=e^{-x}$ 為ODE<br>$y''-y=0$ 之解</p>
+<p class="plain">Sol: 當 $y_1=e^{x}$ 時代入<br>$y_1''-y_1=e^{x}-e^{x}=0$，$\therefore$ 為其解<br>當 $y_2=e^{-x}$ 時代入<br>$y_2''-y_2=e^{-x}-e^{x}=0$，$\therefore$ 亦為其解<br>$\therefore$ 其通解，$y=C_1e^{x}+C_2e^{-x}$</p>
+<p class="plain">（左側）<br>再解</p>
+<div class="math-block">$$\begin{cases} y''-y=0 \\ y(0)=6 \\ y'(0)=-2 \end{cases}$$</div>
+<p class="plain">（右側）</p>
+<div class="math-block">$$\begin{cases} C_1e^{0}+C_2e^{0}=6 \\ C_1e^{0}-C_2e^{0}=-2 \end{cases}$$</div>
+<div class="math-block">$$\Rightarrow\ \begin{cases} C_1+C_2=6 \\ C_1-C_2=-2 \end{cases}$$</div>
+<div class="math-block">$$\Rightarrow 2C_1=4$$</div>
+<div class="math-block">$$C_1=2$$</div>
+<div class="math-block">$$C_2=4$$</div>
+<p class="plain">其特解</p>
+<div class="math-block">$$y=2e^{x}+4e^{-x}$$</div>
+<div class="math-block">$$y'=2e^{x}-4e^{-x}$$</div>
+<div class="math-block">$$y''=2e^{x}-4e^{-x}$$</div>
+<div class="math-block">$$y''=2e^{x}+4e^{-x}$$</div>
+<div class="math-block">$$\therefore\ y''-y=(2e^{x}+4e^{-x})-(2e^{x}+4e^{-x})=0$$</div>
+<hr>
+<p class="plain"><span class="c-blue">（藍字）</span><strong>Reduction of order</strong></p>
+<p class="plain"><span class="c-yellow">（黃字）</span>若一 ODE 其中一解已知，則第二個線性獨立解<br>可以用降階，將二階 ODE，降為一階，而解出</p>
+<p class="plain"><strong>e.g.</strong><br>$(x^2-x)y''-xy'+y=0$；若 $y=x$ 為其一解，求解的基底</p>
+<p class="plain">Sol: $(x^2-x)x''-xx'+x=0$<br>已知 $y=x$ 為其一解 $Y_2=uy_1=ux$<br>則 $y'=u'x+u$，$y''=u'+u'+u''x$<br>$=u''x+2u'$</p>
+<p class="plain">（右側）代入ODE</p>
+<div class="math-block">$$=)\ (x^2-x)(u''x+2u')+x(u'x+u)+ux$$</div>
+<div class="math-block">$$=x(x^2-x)u''+2(x^2-x)u'-x^2u'-ux+ux$$</div>
+<div class="math-block">$$=x(x^2-x)u''+(2x^2-2x-x^2)u'$$</div>
+<div class="math-block">$$=(x^2-x)u''+(x-2)u'=0\ \cdots\ \text{①}$$</div>
+<p class="plain">令 $v=u'\Rightarrow v'=u''\Rightarrow$ ①式 $(x^2-x)v'+(x-2)v=0$</p>
+<p class="plain">（左下）<br>$\therefore$ 解 $(x^2-x)v'+(x-2)v=0$</p>
+<div class="math-block">$$\Rightarrow)\ (x^2-x)\frac{dv}{dx}=-(x-2)v$$</div>
+<div class="math-block">$$\Rightarrow)\ \frac{dv}{v}=-\frac{(x-2)}{(x^2-x)}\,dx$$</div>
+<div class="math-block">$$\Rightarrow)\ -\frac{(x-2)}{x(x-1)}\int dx=\left(\frac{A}{x}+\frac{B}{x-1}\right)dx=\left(\frac{-2}{x}+\frac{1}{(x-1)}\right)dx\ \cdots\ \text{(b)}$$</div>
+<p class="plain">（中下）</p>
+<div class="math-block">$$\therefore\ \ln|v|=\ln|x-1|-2\ln|x|$$</div>
+<div class="math-block">$$\Rightarrow)\ v=\frac{x-1}{x^2}=u'$$</div>
+<div class="math-block">$$\Rightarrow)\ \frac{du}{dx}=\frac{x-1}{x^2}$$</div>
+<div class="math-block">$$du=\left(\frac{x-1}{x^2}\right)dx=\left(\frac{x}{x^2}-\frac{1}{x^2}\right)dx$$</div>
+<div class="math-block">$$=\left(\frac{1}{x}-\frac{1}{x^2}\right)dx\ \cdots\ \text{(c)}$$</div>
+<p class="plain">（右下，黃字）積分回式</p>
+<div class="math-block">$$u=\ln|x|+\frac{1}{x}$$</div>
+<div class="math-block">$$\therefore\ y_2=uy_1=\left(\ln|x|+\frac{1}{x}\right)x$$</div>
+<div class="math-block">$$=x\ln|x|+1$$</div>
+  </div>
+</section>
+<section class="page" id="p32">
+  <header class="page-head"><span class="pnum">P.32</span><h2>降階法（Reduction of order）與 Homogeneous Linear ODE</h2></header>
+  <div class="page-body">
+<p class="plain">（左上，接續前頁）</p>
+<div class="math-block">$$\frac{y_2}{y_1}=x\ln|x|+1\neq constant$$</div>
+<p class="plain">$\therefore\ y_2$ 與 $y_1$ 為線性獨立<br>$\therefore$ 通解 $y=C_1y_1+C_2y_2$</p>
+<div class="math-block">$$=C_1x+C_2(x\ln|x|+1)\quad \#$$</div>
+<p class="plain">（中上）<br>降階: $y''+p(x)y'+q(x)y=0$<br>若已知其一解 $y_1$，可設另一解 $y_2=uy_1$<br>其中 $u\neq constant$<br>則 $y'=y_2'=u'y_1+uy_1'\ \cdots\ (a)$<br>$y''=y_2''=u''y_1+u'y_1'+u'y_1'+uy_1''$<br>$=u''y_1+2u'y_1'+uy_1''\ \cdots\ (b)$</p>
+<p class="plain">（右上）<br>(a)(b)代入方程式</p>
+<div class="math-block">$$(u''y_1+2u'y_1'+uy_1'')+p(x)(u'y_1+uy_1')+q(x)\cdot uy_1=0$$</div>
+<div class="math-block">$$\Rightarrow\ u''y_1+u'(2y_1'+p(x)y_1)+u(y_1''+p(x)y_1'+q(x)y_1)=0$$</div>
+<div class="math-block">$$\Rightarrow\ u''y_1+u'(2y_1'+p(x)y_1)=0\ \cdots\ (c)$$</div>
+<p class="plain">let $G=u'\ \Rightarrow\ G'=u''$<br>$\therefore$ (c)式 $G'y_1+G(2y_1'+p(x)y_1)=0\ \cdots\ (d)$</p>
+<p class="plain">（中，接續）</p>
+<div class="math-block">$$\frac{dG}{G}=-\left(\frac{2\dfrac{dy_1}{dx}}{y_1}+p(x)\right)dx$$</div>
+<div class="math-block">$$=-\frac{2\,dy_1}{y_1}-p(x)dx$$</div>
+<p class="plain"><span class="c-yellow">（黃字）</span>積分 $\ln|G|=-2\ln|y_1|-\int p(x)dx$</p>
+<div class="math-block">$$G=y_1^{-2}\cdot e^{-\int p(x)dx}=\frac{e^{-\int p(x)dx}}{y_1^{2}}$$</div>
+<p class="plain">（黃字，右側）</p>
+<div class="math-block">$$\frac{du}{dx}=G=\frac{e^{-\int p(x)dx}}{y_1^{2}}$$</div>
+<div class="math-block">$$\Rightarrow du=\left(\frac{e^{-\int p(x)dx}}{y_1^{2}}\right)dx$$</div>
+<div class="math-block">$$\therefore\ u=\int\frac{e^{-\int p(x)dx}}{y_1^{2}}\,dx$$</div>
+<p class="plain">（紅框）</p>
+<div class="math-block">$$\therefore\ y_2=uy_1$$</div>
+<div class="math-block">$$=y_1\cdot\int\frac{e^{-\int p(x)dx}}{y_1^{2}}\,dx$$</div>
+<p class="plain">（紅字，框下）公式</p>
+<hr>
+<p class="plain"><strong>e.g</strong> $(x^2-x)y''-xy'+y=0$<br>已知其一解 $y_1=x$，求另一解</p>
+<p class="plain">Sol: 由 $y_2=y_1\cdot\displaystyle\int\frac{e^{-\int p(x)dx}}{y_1^{2}}\,dx$</p>
+<div class="math-block">$$y''-\frac{x}{x^2-x}y'+\frac{1}{x^2-x}y=0$$</div>
+<div class="math-block">$$\therefore\ y_2=x\cdot\int\frac{e^{-\int\frac{1}{x-1}dx}}{x^2}\,dx$$</div>
+<div class="math-block">$$=x\cdot\int\frac{e^{-\ln|x-1|}}{x^2}\,dx$$</div>
+<div class="math-block">$$=x\cdot\int\frac{e^{\ln|x-1|^{-1}}}{x^2}\,dx$$</div>
+<div class="math-block">$$=x\cdot\int\frac{x-1}{x^2}\,dx$$</div>
+<div class="math-block">$$=x\left[\int\frac{1}{x}-\frac{1}{x^2}\right]dx$$</div>
+<div class="math-block">$$=x\left[\ln|x|+\frac{1}{x}\right]$$</div>
+<div class="math-block">$$=x\ln|x|+1$$</div>
+<hr>
+<p class="plain">（虛線框內）<br><strong>e.g</strong> $y''-y=0$<br>Sol: 設其解 $y=e^{\lambda x}$<br>則 $y'=\lambda e^{\lambda x}$ , $y''=\lambda^2e^{\lambda x}$</p>
+<div class="math-block">$$\Rightarrow \lambda^2e^{\lambda x}-e^{\lambda x}=0$$</div>
+<div class="math-block">$$\lambda^2-1=0$$</div>
+<div class="math-block">$$(\lambda+1)(\lambda-1)=0$$</div>
+<div class="math-block">$$\lambda=-1\ or\ 1$$</div>
+<p class="plain">$\therefore\ y_1=e^{x},\ y_2=e^{-x}$ 為其解<br>通解: $y=C_1e^{x}+C_2e^{-x}$</p>
+<p class="plain"><strong>e.g</strong> $y''+y'-2y=0$<br>$y(0)=4$；$y'(0)=-5$<br>Sol: 設 $y=e^{\lambda x}$<br>則 $y'=\lambda e^{\lambda x}$ , $y''=\lambda^2e^{\lambda x}$</p>
+<div class="math-block">$$\Rightarrow\ \lambda^2e^{\lambda x}+\lambda e^{\lambda x}-2e^{\lambda x}=0$$</div>
+<div class="math-block">$$\lambda^2+\lambda-2=0$$</div>
+<div class="math-block">$$(\lambda+2)(\lambda-1)=0$$</div>
+<div class="math-block">$$\lambda=-2\ or\ 1$$</div>
+<p class="plain">$\therefore\ y_1=e^{-2x},\ y_2=e^{x}$ 為其解<br>通解: $y=C_1e^{-2x}+C_2e^{x}$<br>$\because$ 當 $x=0$ , $y=4$</p>
+<div class="math-block">$$\Rightarrow\ C_1+C_2=4\ \cdots\ \text{①}$$</div>
+<p class="plain">又當 $x=0$ , $y'(0)=-5$</p>
+<div class="math-block">$$\Rightarrow\ -2C_1+C_2=-5\ \cdots\ \text{②}$$</div>
+<p class="plain">①-②</p>
+<div class="math-block">$$\Rightarrow 3C_1=9$$</div>
+<div class="math-block">$$C_1=3\ ,\ C_2=1$$</div>
+<p class="plain">特解 $y=3e^{-2x}+e^{x}$</p>
+<hr>
+<p class="plain"><span class="c-blue">（藍字）</span><strong>Homogeneous Linear ODE</strong></p>
+<p class="plain"><span class="c-yellow">（黃字）</span></p>
+<div class="math-block">$$y''+p(x)y'+q(x)y=0$$</div>
+<p class="plain">$\Rightarrow$ when $p(x)=a$ ; $q(x)=b$<br>則 $y''+ay'+by=0$ -- ①<br>稱為常係數二階齊次線性方程<br>其解：設以 $y=e^{\lambda x}$ 代入 ①<br>($\because\ e^{\lambda x}$ 的一次、二次、高次導數包含其 $e^{\lambda x}$)<br>$\therefore\ y=e^{\lambda x}$ , $y'=\lambda e^{\lambda x}$ , $y''=\lambda^2e^{\lambda x}$</p>
+<div class="math-block">$$\Rightarrow\ \lambda^2e^{\lambda x}+a\lambda e^{\lambda x}+be^{\lambda x}=0$$</div>
+<div class="math-block">$$\Rightarrow\ \lambda^2+a\lambda+b=0\ \text{特徵方程式}$$</div>
+<div class="math-block">$$\therefore\ \lambda=\frac{-a\pm\sqrt{a^2-4b}}{2}$$</div>
+<div class="math-block">$$\lambda=\lambda_2=\frac{-a-\sqrt{a^2-4b}}{2}$$</div>
+<p class="plain">$\therefore$ 其解 $y=e^{\lambda_1x}$ , $y=e^{\lambda_2x}$</p>
+<div class="math-block">$$y=C_1e^{\lambda_1x}+C_2e^{\lambda_2x}$$</div>
+<p class="plain">（右側，重根情形）<br>若 $a^2-4b=0$<br>重根 $\lambda_1=\lambda_2=-\dfrac{a}{2}$ $\therefore$ 其為重根<br>得 $y_1=e^{\lambda_1x}$ , $y_2=e^{\lambda_1x}$<br>無法形成獨立基底 $\dfrac{y_1}{y_2}=k$<br>$\therefore$ 無法直接線性組合<br>用 Reduction of Order 求另一根 $y_2=uy_1$</p>
+<div class="math-block">$$\therefore\ y_2'=u'y_1+uy_1'\ \text{--- ①}$$</div>
+<div class="math-block">$$y_2''=u''y_1+u'y_1'+u'y_1'+uy_1''\ \text{--- ②}$$</div>
+<p class="plain">（①② 右側大括號）代入原式</p>
+<p class="plain">取 $C_1=1$ , $C_2=0\ \Rightarrow\ u=x$</p>
+<div class="math-block">$$\therefore\ y_2=uy_1=xy_1=xe^{-\frac{a}{2}x}$$</div>
+<p class="plain">通解 $\because\ y=C_1y_1+C_2y_2=C_1e^{-\frac{a}{2}x}+C_2xe^{-\frac{a}{2}x}$</p>
+  </div>
+</section>
+<section class="page" id="p33">
+  <header class="page-head"><span class="pnum">P.33</span><h2>常係數齊次線性 ODE（重根、共軛複數根、微分算子）</h2></header>
+  <div class="page-body">
+<p class="plain">（左欄，由上到下）</p>
+<p class="plain"><strong>e.g</strong><br>$y''+6y'+9y=0$<br>求 $y$<br>Sol: 設 $y=e^{\lambda x}$<br>則 $y'=\lambda e^{\lambda x}$ , $y''=\lambda^2e^{\lambda x}$</p>
+<div class="math-block">$$\Rightarrow\ \lambda^2e^{\lambda x}+6\lambda e^{\lambda x}+9e^{\lambda x}=0$$</div>
+<div class="math-block">$$(\lambda+3)^2=0\ \Rightarrow\ \lambda_1=\lambda_2=-3$$</div>
+<p class="plain">即 $y_1=e^{-3x}$<br>設 $y_2=uy_1$</p>
+<div class="math-block">$$\Rightarrow y_2=ue^{-3x}$$</div>
+<div class="math-block">$$y_2'=u'e^{-3x}-3ue^{-3x}\ \text{--- ①}$$</div>
+<div class="math-block">$$y_2''=u''e^{-3x}-3u'e^{-3x}-3u'e^{-3x}+9ue^{-3x}$$</div>
+<div class="math-block">$$\Rightarrow u''=0\ \Rightarrow\ u'=C_1\ ,\ u=C_1x+C_2$$</div>
+<p class="plain">取 $C_1=1$ , $C_2=0\ \Rightarrow\ u=x$<br>$\therefore\ y_2=uy_1=xe^{-3x}$<br>通解 $y=C_1y_1+C_2y_2=C_1e^{-3x}+C_2xe^{-3x}$</p>
+<hr>
+<p class="plain">（虛線框，左欄下）</p>
+<p class="plain">若討論 $a^2-4b&lt;0$ 時<br>其解 $\lambda=\dfrac{-a\pm wi}{2}$ , 其中 $w:=\sqrt{1(4b-a^2)}=i\sqrt{4b-a^2}$<br>$\therefore\ \lambda$ 為共軛複數根</p>
+<div class="math-block">$$\lambda_1=-\frac{a}{2}\pm\frac{w}{2}i\ ,\ \lambda_2=-\frac{a}{2}-ki$$</div>
+<div class="math-block">$$=-\frac{a}{2}\pm ki$$</div>
+<div class="math-block">$$\therefore\ y_1=e^{\lambda_1x}=e^{\left(-\frac{a}{2}+ki\right)x}$$</div>
+<div class="math-block">$$\lambda_2=e^{-\frac{a}{2}-ki}$$</div>
+<div class="math-block">$$=-\frac{a}{2}+ki$$</div>
+<div class="math-block">$$\therefore\ y=e^{\lambda x}=e^{\left(-\frac{a}{2}+ki\right)x}=e^{-\frac{a}{2}x}\cdot e^{kxi}$$</div>
+<div class="math-block">$$\therefore\ y_1=e^{\lambda_1x}=e^{\left(-\frac{a}{2}+ki\right)x}=e^{-\frac{a}{2}x}\cdot e^{kxi}$$</div>
+<div class="math-block">$$y_2=e^{\lambda_2x}=e^{\left(-\frac{a}{2}-ki\right)x}=e^{-\frac{a}{2}x}\cdot e^{-kxi}$$</div>
+<p class="plain">$\because e^{it}=\cos t+i\sin t$</p>
+<div class="math-block">$$e^{-it}=\cos t-i\sin t$$</div>
+<div class="math-block">$$\Rightarrow\ \cos t=\frac{e^{it}+e^{-it}}{2}\ ,\ \sin t=\frac{e^{it}-e^{-it}}{2i}$$</div>
+<p class="plain">又解的線性組合亦為其解<br>$\therefore$ 可得 $y=C_1e^{-\frac{a}{2}x}\cdot e^{ikx}+C_2e^{-\frac{a}{2}x}\cdot e^{-ikx}$</p>
+<div class="math-block">$$=e^{-\frac{a}{2}x}(A\cos kx+B\sin kx)$$</div>
+<hr>
+<p class="plain">（中欄，由上到下）</p>
+<p class="plain"><strong>e.g</strong> $y''+y'+0.25y=0$<br>$y(0)=3$ ; $y'(0)=-3.5$<br>求 $y$<br>Sol: 設 $y=e^{\lambda x}$<br>$y'=\lambda e^{\lambda x}$ , $y''=\lambda^2e^{\lambda x}$<br>則 $\lambda^2e^{\lambda x}+\lambda e^{\lambda x}+0.25e^{\lambda x}=0$</p>
+<div class="math-block">$$\lambda^2+\lambda+0.25=0$$</div>
+<div class="math-block">$$(\lambda+0.5)^2=0\ \Rightarrow\ \lambda=-0.5$$</div>
+<p class="plain">$\therefore\ y_1=e^{-0.5x}$<br>let $y_2=ue^{-0.5x}$</p>
+<div class="math-block">$$y_2'=u'e^{-0.5x}-0.5ue^{-0.5x}$$</div>
+<div class="math-block">$$y_2''=u''e^{-0.5x}-0.5u'e^{-0.5x}-0.5u'e^{-0.5x}+0.25ue^{-0.5x}$$</div>
+<div class="math-block">$$\Rightarrow\ u''=0\ \Rightarrow\ u'=C_1\ ,\ u=C_1x+C_2$$</div>
+<p class="plain">取 $C_1=1$ , $C_2=0\ \Rightarrow\ u=x$<br>$\therefore$ 通解: $y=C_1e^{-0.5x}+C_2xe^{-0.5x}$<br>（虛線框內）<br>當 $x=0$ , $y=3$</p>
+<div class="math-block">$$C_1=3$$</div>
+<p class="plain">當 $x=0$ , $y'=-3.5$</p>
+<div class="math-block">$$y'=-1.5e^{-0.5x}+C_2(e^{-0.5x}-0.5xe^{-0.5x})$$</div>
+<div class="math-block">$$y''=0.75e^{-0.5x}+C_2(-e^{-0.5x}+0.25xe^{-0.5x})$$</div>
+<div class="math-block">$$\Rightarrow\ -3.5=0.75+C_2(-1)$$</div>
+<div class="math-block">$$C_2=4.25$$</div>
+<p class="plain">（框外右側）$\therefore$ 特解 $y=3e^{-0.5x}+4.25e^{-0.5x}$</p>
+<p class="plain"><strong>e.g</strong><br>$y''+0.4y'+9.04y=0$ , $y(0)=0$ , $y'(0)=3$<br>Sol:<br>let $y=e^{\lambda x}$<br>$y'=\lambda e^{\lambda x}$ , $y''=\lambda^2e^{\lambda x}$</p>
+<div class="math-block">$$\Rightarrow\ \lambda=\frac{-0.4\pm i\sqrt{4\cdot 9.04-4p^2}}{2}$$</div>
+<div class="math-block">$$=-0.2\pm 3i$$</div>
+<p class="plain">$\therefore\ y_1=e^{(-0.2+3i)x}$ , $y_2=e^{(-0.2-3i)x}$</p>
+<div class="math-block">$$y=C_1e^{(-0.2+3i)x}+C_2e^{(-0.2-3i)x}$$</div>
+<div class="math-block">$$=e^{-0.2x}(A\cos 3x+B\sin 3x)$$</div>
+<p class="plain">當 $x:0$ , $y=0\ \therefore\ A=0$<br>$x=0$ , $y'=3$ 代入 $y=e^{-0.2x}(B\sin 3x)$</p>
+<div class="math-block">$$y'=-0.2Be^{-0.2x}\sin 3x+3Be^{-0.2x}\cos 3x$$</div>
+<div class="math-block">$$\Rightarrow\ 3=(-0.2B(1)(0)+3B(1)(1))=3B$$</div>
+<div class="math-block">$$B=1$$</div>
+<p class="plain">特解 $y=e^{-0.2x}\sin 3x$</p>
+<hr>
+<p class="plain">（右欄，由上到下）</p>
+<p class="plain">$\therefore$ 特解 $y=3e^{-0.5x}+4.25e^{-0.5x}$</p>
+<p class="plain">（虛線框）<strong>微分算子</strong></p>
+<p class="plain">operator: 將一個函數轉換成另一個函數<br>"微分算子" 將一個函數轉換成另一個函數</p>
+<div class="math-block">$$(A)\ D=\frac{d}{dx}\ ;\ Dy=\frac{dy}{dx}$$</div>
+<div class="math-block">$$(B)\ D^2=\frac{d^2}{dx^2}\ ;\ D^2y=\frac{d^2y}{dx^2}$$</div>
+<div class="math-block">$$I:Iy=y$$</div>
+<div class="math-block">$$ODE\ \Rightarrow\ y''+ay'+by=0$$</div>
+<div class="math-block">$$\Rightarrow\ D^2y+aDy+by=0$$</div>
+<div class="math-block">$$(D^2+aD+b)y=0$$</div>
+<div class="math-block">$$(D^2+aD+bI)y=0$$</div>
+<p class="plain">若 $L=D^2+aD+bI$<br>$Ly=(D^2+aD+bI)y$</p>
+<p class="plain"><strong>e.g</strong></p>
+<div class="math-block">$$P(D)=D^2-3D-40I$$</div>
+<div class="math-block">$$P(D)y=0$$</div>
+<p class="plain">Sol: $P(D)=D^2-3D-40I$</p>
+<div class="math-block">$$=(D-8I)(D+5I)$$</div>
+<div class="math-block">$$P(D)y=(D-8I)(D+5I)y$$</div>
+<div class="math-block">$$(D-8I)y=0\ \Rightarrow\ Dy-8y=0$$</div>
+<div class="math-block">$$y'-8y=0\ \Rightarrow\ \frac{dy}{dx}-8y=0$$</div>
+<div class="math-block">$$y_1=e^{8x}$$</div>
+<div class="math-block">$$(D+5I)y=0\ \Rightarrow\ y'+5y=0$$</div>
+<div class="math-block">$$y_2=e^{-5x}$$</div>
+<p class="plain">$y_1$ 與 $y_2$ 為 basis<br>$\therefore$ 通解 $\Rightarrow\ y=C_1e^{8x}+C_2e^{-5x}$</p>
+<div class="math-block">$$x^2y''+axy'+by=0$$</div>
+<div class="math-block">$$y''+\frac{a}{x}y'+\frac{b}{x^2}y=0$$</div>
+<p class="plain">（$a$、$b$ 下方括號註記）不是常係數<br>let $y=x^m$ 為其解</p>
+<div class="math-block">$$y'=mx^{m-1}\ ,\ y''=m(m-1)x^{m-2}$$</div>
+<div class="math-block">$$\Rightarrow\ x^2\cdot m(m-1)x^{m-2}+axmx^{m-1}+bx^m=0$$</div>
+<div class="math-block">$$m(m-1)+am+b=0$$</div>
+<div class="math-block">$$m^2+m(a-1)+b=0$$</div>
+<div class="math-block">$$\therefore\ m=\frac{-(a-1)\pm\sqrt{[(a-1)]^2-4b}}{2}$$</div>
+  </div>
+</section>
+<section class="page" id="p34">
+  <header class="page-head"><span class="pnum">P.34</span><h2>等維線性 ODE（Euler 方程式）與 $x^2y''+axy'+by=0$</h2></header>
+  <div class="page-body">
+<p class="plain">（上半，左欄）</p>
+<div class="math-block">$$x^2y''+axy'+by=0$$</div>
+<div class="math-block">$$=y=x^m$$</div>
+<div class="math-block">$$\Rightarrow\ y=e^{x}$$</div>
+<div class="math-block">$$y''-\frac{ax}{x^2}y'+\frac{y}{x^2}=0$$</div>
+<div class="math-block">$$\Rightarrow\ y''+\frac{a}{x}y'+\frac{y}{x^2}=0$$</div>
+<div class="math-block">$$p(x)=a.$$</div>
+<p class="plain">（上半，中欄）<br>$y'=mx^{m-1}$ , $y''=m(m-1)x^{m-2}$<br>(1) $\Rightarrow$ 代入 $m(m-1)x^{m-2}x^2+ax(m-1)x^{m-1}+bx^m=0$</p>
+<div class="math-block">$$m(m-1)x^m+a(m)x^m+bx^m=0$$</div>
+<div class="math-block">$$\Rightarrow\ m(m-1)+a(m)+b=0$$</div>
+<div class="math-block">$$\Rightarrow\ m^2-m+am+b=0$$</div>
+<div class="math-block">$$\Rightarrow\ m^2-(1-a)m+b=0$$</div>
+<div class="math-block">$$m=\frac{(1-a)\pm\sqrt{(a-1)^2-4b}}{2}$$</div>
+<div class="math-block">$$\therefore\ m_1=\frac{1-a+\sqrt{(a-1)^2-4b}}{2}$$</div>
+<div class="math-block">$$m_2=\frac{(1-a)-\sqrt{(a-1)^2-4b}}{2}$$</div>
+<p class="plain">（上半，右欄）<br>當 $(a-1)^2-4b&gt;0$<br>有兩實根</p>
+<div class="math-block">$$y_1=x^{m_1}\ or\ y_2=x^{m_2}$$</div>
+<p class="plain">通解: $y=C_1x^{m_1}+C_2x^{m_2}$<br>其中 $C_1$ 與 $C_2$ 為任意常數</p>
+<hr>
+<p class="plain">（下半，左欄）</p>
+<p class="plain"><strong>e.g</strong><br>$x^2y''+1.5xy'-0.5y=0$ ，求 $y$ 之通解<br>解<br>let $y=x^m$ ，則 $y'=mx^{m-1}$ , $y''=m(m-1)x^{m-2}$</p>
+<div class="math-block">$$\therefore\ x^2(m)(m-1)x^{m-2}+1.5xmx^{m-1}-0.5x^m=0$$</div>
+<div class="math-block">$$\Rightarrow\ m(m-1)+1.5m-0.5=0$$</div>
+<div class="math-block">$$\Rightarrow\ m^2-m+1.5m-0.5=0$$</div>
+<div class="math-block">$$\Rightarrow\ m^2+0.5m-0.5=0\ \Rightarrow\ (m+1)(m-0.5)=0$$</div>
+<div class="math-block">$$m=-1\ or\ 0.5$$</div>
+<div class="math-block">$$\therefore\ y_1=x^{-1}\ ,\ y_2=x^{0.5}$$</div>
+<div class="math-block">$$\therefore\ y=C_1x^{-1}+C_2x^{0.5}$$</div>
+<p class="plain">（下半，中欄）<br>當 $(1-a)^2-4b=0$</p>
+<div class="math-block">$$b=\frac{(1-a)^2}{4}$$</div>
+<p class="plain">$m=m_1,m_2$ 為重根</p>
+<div class="math-block">$$\therefore\ x^2y''+axy'+\frac{1}{4}(1-a)^2y=0$$</div>
+<div class="math-block">$$\Rightarrow\ x^2y''+axy'+by=0$$</div>
+<p class="plain">已知 $y_1=x^{\frac{1}{2}(1-a)}$<br>$\Rightarrow$ 求另一根<br>（一長箭頭指向右欄推導）</p>
+<p class="plain">（下半，右欄）<br>設另一根 $y_2=uy_1=ux^{\frac{1-a}{2}}$</p>
+<div class="math-block">$$\therefore\ y_2'=v'x^{\left(\frac{1-a}{2}\right)}+v\left(\frac{1-a}{2}\right)x^{\left(\frac{1-a}{2}-1\right)}\ \text{--- ①}$$</div>
+<div class="math-block">$$y_2''=v''x^{\left(\frac{1-a}{2}\right)}+\left(\frac{1-a}{2}\right)v'x^{\left(\frac{1-a}{2}-1\right)}+v'\left(\frac{1-a}{2}\right)x^{\left(\frac{1-a}{2}-1\right)}$$</div>
+<div class="math-block">$$+v\left(\frac{1-a}{2}\right)\left(\frac{1-a}{2}-1\right)x^{\left(\frac{1-a}{2}-2\right)}\ \text{--- ②}$$</div>
+<p class="plain">①②代入原式</p>
+<div class="math-block">$$\Rightarrow\ x^2\left[v''x^{\left(\frac{1-a}{2}\right)}+\left(\frac{1-a}{2}\right)v'x^{\left(\frac{1-a}{2}\right)}+v'\left(\frac{1-a}{2}\right)x^{\left(\frac{1-a}{2}-1\right)}\right]$$</div>
+<div class="math-block">$$+v\left(\frac{1-a}{2}\right)\left(\frac{1-a}{2}-1\right)x^{\left(\frac{1-a}{2}-2\right)}+ax\left[v'x^{\left(\frac{1-a}{2}\right)}+v\left(\frac{1-a}{2}\right)x^{\left(\frac{1-a}{2}-1\right)}\right]$$</div>
+<div class="math-block">$$+bvx^{\left(\frac{1-a}{2}\right)}=0$$</div>
+<div class="math-block">$$\Rightarrow\ x^2v''x^{\left(\frac{1-a}{2}\right)}+x^2\left(\frac{1-a}{2}\right)v'x^{\left(\frac{1-a}{2}\right)}+x^2v'\left(\frac{1-a}{2}\right)x^{\left(\frac{1-a}{2}-1\right)}$$</div>
+<div class="math-block">$$+v\left(\frac{1-a}{2}\right)\left(\frac{1-a}{2}-1\right)x^2\cdot x^{\left(\frac{1-a}{2}-2\right)}+axv'x^{\left(\frac{1-a}{2}\right)}$$</div>
+<div class="math-block">$$+v\left(\frac{1-a}{2}\right)ax\cdot x^{\left(\frac{1-a}{2}-1\right)}+bvx^{\left(\frac{1-a}{2}\right)}=0$$</div>
+<div class="math-block">$$\Rightarrow\ xv''+x^{\left(\frac{1-a}{2}\right)}v'+\left(\frac{1-a}{2}\right)v'x+v\left(\frac{1-a}{2}\right)\left(\frac{1-a}{2}-1\right)$$</div>
+<div class="math-block">$$+axv'+v\left(\frac{1-a}{2}\right)a-1+bv=0$$</div>
+<div class="math-block">$$\Rightarrow\ xv''+\frac{x}{2}v'-\frac{ax}{2}v'+\frac{1}{2}v'x-\frac{ax}{2}v'+v\left(\frac{1-a}{2}\right)\left(\frac{1-a}{2}-1\right)+axv'+v\left(\frac{1-a}{2}\right)a+bv=0$$</div>
+  </div>
+</section>
+  </main>
+</div>
+</body>
+</html>
