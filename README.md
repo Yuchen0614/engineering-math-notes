@@ -45,3 +45,8 @@ assets/katex/       離線數學排版（KaTeX + 字型）
 | p.17 | $A=[\,5\ \ -8\ \ 1\,;\,4\ \ 0\ \ 0\,]$ | $A$ 是 $2\times3$，轉置後是 $3\times2$（$A_{13}=1$ 會跑到第 3 列） |
 
 三題的錯法都一樣：**把「沒寫的項」當成 1，或把矩陣少看一欄**。抄題時一格一格對，才不會把對的答案改錯。
+
+## 另一份：34 頁手寫課堂筆記（逐頁全文）
+
+- **線上閱讀：** https://yuchen0614.github.io/engineering-math-notes/handwritten/
+- `handwritten/index.html` — 34 頁手寫筆記逐頁完整轉錄，附頁碼目錄，供照抄用。
