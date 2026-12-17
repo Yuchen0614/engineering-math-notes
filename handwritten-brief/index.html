@@ -189,7 +189,7 @@ section.ex>span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff
 <header class="page-head"><span class="pnum">P.10</span><h2>線積分 Line integral</h2></header>
 <div class="page-body">
 <ul>
-<li>$\vec F=\nabla f$、$\oint_C\vec F\cdot d\vec r=0$、$\nabla\times\vec F=0$ 互相等價</li>
+<li>$\vec F=\nabla f$；$\oint_C\vec F\cdot d\vec r=0$；$\nabla\times\vec F=0$</li>
 <li>$\int_C\vec F\cdot d\vec r=\int_C(F_1dx+F_2dy+F_3dz)=\int_a^b(F_1x'+F_2y'+F_3z')dt$</li>
 <li>與路徑無關，只與起、終點有關</li>
 </ul>
@@ -289,7 +289,7 @@ section.ex>span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff
 <ul>
 <li>化簡後出現 $0=-6$ → 無解</li>
 <li>出現 0 列 → 無限多組解</li>
-<li>判別（$p$ 非零列數）：$p<m$ 有空列→無解；$p=m=n$→唯一解；$p=n,\ n\ne m$→無限多組解</li>
+<li>if $p<m$，只要有一項為 0 ⇒ 無解；$p=m=n$（方陣）⇒ 唯一解；$p=n,\ n\ne m$ ⇒ 無限多組解</li>
 <li>高斯消去法最簡表示：$r_{ii}\ne0$，左下皆 0</li>
 </ul>
 </div>
@@ -309,7 +309,7 @@ section.ex>span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff
 <header class="page-head"><span class="pnum">P.21</span><h2>解的判別 / 行列式</h2></header>
 <div class="page-body">
 <ul>
-<li>唯一解：$\mathrm{Rank}\ A=\mathrm{Rank}\ \hat A=n$；無解：$\mathrm{Rank}\ A<\mathrm{Rank}\ \hat A$；無限多解：$\mathrm{Rank}\ A=\mathrm{Rank}\ \hat A<n$</li>
+<li>① $\mathrm{Rank}\ A=n$（$\mathrm{Rank}\ A=\mathrm{Rank}\ \hat A=n$）⇒ 唯一解；② $\mathrm{Rank}\ A<\mathrm{Rank}\ \hat A$ ⇒ 無限多組解</li>
 <li>$D=\det A=a_{j1}C_{j1}+\cdots+a_{jn}C_{jn}$（沿任一列展開）；$C_{jk}=(-1)^{j+k}M_{jk}$</li>
 <li>$D=\sum_{k=1}^n(-1)^{j+k}a_{jk}M_{jk}$；符號棋盤 $\begin{vmatrix}+&-&+\\-&+&-\\+&-&+\end{vmatrix}$</li>
 </ul>
