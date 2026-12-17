@@ -12,27 +12,30 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{
 :root{--ink:#1e2530;--muted:#6b7280;--line:#e5e7eb;--paper:#fff;--bg:#f5f6f8;--accent:#2b5d8c;--ex:#f7f9fc;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15.5px;line-height:1.75}
+body{margin:0;background:#eef2f7;color:#1e2530;font-family:"Kaiti TC","標楷體","BiauKai","Noto Serif TC","Microsoft JhengHei",serif;font-size:16.5px;line-height:1.9}
 .layout{display:flex;align-items:flex-start;gap:24px;max-width:1180px;margin:0 auto;padding:24px 18px 70px}
-nav.toc{flex:0 0 230px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+nav.toc{flex:0 0 230px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fffdf5;border:1px solid #d9d3be;border-left:4px solid #c0392b;border-radius:8px;padding:14px 12px;box-shadow:2px 3px 0 #d6d0bd}
 nav.toc h1{font-size:14px;letter-spacing:.12em;margin:0 0 8px;color:var(--muted);font-weight:600}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc a{display:flex;gap:6px;align-items:baseline;padding:3px 6px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.4}
-nav.toc a:hover{background:#eef2f7;color:var(--accent)}
+nav.toc a:hover{background:#fdf1d8;color:#c0392b}
 .toc-p{flex:0 0 36px;color:var(--muted);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
 main{flex:1 1 auto;min-width:0;max-width:840px}
 .doc-title{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 26px;margin-bottom:16px}
 .doc-title h1{margin:0;font-size:23px;letter-spacing:.06em}
 .doc-title .sub{margin-top:4px;color:var(--muted);font-size:12.5px}
-section.page{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 26px 18px;margin-bottom:14px;scroll-margin-top:16px}
-.page-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
-.pnum{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--ink);padding:2px 9px;border-radius:999px;position:relative;top:-2px}
-.page-head h2{margin:0;font-size:17px;letter-spacing:.01em;line-height:1.4}
+section.page{position:relative;background:#fffdf5;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 34px,#e3e8f0 34px,#e3e8f0 35px);background-size:100% 35px;border:1px solid #d9d3be;border-radius:8px;padding:18px 28px 20px 40px;margin-bottom:16px;scroll-margin-top:16px;box-shadow:2px 3px 0 #d6d0bd}
+section.page::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:#f0a6a0}
+.page-head{background:#fffdf5;position:relative}
+.page-head{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #2b5d8c;padding-bottom:5px;margin-bottom:8px}
+.pnum{flex:none;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:#2b5d8c;padding:2px 10px;border-radius:3px;position:relative;top:-2px;font-family:"Noto Sans TC",sans-serif}
+.page-head h2{margin:0;font-size:19px;letter-spacing:.02em;line-height:1.4;color:#1d5fa8}
 .page-body ul{margin:4px 0 6px;padding-left:1.25em}
 .page-body li{margin:3px 0}
-.page-body li::marker{color:#94a3b8}
-section.ex{margin:8px 0 2px;background:var(--ex);border-left:3px solid var(--accent);border-radius:6px;padding:8px 12px;font-size:14.8px;line-height:1.9}
-section.ex>span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:1px 7px;margin-right:6px;letter-spacing:.06em}
+.page-body li::marker{color:#c0392b;font-weight:700}
+p.lead{margin:2px 0 10px;padding:6px 12px;background:#fff6d8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#6b4e00;font-size:15.5px}
+section.ex{margin:9px 0 2px;background:#f2f8ff;border-left:4px solid #1d5fa8;border-radius:0 6px 6px 0;padding:8px 12px;font-size:15.5px;line-height:1.95;box-shadow:1px 2px 0 #d7e3f2}
+section.ex>span{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#c0392b;border-radius:4px;padding:1px 8px;margin-right:6px;letter-spacing:.04em;font-family:"Noto Sans TC",sans-serif}
 @media(max-width:900px){.layout{flex-direction:column;padding:12px 10px 50px}nav.toc{position:static;flex:none;width:100%;max-height:none}section.page,.doc-title{padding:14px 15px 16px}}
 </style>
 </head>
@@ -78,6 +81,7 @@ section.ex>span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff
 <div class="doc-title"><h1>工程數學 筆記（精簡版）</h1><div class="sub">P.1 – P.34 ・ 重點＋例題</div></div>
 <section class="page" id="p1">
 <header class="page-head"><span class="pnum">P.1</span><h2>Complex number 複數</h2></header>
+<p class="lead">把 $i$ 當一般數運算（$i^2=-1$）；分母有 $i$ 時乘上共軛把它變成實數。</p>
 <div class="page-body">
 <ul>
 <li>$i=\sqrt{-1}$，$z=x+iy$，$x=\mathrm{Re}(z)$，$y=\mathrm{Im}(z)$；$x=0$ 時 $z=iy$ 稱純虛數</li>
@@ -98,6 +102,7 @@ $\dfrac{6i}{2i}=3$，又 $\mathrm{Im}(z_1)=3$ $\therefore\ \mathrm{Im}(z_1)=\lef
 </section>
 <section class="page" id="p2">
 <header class="page-head"><span class="pnum">P.2</span><h2>Polar form 極座標</h2></header>
+<p class="lead">用「長度 $r$＋角度 $\theta$」表示複數；$\mathrm{Arg}$ 是大寫，範圍 $(-\pi,\pi]$。</p>
 <div class="page-body">
 <ul>
 <li>Euler：$e^{i\theta}=\cos\theta+i\sin\theta$</li>
@@ -113,6 +118,7 @@ $\mathrm{Arg}\,z=\dfrac\pi4$；$\arg z=\dfrac\pi4\pm2n\pi$</section>
 </section>
 <section class="page" id="p3">
 <header class="page-head"><span class="pnum">P.3</span><h2>極式乘除 &amp; Root</h2></header>
+<p class="lead">極式下相乘＝角度相加、長度相乘；開 $n$ 次方有 $n$ 個根，均勻排在圓上。</p>
 <div class="page-body">
 <ul>
 <li>$z_1z_2=r_1r_2[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)]$；$|z_1z_2|=|z_1||z_2|$</li>
@@ -128,6 +134,7 @@ $\sqrt[4]{1}=\pm1,\ \pm i$（四邊形）；$\sqrt[5]{1}$（五邊形）</sectio
 </section>
 <section class="page" id="p4">
 <header class="page-head"><span class="pnum">P.4</span><h2>複數函數 / 向量</h2></header>
+<p class="lead">$f(z)$ 拆成實部 $u$ 與虛部 $v$；向量有大小和方向，$\vec{PQ}$ 用終點減起點。</p>
 <div class="page-body">
 <ul>
 <li>$w=f(z)=u+iv$，$u=u(x,y)$，$v=v(x,y)$</li>
@@ -145,6 +152,7 @@ $\vec a=4\hat i+\hat j+\hat k,\ \vec b=2\hat i-5\hat j+\tfrac13\hat k$：$\vec a
 </section>
 <section class="page" id="p5">
 <header class="page-head"><span class="pnum">P.5</span><h2>內積 / 外積</h2></header>
+<p class="lead">內積得純量（判斷垂直、求夾角）；外積得向量（垂直於兩向量所成平面）。</p>
 <div class="page-body">
 <ul>
 <li>$\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta=a_1b_1+a_2b_2+a_3b_3$；正交 $\vec a\cdot\vec b=0$</li>
@@ -158,6 +166,7 @@ $\vec a=4\hat i+\hat j+\hat k,\ \vec b=2\hat i-5\hat j+\tfrac13\hat k$：$\vec a
 </section>
 <section class="page" id="p6">
 <header class="page-head"><span class="pnum">P.6</span><h2>向量微分</h2></header>
+<p class="lead">對向量微分＝對每個分量分別微分；曲線長由 $\sqrt{\vec r\cdot\vec r}$ 積分得到。</p>
 <div class="page-body">
 <ul>
 <li>極限：$\vec v'(\ell)=\lim\limits_{\Delta\ell\to0}\dfrac{\vec v(\ell+\Delta\ell)-\vec v(\ell)}{\Delta\ell}$；$\lim_{\ell\to\ell_0}v(\ell)=v(\ell_0)$ 為連續</li>
@@ -169,6 +178,7 @@ $\vec a=4\hat i+\hat j+\hat k,\ \vec b=2\hat i-5\hat j+\tfrac13\hat k$：$\vec a
 </section>
 <section class="page" id="p7">
 <header class="page-head"><span class="pnum">P.7</span><h2>梯度 Gradient</h2></header>
+<p class="lead">梯度指向 $f$ 增加最快的方向，其大小就是該方向的方向導數。</p>
 <div class="page-body">
 <ul>
 <li>$\vec\nabla=\dfrac{\partial}{\partial x}\hat i+\dfrac{\partial}{\partial y}\hat j+\dfrac{\partial}{\partial z}\hat k$；$\mathrm{grad}\,f=\vec\nabla f=\left[\dfrac{\partial f}{\partial x},\dfrac{\partial f}{\partial y},\dfrac{\partial f}{\partial z}\right]$</li>
@@ -185,6 +195,7 @@ $\hat n=\dfrac{[8,0,-4]}{|\mathrm{grad}\,f(P)|}=\left[\dfrac2{\sqrt5},0,\dfrac{-
 </section>
 <section class="page" id="p8">
 <header class="page-head"><span class="pnum">P.8</span><h2>散度 Divergence / 旋度 Curl</h2></header>
+<p class="lead">$\mathrm{div}$ 是 $\nabla$ 與 $\vec v$ 的內積；$\mathrm{curl}$ 是 $\nabla$ 與 $\vec v$ 的外積。</p>
 <div class="page-body">
 <ul>
 <li>$\mathrm{div}\,\vec v=\vec\nabla\cdot\vec v=\dfrac{\partial v_1}{\partial x}+\dfrac{\partial v_2}{\partial y}+\dfrac{\partial v_3}{\partial z}$</li>
@@ -195,6 +206,7 @@ $\hat n=\dfrac{[8,0,-4]}{|\mathrm{grad}\,f(P)|}=\left[\dfrac2{\sqrt5},0,\dfrac{-
 </section>
 <section class="page" id="p9">
 <header class="page-head"><span class="pnum">P.9</span><h2>curl 例 / 定理</h2></header>
+<p class="lead">照行列式展開 curl，記得 $\hat j$ 項要變號。</p>
 <div class="page-body">
 <section class="ex"><span>例 11</span>$\vec v=[yz,3zx,z]$<br>
 $\mathrm{curl}\,\vec v=\begin{vmatrix}\hat i&\hat j&\hat k\\\partial_x&\partial_y&\partial_z\\yz&3zx&z\end{vmatrix}=(0-3x)\hat i-(0-y)\hat j+(3z-z)\hat k=-3x\hat i+y\hat j+2z\hat k$</section>
@@ -206,6 +218,7 @@ $\mathrm{curl}\,\vec v=\begin{vmatrix}\hat i&\hat j&\hat k\\\partial_x&\partial_
 </section>
 <section class="page" id="p10">
 <header class="page-head"><span class="pnum">P.10</span><h2>線積分 Line integral</h2></header>
+<p class="lead">線積分：把路徑寫成 $\vec r(t)$，化成 $t$ 的定積分（$d\vec r=\vec r'dt$）。</p>
 <div class="page-body">
 <ul>
 <li>① $\vec F=\mathrm{grad}\,f$；② $\oint_C\vec F\cdot d\vec r=0$；③ $\vec\nabla\times\vec F=0$</li>
@@ -221,6 +234,7 @@ $\vec F(r(t))=-y(t)\hat i-x(t)y(t)\hat j=[-\sin t,-\cos t\sin t]$</section>
 </section>
 <section class="page" id="p11">
 <header class="page-head"><span class="pnum">P.11</span><h2>Green 定理</h2></header>
+<p class="lead">Green 定理把平面封閉曲線的線積分換成區域的雙重積分，通常較好算。</p>
 <div class="page-body">
 <ul>
 <li>$\int_C(\vec F+\vec G)\cdot d\vec r=\int_C\vec F\cdot d\vec r+\int_C\vec G\cdot d\vec r$；$\int_C=\int_{C_1}+\int_{C_2}$</li>
@@ -235,6 +249,7 @@ $\int_0^{2\pi}[(\sin^2t-7\sin t)(-\sin t)+(2\cos t\sin t+2\cos t)(\cos t)]dt=7\p
 </section>
 <section class="page" id="p12">
 <header class="page-head"><span class="pnum">P.12</span><h2>圓柱座標 / 球座標</h2></header>
+<p class="lead">圓柱座標 $(r,\phi,z)$、球座標 $(r,\theta,\phi)$ 與直角座標的互換。</p>
 <div class="page-body">
 <ul>
 <li>圓柱 $(r,\phi,z)$：$\begin{bmatrix}a_x\\a_y\\a_z\end{bmatrix}=\begin{bmatrix}\cos\phi&-\sin\phi&0\\\sin\phi&\cos\phi&0\\0&0&1\end{bmatrix}\begin{bmatrix}a_r\\a_\phi\\a_z\end{bmatrix}$</li>
@@ -250,6 +265,7 @@ $\dfrac{\partial\vec r}{\partial\phi}=-r\sin\theta\sin\phi\,\hat i+r\sin\theta\c
 </section>
 <section class="page" id="p13">
 <header class="page-head"><span class="pnum">P.13</span><h2>球座標單位向量 / 面積分</h2></header>
+<p class="lead">單位向量由 $\frac{\partial\vec r/\partial\theta}{|\partial\vec r/\partial\theta|}$ 求出；法向導數 $=\nabla f\cdot\hat n$。</p>
 <div class="page-body">
 <ul>
 <li>$\left|\dfrac{\partial\vec r}{\partial\theta}\right|=\sqrt{r^2\cos^2\theta\cos^2\phi+r^2\cos^2\theta\sin^2\phi+r^2\sin^2\theta}=\sqrt{r^2(\cos^2\theta+\sin^2\theta)}=r$</li>
@@ -264,6 +280,7 @@ $=\oint_C\mathrm{grad}\,f\cdot\hat n\ ds=\oint_C\dfrac{\partial f}{\partial n}ds
 </section>
 <section class="page" id="p14">
 <header class="page-head"><span class="pnum">P.14</span><h2>Gauss 散度定理</h2></header>
+<p class="lead">Gauss 散度定理：封閉曲面的 outward 通量＝內部 $\mathrm{div}\vec F$ 的體積分。</p>
 <div class="page-body">
 <ul>
 <li>$\iiint_T(\mathrm{div}\,\vec F)\,dV=\iint_S\vec F\cdot\hat n\,dA$（通量 Flux）；$\hat n=[\cos\alpha,\cos\beta,\cos\gamma]$</li>
@@ -277,6 +294,7 @@ $\iiint_T(\mathrm{div}\,\vec F)dV=\iiint_T 5x^2\,dx\,dy\,dz=\int_0^{2\pi}\int\cd
 </section>
 <section class="page" id="p15">
 <header class="page-head"><span class="pnum">P.15</span><h2>Stokes 定理</h2></header>
+<p class="lead">Stokes 定理：曲面上的 curl 通量＝其邊界的線積分。</p>
 <div class="page-body">
 <ul>
 <li>$\iint_S(\mathrm{curl}\,\vec F)\cdot\hat n\,dA=\oint_C\vec F\cdot\vec r'(s)\,ds$（表面積分 ⇄ 線積分）</li>
@@ -291,6 +309,7 @@ $\iint_S=\iint_R(-2x-2y-1)dxdy=\int_0^{2\pi}\int_0^1(-2r(\cos\theta+\sin\theta)-
 </section>
 <section class="page" id="p16">
 <header class="page-head"><span class="pnum">P.16</span><h2>Chapter 7 矩陣, 行列式</h2></header>
+<p class="lead">矩陣就是把線性方程組的係數排成矩形，$Ax=B$。</p>
 <div class="page-body">
 <ul>
 <li>A matrix is a rectangular array of numbers or functions enclosed in brackets；$2\times3$ 例 $\begin{bmatrix}0.3&1&-5\\0&-0.2&16\end{bmatrix}$；$3\times3$ Square</li>
@@ -306,6 +325,7 @@ $A=\begin{bmatrix}-4&6&3\\0&1&2\end{bmatrix},\ B=\begin{bmatrix}5&-1&0\\3&0&0\en
 </section>
 <section class="page" id="p17">
 <header class="page-head"><span class="pnum">P.17</span><h2>矩陣乘法例 / 轉置</h2></header>
+<p class="lead">矩陣乘法不交換（$AB\ne BA$）；轉置把列與行對調。</p>
 <div class="page-body">
 <section class="ex"><span>例 20</span>$A=\begin{bmatrix}3&5&-1\\4&0&2\\-6&-3&2\end{bmatrix},\ B=\begin{bmatrix}2&-2&3&1\\5&0&7&8\\9&-4&1&1\end{bmatrix}$<br>
 $AB=\begin{bmatrix}22&-2&43&42\\26&-16&14&6\\-9&4&-37&-28\end{bmatrix}$，$AB\ne BA$<br>
@@ -321,6 +341,7 @@ $[m\times n][r\times p]$ 與 $[r\times p][m\times n]$ 不一般相等</section>
 </section>
 <section class="page" id="p18">
 <header class="page-head"><span class="pnum">P.18</span><h2>高斯消去 / 電路例</h2></header>
+<p class="lead">高斯消去：用列運算把增廣矩陣化為上三角，再由下往上回代。</p>
 <div class="page-body">
 <section class="ex"><span>例 22</span>$2x_1+5x_2=2$，$-4x_1+3x_2=-30$<br>
 $A=\begin{bmatrix}2&5\\-4&3\end{bmatrix},\ B=\begin{bmatrix}2\\-30\end{bmatrix}$，擴增矩陣 $[A|B]=\left[\begin{array}{cc|c}2&5&2\\-4&3&-30\end{array}\right]$<br>
@@ -332,6 +353,7 @@ $95x_3=190\Rightarrow x_3=2$；$10x_2=40\Rightarrow x_2=4$；$x_1=2$</section>
 </section>
 <section class="page" id="p19">
 <header class="page-head"><span class="pnum">P.19</span><h2>增廣矩陣化簡判定</h2></header>
+<p class="lead">化簡時出現「$0=6$」這種矛盾列就是無解；出現整列 0 就是無限多解。</p>
 <div class="page-body">
 <section class="ex"><span>例 24</span>$\left[\begin{array}{cccc|c}3&2&2&-5&8\\0.6&1.5&0.5&-5.4&2.7\\1.2&-0.3&-0.3&2.4&2.1\end{array}\right]\to\left[\begin{array}{cccc|c}3&2&2&-5&8\\0&1.1&1.1&-4.4&1.1\\0&0&0&0&0\end{array}\right]$ → 無限多組解</section>
 <section class="ex"><span>例 25</span>$\left[\begin{array}{ccc|c}3&2&1&3\\2&1&1&0\\6&2&4&6\end{array}\right]\to\left[\begin{array}{ccc|c}6&2&4&6\\0&\frac13&-\frac13&-2\\0&1&-1&0\end{array}\right]\to\left[\begin{array}{ccc|c}6&2&4&6\\0&\frac13&-\frac13&-2\\0&0&0&-6\end{array}\right]$<br>得 $0=-6$ → 無解</section>
@@ -343,6 +365,7 @@ $95x_3=190\Rightarrow x_3=2$；$10x_2=40\Rightarrow x_2=4$；$x_1=2$</section>
 </section>
 <section class="page" id="p20">
 <header class="page-head"><span class="pnum">P.20</span><h2>線性獨立 / Rank</h2></header>
+<p class="lead">Rank＝矩陣中線性獨立列（行）的最大數；$A$ 與 $A^T$ 的 rank 相同。</p>
 <div class="page-body">
 <ul>
 <li>$c_1a_1+c_2a_2+\cdots+c_na_n$：若僅 $c_i=0$ 則為 0 → 線性獨立；有不全為 0 之解使線性組合為 0 → linear dependent（線性相依）</li>
@@ -355,6 +378,7 @@ $95x_3=190\Rightarrow x_3=2$；$10x_2=40\Rightarrow x_2=4$；$x_1=2$</section>
 </section>
 <section class="page" id="p21">
 <header class="page-head"><span class="pnum">P.21</span><h2>解的判別 / 行列式</h2></header>
+<p class="lead">行列式沿任一列或行展開，$C_{jk}=(-1)^{j+k}M_{jk}$ 要注意正負號。</p>
 <div class="page-body">
 <ul>
 <li>① $\mathrm{Rank}\,A=n$（$\mathrm{Rank}\,A=\mathrm{Rank}\,\hat A=n$）⇒ 唯一解；② $\mathrm{Rank}\,A<\mathrm{Rank}\,\hat A$ ⇒ 無限多組解</li>
@@ -367,6 +391,7 @@ $=12-24=-12$</section>
 </section>
 <section class="page" id="p22">
 <header class="page-head"><span class="pnum">P.22</span><h2>Cramer 公式 / 反矩陣</h2></header>
+<p class="lead">Cramer 公式：分母是 $\det A$，分子把所求未知數那行換成常數行。</p>
 <div class="page-body">
 <ul>
 <li>$x_1=\dfrac{\begin{vmatrix}b_1&a_{12}\\b_2&a_{22}\end{vmatrix}}{\det A}$，$x_2=\dfrac{\begin{vmatrix}a_{11}&b_1\\a_{21}&b_2\end{vmatrix}}{\det A}$（$\det A\ne0$）；$x=\dfrac{D_x}{D},\ y=\dfrac{D_y}{D}$</li>
@@ -379,6 +404,7 @@ $=12-24=-12$</section>
 </section>
 <section class="page" id="p23">
 <header class="page-head"><span class="pnum">P.23</span><h2>求反矩陣</h2></header>
+<p class="lead">求反矩陣用 $[A\mid I]\to[I\mid A^{-1}]$；或 $A^{-1}=\frac1{\det A}[C_{jk}]^T$。</p>
 <div class="page-body">
 <ul>
 <li>$[A\mid I]\xrightarrow{\text{列運算}}[I\mid A^{-1}]$；$A^{-1}=\dfrac{1}{\det A}[C_{jk}]^T=\dfrac1{\det A}\begin{bmatrix}C_{11}&C_{21}&C_{31}\\C_{12}&C_{22}&C_{32}\\C_{13}&C_{23}&C_{33}\end{bmatrix}$</li>
@@ -391,6 +417,7 @@ $A^{-1}=\begin{bmatrix}-0.7&0.2&0.3\\-1.3&-0.2&0.7\\0.8&0.2&-0.2\end{bmatrix}$</
 </section>
 <section class="page" id="p24">
 <header class="page-head"><span class="pnum">P.24</span><h2>一階 ODE：正合微分方程</h2></header>
+<p class="lead">正合條件 $\partial M/\partial y=\partial N/\partial x$ 成立時，可直接積分求 $u(x,y)=c$。</p>
 <div class="page-body">
 <ul>
 <li>ODE（Ordinary Differential Equation）；PDE（Partial Differential Equation）</li>
@@ -405,6 +432,7 @@ $u=\int Mdx+k(y)=\sin(x+y)+k(y)$；$u=\int Ndy+\ell(x)=y^3+y^2+\sin(x+y)+\ell(x)
 </section>
 <section class="page" id="p25">
 <header class="page-head"><span class="pnum">P.25</span><h2>積分因子 integrating factor</h2></header>
+<p class="lead">非正合就乘上積分因子 $F$，使新方程滿足正合條件。</p>
 <div class="page-body">
 <ul>
 <li>非正合 $p\,dx+q\,dy=0$，乘 $F(x,y)$ 後為 exact，$F$ 稱積分因子</li>
@@ -422,6 +450,7 @@ $\dfrac1{y^2},\ \dfrac1{xy},\ \dfrac1{x^2+y^2}$ 亦為積分因子（H.W 證明�
 </section>
 <section class="page" id="p26">
 <header class="page-head"><span class="pnum">P.26</span><h2>矩陣特徵值 Eigenvalue</h2></header>
+<p class="lead">特徵值：$\det(A-\lambda I)=0$ 解 $\lambda$；$\lambda$ 可以重根。</p>
 <div class="page-body">
 <ul>
 <li>$Ax=\lambda x$（$x\ne0$）：$\lambda$ 為 Eigenvalue，$x$ 為 Eigenvector；$\det(A-\lambda I)=0$</li>
@@ -440,6 +469,7 @@ $=-\lambda^3-\lambda^2+21\lambda+45=-(\lambda+3)^2(\lambda-5)=0$ $\Rightarrow \l
 </section>
 <section class="page" id="p27">
 <header class="page-head"><span class="pnum">P.27</span><h2>eigenvector / 對角化</h2></header>
+<p class="lead">特徵向量：把每個 $\lambda$ 代回 $(A-\lambda I)x=0$，用高斯消去求 $x$。</p>
 <div class="page-body">
 <ul>
 <li>eigen base（本徵基底）；Diagonalization（對角化）：$P^{-1}AP=D$，$A=PDP^{-1}$</li>
@@ -455,6 +485,7 @@ $\lambda=0$：$x_3=0,\ x_1+x_2=0\Rightarrow x=\begin{bmatrix}-1\\1\\0\end{bmatri
 </section>
 <section class="page" id="p28">
 <header class="page-head"><span class="pnum">P.28</span><h2>對角化計算 / 一階線性 ODE</h2></header>
+<p class="lead">若 $A$ 有 $n$ 個線性獨立特徵向量，可對角化 $A=PDP^{-1}$，$A^n=PD^nP^{-1}$。</p>
 <div class="page-body">
 <section class="ex"><span>例 39</span>$\lambda=2$：$\begin{bmatrix}-1&1&0\\1&-1&0\\0&0&-1\end{bmatrix}x=0\Rightarrow x_3=0,\ x_1=x_2\Rightarrow x=\begin{bmatrix}1\\1\\0\end{bmatrix}$<br>
 $P=\begin{bmatrix}1&0&1\\-1&0&1\\0&1&0\end{bmatrix}$；$D=P^{-1}AP=\begin{bmatrix}0&0&0\\0&1&0\\0&0&2\end{bmatrix}$；$A=PDP^{-1}$<br>
@@ -468,6 +499,7 @@ $A^n=PD^nP^{-1}$；$A^{20}=PD^{20}P^{-1}=\begin{bmatrix}1&0&1\\-1&0&1\\0&1&0\end
 </section>
 <section class="page" id="p29">
 <header class="page-head"><span class="pnum">P.29</span><h2>一階線性 ODE 公式 / 例</h2></header>
+<p class="lead">一階線性 ODE：乘上 $e^{h}$（$h=\int p\,dx$）後左邊變成 $(ye^h)'$，再積分。</p>
 <div class="page-body">
 <ul>
 <li>$y(x)=e^{-h(x)}\left[\int e^{h(x)}r(x)\,dx+C\right]$，$h(x)=\int p(x)\,dx$；步驟：① 算 $h$ ② 代入公式</li>
@@ -484,6 +516,7 @@ $I(t)=\dfrac ER\left(1-e^{-\frac RLt}\right)$</section>
 </section>
 <section class="page" id="p30">
 <header class="page-head"><span class="pnum">P.30</span><h2>Bernoulli / 二階 ODE</h2></header>
+<p class="lead">Bernoulli 用 $u=y^{1-a}$ 換元，化為一階線性 ODE。</p>
 <div class="page-body">
 <ul>
 <li>Bernoulli：$y'+p(x)y=q(x)y^a$，令 $u=y^{1-a}$ $\Rightarrow u'+(1-a)pu=(1-a)q$（線性，用公式解）</li>
@@ -497,6 +530,7 @@ $h=\int A\,dt=At$；$u=e^{-At}\left[\int e^{At}B\,dt+C\right]=\dfrac BA+Ce^{-At}
 </section>
 <section class="page" id="p31">
 <header class="page-head"><span class="pnum">P.31</span><h2>初值問題 / 通解 / 降階法</h2></header>
+<p class="lead">二階線性 ODE 的通解＝兩個線性獨立解之線性組合；初始條件定 $C_1,C_2$。</p>
 <div class="page-body">
 <ul>
 <li>IVP：$y''+p(x)y'+q(x)y=0$，$y(x_0)=k_0$（過 $(x_0,k_0)$ 之點）、$y'(x_0)=k_1$（在 $(x_0,k_1)$ 之斜率）</li>
@@ -516,6 +550,7 @@ $u=\int\left(\frac1x-\frac1{x^2}\right)dx=\ln|x|+\dfrac1x$ $\Rightarrow y_2=x\ln
 </section>
 <section class="page" id="p32">
 <header class="page-head"><span class="pnum">P.32</span><h2>降階公式 / 常係數齊次 ODE</h2></header>
+<p class="lead">降階法：已知一解 $y_1$，令 $y_2=uy_1$，代入後令 $v=u'$ 降成一階。</p>
 <div class="page-body">
 <ul>
 <li>降階公式：$y_2=y_1\displaystyle\int\frac{e^{-\int p(x)dx}}{y_1^2}dx$</li>
@@ -533,6 +568,7 @@ $C_1+C_2=4$，$-2C_1+C_2=-5\Rightarrow C_1=3,\ C_2=1$ $\Rightarrow y=3e^{-2x}+e^
 </section>
 <section class="page" id="p33">
 <header class="page-head"><span class="pnum">P.33</span><h2>重根 / 共軛複數根 / 微分算子</h2></header>
+<p class="lead">常係數齊次 ODE：解特徵方程式 $\lambda^2+a\lambda+b=0$，依實根／重根／複根寫通解。</p>
 <div class="page-body">
 <ul>
 <li>共軛複根 $a^2-4b<0$：$\lambda=-\frac a2\pm ki$ $\Rightarrow y=e^{-\frac a2x}(A\cos kx+B\sin kx)$（$e^{\pm it}=\cos t\pm i\sin t$）</li>
@@ -546,6 +582,7 @@ $C_1+C_2=4$，$-2C_1+C_2=-5\Rightarrow C_1=3,\ C_2=1$ $\Rightarrow y=3e^{-2x}+e^
 </section>
 <section class="page" id="p34">
 <header class="page-head"><span class="pnum">P.34</span><h2>Euler 方程式</h2></header>
+<p class="lead">Euler 方程式 $x^2y''+axy'+by=0$ 令 $y=x^m$，解 $m^2+(a-1)m+b=0$。</p>
 <div class="page-body">
 <ul>
 <li>$x^2y''+axy'+by=0$，令 $y=x^m$，$y'=mx^{m-1}$，$y''=m(m-1)x^{m-2}$ $\Rightarrow m^2+(a-1)m+b=0$</li>
