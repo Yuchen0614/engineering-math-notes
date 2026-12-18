@@ -142,6 +142,38 @@ section.blk{max-width:1180px;margin:0 auto;padding:46px 26px}
 footer{border-top:4px solid var(--ink);padding:22px 26px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--ink);color:var(--paper)}
 footer a{color:var(--acid)}
 
+
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mcard{border:2.5px solid var(--ink);background:#fff;padding:16px;box-shadow:4px 4px 0 var(--ink)}
+.mcard .step-n{font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;background:var(--ink);color:var(--acid);padding:1px 7px;letter-spacing:.08em}
+.mcard h4{font-size:16px;margin:8px 0 6px}
+.mcard p{font-size:13.5px}
+.mcard span:not(.step-n){background:#fff3a8;padding:0 3px}
+.typetable{margin-top:22px;border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.tt-row{display:grid;grid-template-columns:1.1fr 1.6fr .55fr;gap:10px;padding:9px 14px;border-bottom:2px solid #e2ded2;font-size:13.5px;align-items:center}
+.tt-row:last-child{border-bottom:0}
+.tt-head{background:var(--ink);color:var(--paper);font-weight:700;font-family:"Space Grotesk",sans-serif}
+.tt-row span:last-child{font-family:"Space Grotesk",sans-serif;font-size:12px;opacity:.7;text-align:right}
+
+.drill{border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
+.drill-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.drill-tabs button{border:2px solid var(--ink);background:var(--paper);padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.drill-tabs button.on{background:var(--acid)}
+.drill-q{font-size:15.5px;line-height:2;min-height:120px;padding:6px 0}
+.drill-q .qbox{border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:6px 0 10px;background:#f4f7ff}
+.drill-q input[type=text]{width:88px;border:2px solid var(--ink);padding:5px 8px;font-family:"Space Grotesk",sans-serif;font-size:16px;text-align:center;margin:0 4px;background:#fffdf5}
+.mat2{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;font-size:28px;font-family:"Space Grotesk",sans-serif;font-weight:300}
+.mat2 .mx{display:inline-flex;flex-direction:column;gap:4px;margin:0 4px}
+.mat2 input{width:64px!important;margin:0!important}
+.drill-q input.right{background:#dcffb5}
+.drill-q input.wrong{background:#ffb3ad}
+.drill-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.drill-fb{font-weight:700;margin-top:12px;min-height:24px}
+.drill-steps{margin-top:8px;font-size:14px;border-top:2px dashed #ccc;padding-top:10px;display:none;line-height:1.9}
+.drill-steps.show{display:block}
+.drill-score{margin-top:10px;font-size:12.5px;opacity:.7}
+@media(max-width:900px){.method-grid{grid-template-columns:1fr}.tt-row{grid-template-columns:1fr 1.3fr}.tt-row span:last-child{display:none}}
+
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr}
   .scope-grid{grid-template-columns:1fr}
@@ -158,7 +190,7 @@ footer a{color:var(--acid)}
 <div class="topbar mono">
   <div class="brand"><span class="dot"></span> EM·FINAL//1151 <small>工數期末作戰室</small></div>
   <nav class="tabs">
-    <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#quiz">快問快答</a><a href="#plan">衝刺表</a>
+    <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#method">學習法</a><a href="#drill">練功</a><a href="#quiz">快問快答</a><a href="#plan">衝刺順序</a>
   </nav>
   <div class="clock">範圍：P.18 高斯消去法 → P.34</div>
 </div>
@@ -266,6 +298,81 @@ footer a{color:var(--acid)}
   </div>
 </section>
 
+
+<section class="blk" id="method">
+  <div class="blk-head">
+    <span class="blk-num mono">05</span>
+    <h2>學習方法</h2>
+    <p>基礎不好也能拿分：先照抄、再改數字。</p>
+  </div>
+  <div class="method-grid">
+    <div class="mcard">
+      <span class="step-n">STEP 0</span>
+      <h4>先背「題型 → 第一步」</h4>
+      <p>老師愛把例題改數字，所以你要練的是「看到題目先做什麼」，不是死背答案。<br>例如：看到「三條方程式」→ 寫擴增矩陣 → 高斯消去；看到「<span>y'+p(x)y=r(x)</span>」→ 算 <span>h=∫p dx</span> → 代公式。</p>
+    </div>
+    <div class="mcard">
+      <span class="step-n">STEP 1</span>
+      <h4>遮答案，照例題重算一次</h4>
+      <p>拿筆記的例題（例 23～53），用紙遮住解答，自己從頭算。卡住先看「第一步」提示，不要直接看答案。算完對照，錯的地方用紅筆圈起來，只重算那一步。</p>
+    </div>
+    <div class="mcard">
+      <span class="step-n">STEP 2</span>
+      <h4>改數字，自己出題</h4>
+      <p>把例題的係數換成別的數字，再算一次；或用下面的「例題改數字練習」隨機出題。<br><b>每個題型連續做對 3 題</b>才換下一個，錯一題就回頭看例題。</p>
+    </div>
+    <div class="mcard">
+      <span class="step-n">STEP 3</span>
+      <h4>隔天回想 + 錯題重做</h4>
+      <p>每天先花 5 分鐘，在空白紙寫出昨天學的公式和第一步，寫不出來才翻筆記。錯題隔天再做一次，做對兩次才刪掉。</p>
+    </div>
+  </div>
+
+  <div class="typetable">
+    <div class="tt-row tt-head"><span>看到這個</span><span>先做什麼</span><span>對應例題</span></div>
+    <div class="tt-row"><span>三條聯立方程式／增廣矩陣</span><span>寫 [A|B] → 高斯消去 → 看非零列數判解</span><span>例 23、例 24</span></div>
+    <div class="tt-row"><span>求 Rank、線性獨立</span><span>化簡算非零列數；或看有無不全為 0 的線性組合</span><span>例 25、例 26</span></div>
+    <div class="tt-row"><span>求行列式值／解個數</span><span>沿一列展開；或用 Rank 判唯一／無解／無限多</span><span>例 27、例 22</span></div>
+    <div class="tt-row"><span>解聯立但不想消去</span><span>Cramer：分母 det A，分子把該行換成常數行</span><span>例 28</span></div>
+    <div class="tt-row"><span>求 A⁻¹</span><span>[A|I] → 列運算 → [I|A⁻¹]；或用伴隨矩陣公式</span><span>例 29</span></div>
+    <div class="tt-row"><span>M dx + N dy = 0</span><span>先驗 ∂M/∂y = ∂N/∂x；成立就積分求 u(x,y)=c</span><span>例 30</span></div>
+    <div class="tt-row"><span>驗證不過但可乘積分因子</span><span>乘 F(x) 後再用 exact 流程</span><span>例 31–33</span></div>
+    <div class="tt-row"><span>Ax=λx / 求特徵值</span><span>解 det(A−λI)=0；代回 (A−λI)x=0 求向量</span><span>例 34–38</span></div>
+    <div class="tt-row"><span>y'+p(x)y=r(x)</span><span>h=∫p dx → 代公式 y=e^{-h}[∫e^h r dx+C]</span><span>例 39–41</span></div>
+    <div class="tt-row"><span>y'+py=qy^a（有 y 的次方）</span><span>令 u=y^{1−a} 化成一階線性</span><span>例 42</span></div>
+    <div class="tt-row"><span>二階常係數 y''+ay'+by=0</span><span>寫特徵方程式 λ²+aλ+b=0，看三種根</span><span>例 47–49</span></div>
+    <div class="tt-row"><span>x²y''+axy'+by=0</span><span>令 y=x^m，解 m²+(a−1)m+b=0</span><span>例 53</span></div>
+  </div>
+</section>
+
+<section class="blk" id="drill">
+  <div class="blk-head">
+    <span class="blk-num mono">06</span>
+    <h2>例題改數字練習</h2>
+    <p>每題都是筆記例題的同一型，只是數字換掉。</p>
+  </div>
+  <div class="drill">
+    <div class="drill-tabs" id="drillTabs">
+      <button class="on" data-d="gauss">高斯消去</button>
+      <button data-d="inv">2×2 反矩陣</button>
+      <button data-d="det">3×3 行列式</button>
+      <button data-d="eigen">2×2 特徵值</button>
+      <button data-d="linode">一階線性 ODE</button>
+      <button data-d="constode">常係數二階</button>
+      <button data-d="euler">Euler 方程式</button>
+    </div>
+    <div class="drill-q" id="drillQ"><!-- filled by JS --></div>
+    <div class="drill-actions">
+      <button class="btn alt" id="drillCheck" style="box-shadow:4px 4px 0 var(--ink)">檢查答案</button>
+      <button class="btn alt" id="drillShow" style="box-shadow:4px 4px 0 var(--blue)">看步驟</button>
+      <button class="btn" id="drillNext" style="box-shadow:4px 4px 0 var(--red)">下一題 ↻</button>
+    </div>
+    <div class="drill-fb" id="drillFb"></div>
+    <div class="drill-steps" id="drillSteps"></div>
+    <div class="drill-score mono" id="drillScore">本回合：0 題　✓ 0　✗ 0　連續正確 0</div>
+  </div>
+</section>
+
 <section class="blk" id="quiz">
   <div class="blk-head">
     <span class="blk-num mono">03</span>
@@ -342,6 +449,174 @@ document.querySelectorAll('#quizBox .q').forEach(q=>{
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='none'; io.unobserve(e.target);} }),{threshold:.08});
 document.querySelectorAll('section.blk, .unit, .quiz').forEach(el=>{ el.style.opacity=0; el.style.transform='translateY(18px)'; el.style.transition='opacity .5s ease, transform .5s ease'; io.observe(el); });
+
+/* ===== Drill: 例題改數字 ===== */
+(function(){
+  const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick=(arr)=>arr[R(0,arr.length-1)];
+  const Q=document.getElementById('drillQ'), FB=document.getElementById('drillFb'), ST=document.getElementById('drillSteps'), SC=document.getElementById('drillScore');
+  let cur=null, mode='gauss', stat={n:0,ok:0,ng:0,streak:0}, done=false;
+  const mx=(el)=>{ if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{});} };
+  function inp(id,size){return `<input type="text" id="${id}" autocomplete="off">`;}
+  function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+  function num(v){const x=parseFloat(String(v).replace(/[−–]/g,'-'));return isNaN(x)?null:x;}
+  function ints(v){return String(v).split(/[,\s，、]+/).filter(Boolean).map(x=>num(x)).filter(x=>x!==null);}
+  function fmtTerm(v,first){ if(v===0) return ''; const sign=v<0?' - ':(first?'':' + '); const a=Math.abs(v); return sign+(a===1&&first!==undefined?'':a); }
+
+  const G={};
+  // signed term formatting: coef*xvar, e.g. "- 3x_1" / "+ x_2"
+  function t(v,vr,first){
+    if(v===0) return '';
+    const sign=v<0?(first?'−':' − '):(first?'':' + ');
+    const av=Math.abs(v);
+    const c=(av===1)?'':String(av);
+    return sign+c+vr;
+  }
+  G.gauss=function(){
+    let a,b,c,d,det;
+    do{ a=R(-4,4);b=R(-4,4);c=R(-4,4);d=R(-4,4); det=a*d-b*c; }while(det===0||Math.abs(det)>14||(a===0&&b===0)||(c===0&&d===0));
+    const x1=R(-3,3), x2=R(-3,3), e1=a*x1+b*x2, e2=c*x1+d*x2;
+    const L1=t(a,'x_1',true)+t(b,'x_2',false)+' = '+e1;
+    const L2=t(c,'x_1',true)+t(d,'x_2',false)+' = '+e2;
+    return {
+      html:`<div class="qbox">解聯立：$$\\begin{cases}${L1}\\\\ ${L2}\\end{cases}$$</div>
+        寫出擴增矩陣並用高斯消去法求出：$x_1=$ ${inp('i1')}，$x_2=$ ${inp('i2')}`,
+      check(){return [['i1',x1],['i2',x2]];},
+      steps:`擴增矩陣 $\\left[\\begin{array}{cc|c}${a}&${b}&${e1}\\\\ ${c}&${d}&${e2}\\end{array}\\right]$；$\\det A=${det}\\neq0$ ⇒ 有唯一解。<br>
+       用列運算把第二列 $x_1$ 消成 0，化為上三角後由下往上回代。<br>
+       答案：$x_1=${x1},\\ x_2=${x2}$。`
+    };
+  };
+  G.inv=function(){
+    let a,b=1,c,d;
+    do{ a=R(1,3); d=pick([-3,-2,-1,1,2,3]); c=a*d-1; }while(Math.abs(c)>7);
+    const det=a*d-b*c; // =1
+    const m2=(i1,i2,i3,i4)=>`<span class="mat2"><span>[</span><span class="mx">${inp(i1)}<br>${inp(i3)}</span><span class="mx">${inp(i2)}<br>${inp(i4)}</span><span>]</span></span>`;
+    return {
+      html:`<div class="qbox">$A=\\begin{bmatrix}${a}&${b}\\\\${c}&${d}\\end{bmatrix}$，求 $A^{-1}$（每格填整數）。</div>
+        $A^{-1}=$ ${m2('i1','i2','i3','i4')}`,
+      check(){return [['i1',d],['i2',-b],['i3',-c],['i4',a]];},
+      steps:`$\\det A=(${a})(${d})-(${b})(${c})=${det}$。<br>
+       2×2 公式：$\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1}=\\frac{1}{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$<br>
+       代入得 $\\begin{bmatrix}${d}&${-b}\\\\${-c}&${a}\\end{bmatrix}$。`
+    };
+  };
+  G.det=function(){
+    let M=[];do{M=[R(-3,3),R(-3,3),R(-3,3),R(-3,3),R(-3,3),R(-3,3),R(-3,3),R(-3,3),R(-3,3)];}while(Math.abs(M.reduce((a,x)=>a+Math.abs(x),0))<4);
+    const [a,b,c,d,e,f,g,h,i]=M;
+    const det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
+    return {
+      html:`<div class="qbox">計算行列式值：$$\\begin{vmatrix}${a}&${b}&${c}\\\\${d}&${e}&${f}\\\\${g}&${h}&${i}\\end{vmatrix}$$</div>
+         $D=$ ${inp('i1')}`,
+      check(){return [['i1',det]];},
+      steps:`沿第一列展開：$D=${a}\\begin{vmatrix}${e}&${f}\\\\${h}&${i}\\end{vmatrix}-(${b})\\begin{vmatrix}${d}&${f}\\\\${g}&${i}\\end{vmatrix}+(${c})\\begin{vmatrix}${d}&${e}\\\\${g}&${h}\\end{vmatrix}$<br>
+       $=${a}(${e*i-f*h})-(${b})(${d*i-f*g})+(${c})(${d*h-e*g})=${det}$。`
+    };
+  };
+  G.eigen=function(){
+    let l1,l2; do{l1=R(-5,5);l2=R(-5,5);}while(l1===l2||(l1===0&&l2===0));
+    const u=pick([-1,1]), v=pick([-1,1]);
+    const p11=1,p12=u,p21=v,p22=1+u*v;
+    const Pinv11=1+u*v, Pinv12=-u, Pinv21=-v, Pinv22=1;
+    const a11=p11*l1*Pinv11+p12*l2*Pinv21, a12=p11*l1*Pinv12+p12*l2*Pinv22;
+    const a21=p21*l1*Pinv21*0+p21*l1*Pinv11+p22*l2*Pinv21, a22=p21*l1*Pinv12+p22*l2*Pinv22;
+    return {
+      html:`<div class="qbox">$A=\\begin{bmatrix}${a11}&${a12}\\\\${a21}&${a22}\\end{bmatrix}$，求兩特徵值 $\\lambda$。</div>
+        $\\lambda=$ ${inp('i1')} , ${inp('i2')}`,
+      check(){return [['i1',[l1,l2]],['i2',[l1,l2]]];},
+      steps:`解 $\\det(A-\\lambda I)=0$：$\\lambda^2-(${a11+a22})\\lambda+(${a11*a22-a12*a21})=0$，因式分解得 $(\\lambda-(${l1}))(\\lambda-(${l2}))=0$。<br>
+       答案：$\\lambda=${l1},\\ ${l2}$。`
+    };
+  };
+  G.linode=function(){
+    const a=R(1,3), k=R(-3,3), b=a*k, c=R(-4,4);
+    const C=c-k;
+    return {
+      html:`<div class="qbox">$y'+${a}y=${b}$，$y(0)=${c}$</div>
+        寫成 $h=$ ${inp('i0')}，$e^{h}=$ ${inp('i1')}；通解為 $y=$ ${inp('i2')} $+$ ${inp('i3')} $e^{-${a}t}$。`,
+      check(){return [['i2',k],['i3',C]];},
+      steps:`$h=\\int ${a}\\,dt=${a}t$，故 $e^{h}=e^{${a}t}$。<br>
+       由公式 $y=e^{-h}\\left[\\int e^h r\\,dt+C\\right]$，$r=${b}$ ⇒ $y=\\dfrac{${b}}{${a}}+Ce^{-${a}t}=${k}+Ce^{-${a}t}$。<br>
+       $y(0)=${c}$ 代入：$y(0)=${k}+C=${c}$ ⇒ $C=${C}$。<br>
+       答案 $y=${k}${C<0?'−':'+'}${Math.abs(C)}e^{-${a}t}$。`
+    };
+  };
+  G.constode=function(){
+    let r1,r2; do{r1=R(-5,5);r2=R(-5,5);}while(r1===r2||(r1===0&&r2===0));
+    const A=-(r1+r2), B=r1*r2;
+    const L="y''"+t(A,"y'",false)+t(B,"y",false)+"=0";
+    return {
+      html:`<div class="qbox">$$${L}$$</div>
+        特徵根 $\\lambda=$ ${inp('i1')} , ${inp('i2')}`,
+      check(){return [['i1',[r1,r2]],['i2',[r1,r2]]];},
+      steps:`令 $y=e^{\\lambda x}$ ⇒ 特徵方程式 $\\lambda^2${t(A,'\\lambda',false)}${t(B,'',false)}=0$。<br>
+       因式分解 $(\\lambda-(${r1}))(\\lambda-(${r2}))=0$ ⇒ $\\lambda=${r1},${r2}$。<br>
+       通解 $y=C_1e^{${r1}x}+C_2e^{${r2}x}$。`
+    };
+  };
+  G.euler=function(){
+    let m1,m2,a,b; do{m1=R(-4,4);m2=R(-4,4);a=1-(m1+m2);b=m1*m2;}while(m1===m2||(m1===0&&m2===0)||a===0);
+    return {
+      html:`<div class="qbox">$x^2y''${t(a,"xy'",false)}${t(b,'y',false)}=0$</div>
+        令 $y=x^m$，求 $m=$ ${inp('i1')} , ${inp('i2')}`,
+      check(){return [['i1',[m1,m2]],['i2',[m1,m2]]];},
+      steps:`$y'=mx^{m-1},\\ y''=m(m-1)x^{m-2}$ 代入 ⇒ $m(m-1)+${a}m+${b}=0$，即 $m^2+(${a-1})m+(${b})=0$。<br>
+       因式分解 $(m-(${m1}))(m-(${m2}))=0$ ⇒ $m=${m1},${m2}$。<br>
+       通解 $y=C_1x^{${m1}}+C_2x^{${m2}}$。`
+    };
+  };
+
+  function render(){
+    done=false; FB.textContent=''; ST.classList.remove('show'); ST.innerHTML='';
+    cur=G[mode]();
+    Q.innerHTML=cur.html;
+    mx(Q);
+  }
+  function grade(){
+    if(!cur||done) return;
+    const keys=cur.check();
+    const rootset = keys.length && Array.isArray(keys[0][1]);
+    let okAll=true, filled=0;
+    if(rootset){
+      const roots=keys[0][1];
+      const vals=keys.map(k=>num(val(k[0])));
+      keys.forEach(([id],i)=>{ const el=document.getElementById(id); if(!el) return; const v=vals[i];
+        if(v===null){ el.classList.remove('right','wrong'); el.value=''; return; }
+        filled++;
+        const good=roots.includes(v);
+        el.classList.toggle('right',good); el.classList.toggle('wrong',!good);
+        if(!good) okAll=false;
+      });
+      if(filled<2){ FB.style.color='#b8860b'; FB.textContent='兩個根都要填。'; return; }
+      okAll = okAll && vals.includes(roots[0]) && vals.includes(roots[1]);
+    } else {
+      keys.forEach(([id,ans])=>{
+        const el=document.getElementById(id); if(!el) return;
+        const v=val(id); if(v===''){ el.classList.remove('right','wrong'); okAll=false; return; }
+        filled++;
+        const good=num(v)===ans;
+        el.classList.toggle('right',good); el.classList.toggle('wrong',!good);
+        if(!good) okAll=false;
+      });
+      if(filled<keys.length){ FB.style.color='#b8860b'; FB.textContent='還有空格沒填。'; return; }
+    }
+    if(okAll){ done=true; stat.ok++; stat.streak++; FB.style.color='#1a7f37'; FB.textContent='✓ 正確！按「下一題」繼續。'; }
+    else { stat.ng++; stat.streak=0; FB.style.color='#c0392b'; FB.textContent='✗ 有錯了，先看「步驟」再重算一次。'; }
+    stat.n++; upStat();
+  }
+  function upStat(){ SC.textContent=`本回合：${stat.n} 題　✓ ${stat.ok}　✗ ${stat.ng}　連續正確 ${stat.streak}`; }
+  function show(){ if(cur){ ST.innerHTML=cur.steps; ST.classList.add('show'); mx(ST);} }
+
+  document.getElementById('drillCheck').addEventListener('click',grade);
+  document.getElementById('drillShow').addEventListener('click',show);
+  document.getElementById('drillNext').addEventListener('click',render);
+  document.querySelectorAll('#drillTabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#drillTabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); mode=b.dataset.d; render();
+  }));
+  document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&document.getElementById('drill')) grade(); });
+  if(Q) render();
+})();
 </script>
 </body>
 </html>
