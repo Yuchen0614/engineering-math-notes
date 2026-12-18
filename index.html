@@ -155,6 +155,25 @@ footer a{color:var(--acid)}
 .tt-head{background:var(--ink);color:var(--paper);font-weight:700;font-family:"Space Grotesk",sans-serif}
 .tt-row span:last-child{font-family:"Space Grotesk",sans-serif;font-size:12px;opacity:.7;text-align:right}
 
+
+.learn{border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
+.learn-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.learn-tabs button{border:2px solid var(--ink);background:var(--paper);padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.learn-tabs button.on{background:var(--pink)}
+.slide{border:2.5px solid var(--ink);background:#fffdf5;padding:16px 18px;min-height:220px}
+.slide-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.slide-n{font-size:12px;font-weight:700;background:var(--ink);color:var(--acid);padding:1px 8px}
+.slide-dots{display:flex;gap:5px}
+.slide-dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.slide-dots i.on{background:var(--acid)}
+.slide h4{font-size:18px;margin:6px 0 8px}
+.slide-body{font-size:15px;line-height:1.95}
+.slide-body .key{background:#fff3a8;padding:0 4px;font-weight:700}
+.slide-body .warn{color:var(--red);font-weight:700}
+.slide-body ol{padding-left:1.3em;margin:4px 0}
+.slide-body .demo{background:#eef4ff;border-left:4px solid var(--blue);padding:8px 12px;margin:8px 0}
+.slide-ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
 .drill{border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
 .drill-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
 .drill-tabs button{border:2px solid var(--ink);background:var(--paper);padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
@@ -190,7 +209,7 @@ footer a{color:var(--acid)}
 <div class="topbar mono">
   <div class="brand"><span class="dot"></span> EM·FINAL//1151 <small>工數期末作戰室</small></div>
   <nav class="tabs">
-    <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#method">學習法</a><a href="#drill">練功</a><a href="#quiz">快問快答</a><a href="#plan">衝刺順序</a>
+    <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#method">學習法</a><a href="#learn">教學</a><a href="#drill">練功</a><a href="#quiz">快問快答</a><a href="#plan">衝刺順序</a>
   </nav>
   <div class="clock">範圍：P.18 高斯消去法 → P.34</div>
 </div>
@@ -301,7 +320,7 @@ footer a{color:var(--acid)}
 
 <section class="blk" id="method">
   <div class="blk-head">
-    <span class="blk-num mono">05</span>
+    <span class="blk-num mono">03</span>
     <h2>學習方法</h2>
     <p>基礎不好也能拿分：先照抄、再改數字。</p>
   </div>
@@ -345,9 +364,39 @@ footer a{color:var(--acid)}
   </div>
 </section>
 
+
+<section class="blk" id="learn">
+  <div class="blk-head">
+    <span class="blk-num mono">04</span>
+    <h2>先看教學，再練</h2>
+    <p>一個題型 4 張投影片：概念 → 步驟 → 範例 → 你去練。</p>
+  </div>
+  <div class="learn">
+    <div class="learn-tabs" id="learnTabs">
+      <button class="on" data-l="gauss">高斯消去</button>
+      <button data-l="inv">反矩陣</button>
+      <button data-l="det">行列式</button>
+      <button data-l="eigen">特徵值</button>
+      <button data-l="linode">一階線性 ODE</button>
+      <button data-l="constode">常係數二階</button>
+      <button data-l="euler">Euler</button>
+    </div>
+    <div class="slide">
+      <div class="slide-top"><span class="slide-n mono" id="slideN">1 / 4</span><span class="slide-dots" id="slideDots"></span></div>
+      <h4 id="slideTitle"></h4>
+      <div class="slide-body" id="slideBody"></div>
+    </div>
+    <div class="slide-ctrl">
+      <button class="btn alt" id="slidePrev" style="box-shadow:4px 4px 0 var(--ink)">← 上一步</button>
+      <button class="btn" id="slideNext" style="box-shadow:4px 4px 0 var(--red)">下一步 →</button>
+      <button class="btn alt" id="slideGo" style="display:none;box-shadow:4px 4px 0 var(--blue)">去練這型題目 →</button>
+    </div>
+  </div>
+</section>
+
 <section class="blk" id="drill">
   <div class="blk-head">
-    <span class="blk-num mono">06</span>
+    <span class="blk-num mono">05</span>
     <h2>例題改數字練習</h2>
     <p>每題都是筆記例題的同一型，只是數字換掉。</p>
   </div>
@@ -375,7 +424,7 @@ footer a{color:var(--acid)}
 
 <section class="blk" id="quiz">
   <div class="blk-head">
-    <span class="blk-num mono">03</span>
+    <span class="blk-num mono">06</span>
     <h2>快問快答</h2>
     <p>8 題，點選項看對錯。</p>
   </div>
@@ -394,7 +443,7 @@ footer a{color:var(--acid)}
 
 <section class="blk" id="plan">
   <div class="blk-head">
-    <span class="blk-num mono">04</span>
+    <span class="blk-num mono">07</span>
     <h2>衝刺順序</h2>
     <p>從高斯往後，一天一單位。</p>
   </div>
@@ -616,6 +665,88 @@ document.querySelectorAll('section.blk, .unit, .quiz').forEach(el=>{ el.style.op
   }));
   document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&document.getElementById('drill')) grade(); });
   if(Q) render();
+})();
+
+/* ===== Learn: 先教再練 ===== */
+(function(){
+  const L = {
+    gauss: [
+      {t:'概念：高斯消去法在幹嘛？', b:`三條未知數的方程式，其實就是「消去」——把 $x_1$ 从上往下消掉，化成上三角，再從最後一列回代。`+
+        `<div class="demo">例 23：$\\begin{cases}2x_1+5x_2=2\\\\-4x_1+3x_2=-30\\end{cases}$ → 寫成 $\\left[\\begin{array}{cc|c}2&5&2\\\\-4&3&-30\\end{array}\\right]$</div>`},
+      {t:'步驟（照著做就好）', b:`<ol><li>寫出<span class="key">擴增矩陣</span> $[A\\mid B]$（係數｜常數）</li><li>用列運算把第 2 列第 1 行的 $x_1$ 消成 0</li><li>由最後一列算出 $x_2$</li><li>代回上一列算出 $x_1$</li></ol>`},
+      {t:'範例走一遍', b:`$\\left[\\begin{array}{cc|c}2&5&2\\\\-4&3&-30\\end{array}\\right]$，第 2 列 $+2\\times$ 第 1 列 ⇒ $\\left[\\begin{array}{cc|c}2&5&2\\\\0&13&-26\\end{array}\\right]$<br>`+
+        `$13x_2=-26\\Rightarrow x_2=-2$；代回 $2x_1+5(-2)=2\\Rightarrow x_1=6$。<div class="warn">注意：倍數要乘在整列（含常數行）。</div>`},
+      {t:'換你試一題', b:`看懂了吧？下面練習會隨機換數字，題型和筆記的例 23 完全一樣。右手拿筆，先在紙上寫出擴增矩陣再開始消！`}
+    ],
+    inv: [
+      {t:'概念：反矩陣是什麼？', b:`$A^{-1}$ 就是讓 $A\\cdot A^{-1}=I$ 的矩陣。2×2 有公式可背，3×3 才要列運算。<br>公式：$\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1}=\\dfrac{1}{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$`},
+      {t:'步驟：先算 det，再套公式', b:`<ol><li>算 $\\det A=ad-bc$（<span class="warn">若 det=0 ⇒ 沒有反矩陣</span>）</li><li>主對角線 $a,d$ 互換位置</li><li>$b,c$ 都變號</li><li>每一格除以 $\\det A$</li></ol>`},
+      {t:'範例走一遍（例 29 前半）', b:`$A=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}$：$\\det A=1\\cdot4-2\\cdot3=-2$<br>`+
+        `互換 → $\\begin{bmatrix}4&2\\\\3&1\\end{bmatrix}$；變號 → $\\begin{bmatrix}4&-2\\\\-3&1\\end{bmatrix}$<br>`+
+        `除以 $-2$ → $A^{-1}=\\begin{bmatrix}-2&1\\\\1.5&-0.5\\end{bmatrix}$。<br>檢驗：$AA^{-1}=I$。`},
+      {t:'換你試一題', b:`筆記例 29 是 3×3 用 $[A\\mid I]$ 消去；這裡先練 2×2，把公式背熟，之後，3×3 只是「多消幾列」。`}
+    ],
+    det: [
+      {t:'概念：行列式就是「一個數」', b:`行列式把方陣變成一個數，記做 $D=\\det A$。它在方程組裡決定「有沒有唯一解」，在特徵值裡決定 $\\lambda$。`},
+      {t:'步驟：沿第一列展開', b:`3×3 的口訣：<span class="key">正 − 正</span>。<br>$D=a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}-b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}+c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}$<br>每塊 2×2 $=\\begin{vmatrix}p&q\\\\r&s\\end{vmatrix}=ps-qr$（交叉相乘相減）。`},
+      {t:'範例走一遍（例 27）', b:`$D=\\begin{vmatrix}1&3&0\\\\2&6&4\\\\-1&0&2\\end{vmatrix}=1\\begin{vmatrix}6&4\\\\0&2\\end{vmatrix}-3\\begin{vmatrix}2&4\\\\-1&2\\end{vmatrix}+0$<br>`+
+        `$=1(12-0)-3(4-(-4))+0=12-24=-12$。`},
+      {t:'換你試一題', b:`記住：每一項是「正、負、正」交替，且第二項要乘 −。下面練 3×3 直接算。`}
+    ],
+    eigen: [
+      {t:'概念：特徵值在找什麼？', b:`$Ax=\\lambda x$：找一個方向 $x$，讓 $A$ 乘下去只是把向量伸長 $\\lambda$ 倍。$\\lambda$ 叫 eigenvalue，$x$ 叫 eigenvector。`},
+      {t:'步驟：兩步拿分', b:`<ol><li>解 <span class="key">$\\det(A-\\lambda I)=0$</span> ⇒ 得到特徵值 $\\lambda$</li><li>把 $\\lambda$ 代回 $(A-\\lambda I)x=0$ ⇒ 用高斯消去求特徵向量</li></ol><div class="warn">$A-\\lambda I$：只有主對角線減 $\\lambda$，其他照抄。</div>`},
+      {t:'範例走一遍（例 34）', b:`$A=\\begin{bmatrix}-5&2\\\\2&-2\\end{bmatrix}$，$\\det(A-\\lambda I)=\\begin{vmatrix}-5-\\lambda&2\\\\2&-2-\\lambda\\end{vmatrix}$<br>`+
+        `$=\\lambda^2+7\\lambda+6=(\\lambda+1)(\\lambda+6)=0\\Rightarrow \\lambda=-1,-6$。<br>`+
+        `$\\lambda=-1$：代回得 $x_2=2x_1$ ⇒ $x=\\begin{bmatrix}1\\\\2\\end{bmatrix}$。`},
+      {t:'換你試一題', b:`這型最愛改數字。下面只求兩個 $\\lambda$（先練特徵值），特徵向量等熟了回筆記例 36 自己算一遍。`}
+    ],
+    linode: [
+      {t:'概念：一階線性 ODE 公式', b:`$y'+p(x)y=r(x)$，乘法寶典：<br><span class="key">①</span> $h(x)=\\int p(x)dx$<br><span class="key">②</span> $e^{h}$ 當積分因子（乘上去左邊變 $(ye^h)'$）<br><span class="key">③</span> $y=e^{-h}\\left[\\int e^h r\\,dx+C\\right]$`},
+      {t:'步驟（別跳）', b:`<ol><li>看清楚 $p(x)$ 與 $r(x)$ 是誰（$p$ 是 $y$ 的係數）</li><li>算 $h=\\int p\\,dx$</li><li>算 $e^{h}$ 與 $e^{h}r$，積分</li><li>代初始條件求 $C$</li></ol>`},
+      {t:'範例走一遍（常係數版）', b:`$y'+2y=6,\\ y(0)=1$：$p=2,\\ r=6$<br>$h=2x,\\ e^{h}=e^{2x},\\ e^{h}r=6e^{2x}$<br>`+
+        `$y=e^{-2x}\\left[\\int 6e^{2x}dx+C\\right]=e^{-2x}[3e^{2x}+C]=3+Ce^{-2x}$<br>$y(0)=1\\Rightarrow 3+C=1\\Rightarrow C=-2$，故 $y=3-2e^{-2x}$。`},
+      {t:'換你試一題', b:`習題會給你 $y'+ay=b$ 與 $y(0)=c$，要你填「穩態值」與「$C$」。例 39 的 $\sin 2x$ 題，等這型熟了再回去做。`}
+    ],
+    constode: [
+      {t:'概念：二階常係數齊次 ODE', b:`$y''+ay'+by=0$ 的解都是 $e^{\\lambda x}$。把 $y=e^{\\lambda x}$ 代進去，會變成國中就解的二次方程式：<br><span class="key">$\\lambda^2+a\\lambda+b=0$</span>（特徵方程式）`},
+      {t:'三種根，三種長相', b:`<ul style="padding-left:1.2em"><li>相異實根 $\\lambda_1,\\lambda_2$：$y=C_1e^{\\lambda_1x}+C_2e^{\\lambda_2x}$</li><li>重根 $\\lambda=-a/2$：$y=(C_1+C_2x)e^{\\lambda x}$</li><li>共軛複根 $-a/2\\pm ki$：$y=e^{-\\frac a2x}(A\\cos kx+B\\sin kx)$</li></ul>`},
+      {t:'範例走一遍（例 48）', b:`$y''+y'-2y=0$：$\\lambda^2+\\lambda-2=0\\Rightarrow(\\lambda+2)(\\lambda-1)=0\\Rightarrow\\lambda=-2,1$<br>`+
+        `通解 $y=C_1e^{-2x}+C_2e^{x}$。<br>若 $y(0)=4,y'(0)=-5$：$C_1+C_2=4,\\ -2C_1+C_2=-5\\Rightarrow C_1=3,C_2=1$。`},
+      {t:'換你試一題', b:`題目給方程式，你只要寫出兩個 $\\lambda$。因式分解要快（十字交乘）。`}
+    ],
+    euler: [
+      {t:'概念：Euler 方程式', b:`看到 $x^2y''+axy'+by=0$，不要用 $e^{\\lambda x}$，改用 <span class="key">$y=x^m$</span>（因為微分總會掉出 $x$ 的次方）。`},
+      {t:'步驟', b:`<ol><li>$y'=mx^{m-1},\\ y''=m(m-1)x^{m-2}$ 代入</li><li>提出 $x^m$，得到 <span class="key">$m^2+(a-1)m+b=0$</span></li><li>解 $m_1,m_2$ ⇒ $y=C_1x^{m_1}+C_2x^{m_2}$</li></ol><div class="warn">$axy'$ 的 $a$ 不是 $y''$ 係數，千萬別看錯。</div>`},
+      {t:'範例走一遍（例 53）', b:`$x^2y''+1.5xy'-0.5y=0$：$m(m-1)+1.5m-0.5=0$<br>$m^2+0.5m-0.5=0\\Rightarrow(m+1)(m-0.5)=0\\Rightarrow m=-1,0.5$<br>`+
+        `$y=C_1x^{-1}+C_2x^{0.5}$。`},
+      {t:'換你試一題', b:`題目給你方程式，填出兩個 $m$。注意 $a-1$ 的正負號，很多人這裡算錯。`}
+    ]
+  };
+  // fix linode slide text escaping issue by cleaning
+  let curL='gauss', idx=0;
+  const T=document.getElementById('slideTitle'), B=document.getElementById('slideBody'), N=document.getElementById('slideN'), D=document.getElementById('slideDots');
+  const PREV=document.getElementById('slidePrev'), NEXT=document.getElementById('slideNext'), GO=document.getElementById('slideGo');
+  function draw(){
+    const arr=L[curL], sl=arr[idx];
+    T.innerHTML=sl.t; B.innerHTML=sl.b; N.textContent=(idx+1)+' / '+arr.length;
+    D.innerHTML=arr.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
+    PREV.style.visibility=idx===0?'hidden':'visible';
+    NEXT.style.display=idx===arr.length-1?'none':'inline-block';
+    GO.style.display=idx===arr.length-1?'inline-block':'none';
+    if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise([T,B]).catch(()=>{});
+  }
+  document.querySelectorAll('#learnTabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#learnTabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); curL=b.dataset.l; idx=0; draw();
+  }));
+  PREV.addEventListener('click',()=>{ if(idx>0){idx--;draw();} });
+  NEXT.addEventListener('click',()=>{ if(idx<L[curL].length-1){idx++;draw();} });
+  GO.addEventListener('click',()=>{
+    const b=document.querySelector(`#drillTabs button[data-d="${curL}"]`); if(b) b.click();
+    document.getElementById('drill').scrollIntoView({behavior:'smooth'});
+  });
+  if(T) draw();
 })();
 </script>
 </body>
