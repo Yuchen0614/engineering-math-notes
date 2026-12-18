@@ -45,7 +45,7 @@ nav.tabs a:hover{background:var(--acid);color:var(--ink);border-color:var(--acid
 
 /* hero */
 .hero{position:relative;padding:64px 26px 40px;max-width:1180px;margin:0 auto}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:end}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:end}
 .kicker{display:inline-block;background:var(--ink);color:var(--paper);padding:4px 12px;font-size:13px;transform:rotate(-1.5deg);margin-bottom:18px;font-weight:700}
 h1.big{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(52px,10vw,130px);line-height:.92;letter-spacing:-.03em}
 h1.big .out{-webkit-text-stroke:2.5px var(--ink);color:transparent}
@@ -73,6 +73,7 @@ section.blk{max-width:1180px;margin:0 auto;padding:46px 26px}
 
 /* scope cards */
 .scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scope-grid.two{grid-template-columns:repeat(2,1fr)}
 .unit{border:3px solid var(--ink);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .unit-top{padding:16px 18px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
 .unit:nth-child(1) .unit-top{background:var(--acid)}
@@ -159,32 +160,31 @@ footer a{color:var(--acid)}
   <nav class="tabs">
     <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#quiz">快問快答</a><a href="#plan">衝刺表</a>
   </nav>
-  <div class="clock" id="clock">載入倒數…</div>
+  <div class="clock">範圍：P.18 高斯消去法 → P.34</div>
 </div>
 
 <div class="ticker mono"><div class="ticker-track" id="ticker">
-  <span>期末範圍推定 P.10 → P.34</span><span>筆記紙本 12/18（五）15:00 前交到理 213A</span><span>期中考 11/4 考到「開學～上週」</span><span>所以期末＝期中考以後的內容</span><span>線積分 × Green × Gauss × Stokes × 矩陣 × ODE</span><span>先抄完筆記再刷題</span>
-  <span>期末範圍推定 P.10 → P.34</span><span>筆記紙本 12/18（五）15:00 前交到理 213A</span><span>期中考 11/4 考到「開學～上週」</span><span>所以期末＝期中考以後的內容</span><span>線積分 × Green × Gauss × Stokes × 矩陣 × ODE</span><span>先抄完筆記再刷題</span>
+  <span>期末範圍：高斯消去法 P.18 → P.34</span><span>上次期中考考到高斯消去法</span><span>所以這次從高斯「往後」考</span><span>解的存在與唯一 × Rank × 行列式 × Cramer × 反矩陣 × 特徵值 × ODE</span><span>P.1–P.17 不在範圍（安心跳過）</span>
+  <span>期末範圍：高斯消去法 P.18 → P.34</span><span>上次期中考考到高斯消去法</span><span>所以這次從高斯「往後」考</span><span>解的存在與唯一 × Rank × 行列式 × Cramer × 反矩陣 × 特徵值 × ODE</span><span>P.1–P.17 不在範圍（安心跳過）</span>
 </div></div>
 
 <header class="hero">
   <div class="tape" style="left:6%;top:28px"></div>
   <div class="hero-grid">
     <div>
-      <span class="kicker mono">1151 工程數學(一) 光電二乙 · 翁彤昀</span>
+      <span class="kicker mono">1151 工程數學(一) 光電二乙 · 期末複習</span>
       <h1 class="big"><span class="out">工數</span><br>期末<span class="hl">範圍</span></h1>
-      <p class="hero-desc">iLearn 目前<b>沒有正式公告期末範圍</b>；依 11/4 期中考通知「開學至上周所教內容」推算，期末就是<b>期中考沒考到的部分</b>：從 P.10 線積分開始，到 P.34 Euler 方程式。</p>
+      <p class="hero-desc">上次期中考只考到<b>高斯消去法</b>，所以這次期末就是<b>從高斯往後考</b>：解的存在與唯一、Rank、行列式、Cramer、反矩陣、特徵值、對角化，一路到 ODE（P.18 → P.34）。P.1–P.17 不用看。</p>
       <div class="hero-actions">
         <a class="btn" href="#scope">看範圍地圖 →</a>
-        <a class="btn alt" href="#plan">4 天衝刺表</a>
+        <a class="btn alt" href="#plan">衝刺順序</a>
       </div>
     </div>
     <div class="hero-right">
-      <div class="sticky-note" style="text-align:left">
-        <div class="badge-round mono">筆記<br>截止!</div>
-        <h3>⚠ 筆記紙本繳交</h3>
-        <div class="big-num mono" id="noteCd">--:--:--</div>
-        <small>12/18（五）15:00 前<br>交到 理 213A，逾時不收</small>
+      <div class="sticky-note" style="text-align:left;transform:rotate(1.5deg)">
+        <h3>範圍一口氣看完</h3>
+        <div class="big-num mono" style="font-size:30px">P.18 → P.34</div>
+        <small style="font-size:13px">高斯消去法 → 增廣矩陣判定 → Rank → 行列式 → Cramer → 反矩陣 → 特徵值／對角化 → 正合 ODE → 積分因子 → 二階 ODE → Euler</small>
       </div>
     </div>
   </div>
@@ -196,42 +196,30 @@ footer a{color:var(--acid)}
     <h2>範圍地圖</h2>
     <p>勾選你已經讀完的頁面，進度自動存下來。</p>
   </div>
-  <div class="scope-grid">
+  <div class="scope-grid two">
     <div class="unit">
-      <div class="unit-top"><h3>A. 向量積分與定理</h3><span>P.10–15</span></div>
+      <div class="unit-top"><h3>B. 矩陣與行列式</h3><span>P.18–23</span></div>
       <ul>
-        <li><label class="chk"><input type="checkbox" data-k="s1"><span class="chk-body"><span class="pg">P.10</span>線積分（參數化、保守場）</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s2"><span class="chk-body"><span class="pg">P.11</span>Green 定理（平面區域）</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s3"><span class="chk-body"><span class="pg">P.12</span>圓柱座標、球座標轉換</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s4"><span class="chk-body"><span class="pg">P.13</span>球座標單位向量、法向導數</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s5"><span class="chk-body"><span class="pg">P.14</span>Gauss 散度定理（通量）</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s6"><span class="chk-body"><span class="pg">P.15</span>Stokes 定理（curl 通量）</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s9"><span class="chk-body"><span class="pg">P.18</span>高斯消去法（擴增矩陣、列運算）</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s10"><span class="chk-body"><span class="pg">P.19</span>化簡判定：無解／唯一解／無限多解</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s11"><span class="chk-body"><span class="pg">P.20</span>線性獨立、Rank、$\mathrm{Rank}\,A^T=\mathrm{Rank}\,A$</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s12"><span class="chk-body"><span class="pg">P.21</span>行列式定義與展開、解的判別</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s13"><span class="chk-body"><span class="pg">P.22</span>Cramer 公式、行列式性質、反矩陣存在性</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s14"><span class="chk-body"><span class="pg">P.23</span>求反矩陣：$[A\mid I]\to[I\mid A^{-1}]$、伴隨矩陣</span></label></li>
       </ul>
-      <div class="unit-foot"><span>配分權重推估</span><b>約 30%</b></div>
-    </div>
-    <div class="unit">
-      <div class="unit-top"><h3>B. 矩陣與行列式</h3><span>P.16–23</span></div>
-      <ul>
-        <li><label class="chk"><input type="checkbox" data-k="s7"><span class="chk-body"><span class="pg">P.16</span>矩陣運算、線性方程組 Ax=b</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s8"><span class="chk-body"><span class="pg">P.17</span>乘法、轉置、對稱／對角矩陣</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s9"><span class="chk-body"><span class="pg">P.18–19</span>高斯消去、解的判別</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s10"><span class="chk-body"><span class="pg">P.20</span>線性獨立、Rank</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s11"><span class="chk-body"><span class="pg">P.21–22</span>行列式、Cramer 公式</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s12"><span class="chk-body"><span class="pg">P.23</span>反矩陣（高斯消去、伴隨矩陣）</span></label></li>
-      </ul>
-      <div class="unit-foot"><span>配分權重推估</span><b>約 35%</b></div>
+      <div class="unit-foot"><span>配分權重推估</span><b>約 40%</b></div>
     </div>
     <div class="unit">
       <div class="unit-top"><h3>C. 微分方程 ODE</h3><span>P.24–34</span></div>
       <ul>
-        <li><label class="chk"><input type="checkbox" data-k="s13"><span class="chk-body"><span class="pg">P.24</span>正合微分方程 (exact)</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s14"><span class="chk-body"><span class="pg">P.25</span>積分因子</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s15"><span class="chk-body"><span class="pg">P.26–28</span>特徵值、特徵向量、對角化</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s16"><span class="chk-body"><span class="pg">P.29</span>一階線性 ODE 公式</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s17"><span class="chk-body"><span class="pg">P.30</span>Bernoulli、線性疊加</span></label></li>
-        <li><label class="chk"><input type="checkbox" data-k="s18"><span class="chk-body"><span class="pg">P.31–34</span>二階 ODE、降階、常係數、Euler</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s15"><span class="chk-body"><span class="pg">P.24</span>正合微分方程 (exact)</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s16"><span class="chk-body"><span class="pg">P.25</span>積分因子</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s17"><span class="chk-body"><span class="pg">P.26–28</span>特徵值、特徵向量、對角化</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s18"><span class="chk-body"><span class="pg">P.29</span>一階線性 ODE 公式</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s19"><span class="chk-body"><span class="pg">P.30</span>Bernoulli、線性疊加</span></label></li>
+        <li><label class="chk"><input type="checkbox" data-k="s20"><span class="chk-body"><span class="pg">P.31–34</span>二階 ODE、降階、常係數、Euler</span></label></li>
       </ul>
-      <div class="unit-foot"><span>配分權重推估</span><b>約 35%</b></div>
+      <div class="unit-foot"><span>配分權重推估</span><b>約 60%</b></div>
     </div>
   </div>
 
@@ -241,7 +229,7 @@ footer a{color:var(--acid)}
     <span class="pct mono" id="pct">0%</span>
     <button class="reset" id="resetChk">清除勾選</button>
   </div>
-  <p style="font-size:12.5px;opacity:.65;margin-top:10px">※ P.1–P.9（複數、向量、梯度、散度、旋度）是期中考範圍，期末推測不直接考，但 Green／Gauss／Stokes 會用到梯度、散度、旋度，建議花 20 分鐘掃過。</p>
+  <p style="font-size:12.5px;opacity:.65;margin-top:10px">※ 上次期中考考到高斯消去法 → 本次範圍從 P.18 高斯往後到 P.34。P.1–P.17（複數、向量分析、矩陣基本運算）不在範圍；矩陣運算會用到，但題目重點在解方程組與反矩陣。</p>
 </section>
 
 <section class="blk" id="ammo">
@@ -251,28 +239,17 @@ footer a{color:var(--acid)}
     <p>考前 30 分鐘只看這區。</p>
   </div>
   <div class="ammo-tabs" id="ammoTabs">
-    <button class="on" data-t="a">向量積分</button>
-    <button data-t="b">矩陣行列式</button>
+    <button class="on" data-t="b">矩陣行列式</button>
     <button data-t="c">ODE</button>
   </div>
   <div class="ammo-body">
-    <div class="ammo-pane on" data-p="a">
-      <div class="fxgrid">
-        <div class="fx"><span class="tag">P.10</span><h4>LINE INTEGRAL</h4><p>$\displaystyle\int_C\vec F\cdot d\vec r=\int_a^b(F_1x'+F_2y'+F_3z')\,dt$</p></div>
-        <div class="fx blue"><span class="tag">P.11</span><h4>GREEN</h4><p>$\displaystyle\iint_R\!\left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)dx\,dy=\oint_C(F_1dx+F_2dy)$</p></div>
-        <div class="fx"><span class="tag">P.14</span><h4>GAUSS</h4><p>$\displaystyle\iiint_T \mathrm{div}\,\vec F\,dV=\iint_S\vec F\cdot\hat n\,dA$</p></div>
-        <div class="fx red"><span class="tag">P.15</span><h4>STOKES</h4><p>$\displaystyle\iint_S(\nabla\times\vec F)\cdot\hat n\,dA=\oint_C\vec F\cdot d\vec r$</p></div>
-        <div class="fx"><span class="tag">P.12</span><h4>球座標</h4><p>$x=r\sin\theta\cos\phi,\ y=r\sin\theta\sin\phi,\ z=r\cos\theta$</p></div>
-        <div class="fx blue"><span class="tag">P.8</span><h4>DIV / CURL</h4><p>$\mathrm{div}\,\vec F=F_{1x}+F_{2y}+F_{3z}$；$\mathrm{curl}\,\vec F=\nabla\times\vec F$</p></div>
-      </div>
-    </div>
-    <div class="ammo-pane" data-p="b">
+    <div class="ammo-pane on" data-p="b">
       <div class="fxgrid">
         <div class="fx"><span class="tag">P.22</span><h4>CRAMER</h4><p>$x_j=\dfrac{\det A_j}{\det A}$（$\det A\neq0$）</p></div>
         <div class="fx blue"><span class="tag">P.21</span><h4>行列式展開</h4><p>$D=\sum_k(-1)^{j+k}a_{jk}M_{jk}$</p></div>
         <div class="fx red"><span class="tag">P.23</span><h4>反矩陣</h4><p>$[A\mid I]\to[I\mid A^{-1}]$；$A^{-1}=\dfrac{1}{\det A}[C_{jk}]^T$</p></div>
         <div class="fx"><span class="tag">P.20</span><h4>RANK</h4><p>$\mathrm{Rank}\,A^T=\mathrm{Rank}\,A$；唯一解 $\Leftrightarrow\mathrm{Rank}\,A=\mathrm{Rank}\,\hat A=n$</p></div>
-        <div class="fx blue"><span class="tag">P.17</span><h4>轉置</h4><p>$(AB)^T=B^TA^T$；對稱 $A^T=A$</p></div>
+        <div class="fx red"><span class="tag">P.18–19</span><h4>高斯消去</h4><p>化為上三角後回代；$p<m$ 出現 $0=\text{常數}$ ⇒ 無解</p></div>
         <div class="fx"><span class="tag">P.26</span><h4>特徵值</h4><p>$\det(A-\lambda I)=0$；$Ax=\lambda x$</p></div>
       </div>
     </div>
@@ -296,9 +273,9 @@ footer a{color:var(--acid)}
     <p>8 題，點選項看對錯。</p>
   </div>
   <div class="quiz" id="quizBox">
-    <div class="q" data-a="1"><div class="qt"><span>Q1</span>Green 定理中 $\iint_R(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y})dxdy$ 等於？</div><div class="opts"><button>$\oint_C(F_1dy+F_2dx)$</button><button>$\oint_C(F_1dx+F_2dy)$</button><button>$\iint_R(F_1+F_2)dA$</button><button>$\oint_C(F_2dx-F_1dy)$</button></div><div class="fb"></div></div>
-    <div class="q" data-a="1"><div class="qt"><span>Q2</span>球座標中 $z$ 等於？</div><div class="opts"><button>$r\sin\theta\sin\phi$</button><button>$r\cos\theta$</button><button>$r\cos\phi$</button><button>$r\sin\theta\cos\phi$</button></div><div class="fb"></div></div>
-    <div class="q" data-a="1"><div class="qt"><span>Q3</span>Stokes 定理是下列哪一個？</div><div class="opts"><button>$\iint_S\vec F\cdot\hat n\,dA=\iiint_T\mathrm{div}\vec F\,dV$</button><button>$\iint_S(\nabla\times\vec F)\cdot\hat n\,dA=\oint_C\vec F\cdot d\vec r$</button><button>$\iint_R(\ldots)dxdy=\oint_C(F_1dx+F_2dy)$</button><button>$\oint_C\vec F\cdot d\vec r=0$</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="qt"><span>Q1</span>化簡擴增矩陣後出現最後一列「$0\ 0\ -95\mid -190$」，代表？</div><div class="opts"><button>無解</button><button>有唯一解</button><button>無限多組解</button><button>Rank = 0</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="qt"><span>Q2</span>若 $\mathrm{Rank}\,A<\mathrm{Rank}\,\hat A$，則方程組？</div><div class="opts"><button>無限多組解</button><button>無解</button><button>唯一解</button><button>Rank 必為 n</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="qt"><span>Q3</span>矩陣 $A$ 為 $3\times4$ 增廣矩陣化簡後有 3 個非零列且 $\mathrm{Rank}\,A=\mathrm{Rank}\,\hat A=3<4$，解個數？</div><div class="opts"><button>唯一解</button><button>無限多組解</button><button>無解</button><button>不能判斷</button></div><div class="fb"></div></div>
     <div class="q" data-a="1"><div class="qt"><span>Q4</span>矩陣 $A$ 為 $2\times3$、$B$ 為 $3\times4$，$AB$ 是？</div><div class="opts"><button>$3\times3$</button><button>$2\times4$</button><button>$4\times2$</button><button>不能相乘</button></div><div class="fb"></div></div>
     <div class="q" data-a="1"><div class="qt"><span>Q5</span>$\det\begin{vmatrix}1&3&0\\2&6&4\\-1&0&2\end{vmatrix}$ 等於？</div><div class="opts"><button>12</button><button>−12</button><button>0</button><button>24</button></div><div class="fb"></div></div>
     <div class="q" data-a="1"><div class="qt"><span>Q6</span>$2x_1+5x_2=2,\ -4x_1+3x_2=-30$ 的解是？</div><div class="opts"><button>$x_1=2,\ x_2=-2$</button><button>$x_1=6,\ x_2=-2$</button><button>$x_1=-2,\ x_2=6$</button><button>$x_1=4,\ x_2=2$</button></div><div class="fb"></div></div>
@@ -311,43 +288,22 @@ footer a{color:var(--acid)}
 <section class="blk" id="plan">
   <div class="blk-head">
     <span class="blk-num mono">04</span>
-    <h2>衝刺時間表</h2>
-    <p>筆記先交，複習後補。</p>
+    <h2>衝刺順序</h2>
+    <p>從高斯往後，一天一單位。</p>
   </div>
-  <div class="deadline-box">
-    <div>
-      <h3>⏰ 上課筆記：紙本 12/18（五）15:00 截止</h3>
-      <p>交到 理 213A，逾時不收（iLearn 公告 12/14）。精簡版（例 1–53）抄寫約 5–6 小時，今晚＋明早務必完成。</p>
-    </div>
-    <div class="cd" id="noteCd2">--:--:--</div>
-  </div>
-  <div class="tl">
-    <div class="step"><b>NOW → 12/18 15:00</b><p>先抄完筆記（精簡版 P.1–34）並繳交。順便把講解與公式看一遍。</p></div>
-    <div class="step"><b>12/18 晚上</b><p>Unit A 向量積分 P.10–15：線積分 → Green → Gauss → Stokes 各做 2 題例題。</p></div>
-    <div class="step"><b>12/19</b><p>Unit B 矩陣 P.16–23：高斯消去、行列式、Cramer、反矩陣，手算一遍。</p></div>
-    <div class="step"><b>12/20 之後</b><p>Unit C ODE P.24–34：正合、積分因子、特徵值、二階 ODE、Euler；最後刷快問快答。</p></div>
+  <div class="tl" style="grid-template-columns:repeat(3,1fr)">
+    <div class="step"><b>STEP 1 · 矩陣後半</b><p>P.18–20：練高斯消去（係數化上三角 → 回代）、用「非零列數」判斷無解／唯一解／無限多解、Rank 的定義與 $\mathrm{Rank}\,A^T=\mathrm{Rank}\,A$。</p></div>
+    <div class="step"><b>STEP 2 · 行列式與反矩陣</b><p>P.21–23：3×3 行列式展開、Cramer 公式、行列式三個性質、$[A\mid I]\to[I\mid A^{-1}]$ 與伴隨矩陣公式。</p></div>
+    <div class="step"><b>STEP 3 · ODE 全段</b><p>P.24–34：exact 與積分因子 → 特徵值／對角化 → 一階線性公式 → Bernoulli → 二階 ODE、降階、常係數、Euler 方程式。</p></div>
   </div>
 </section>
 
 <footer class="mono">
-  <div>資料來源：iLearn 1151 工程數學(一) 公告（期中考試通知 11/2、上課筆記繳交事宜 12/14）</div>
-  <div><a href="https://ilearn.fcu.edu.tw/course/view.php?id=134779" target="_blank">iLearn 課程頁 ↗</a> · <a href="https://yuchen0614.github.io/engineering-math-notes/handwritten-brief/" target="_blank">筆記精簡版 ↗</a> · <a href="./legacy/" target="_blank">舊版網站 ↗</a></div>
+  <div>1151 工程數學(一) · 期末範圍：P.18 高斯消去法 → P.34（依上次期中考進度往後推算）</div>
+  <div><a href="https://ilearn.fcu.edu.tw/course/view.php?id=134779" target="_blank">iLearn 課程頁 ↗</a> · <a href="https://yuchen0614.github.io/engineering-math-notes/handwritten-brief/" target="_blank">筆記精簡版 ↗</a></div>
 </footer>
 
 <script>
-/* countdown to 12/18 15:00 */
-const deadline = new Date(2026,11,18,15,0,0).getTime();
-function tick(){
-  const now=Date.now(); let d=deadline-now;
-  if(d<0){ document.getElementById('clock').textContent='筆記已截止'; document.getElementById('noteCd').textContent='已截止'; document.getElementById('noteCd2').textContent='已截止'; return; }
-  const h=Math.floor(d/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
-  const t=(h<0?'0':h)+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-  document.getElementById('clock').textContent='筆記截止倒數 '+t;
-  document.getElementById('noteCd').textContent=t;
-  document.getElementById('noteCd2').textContent=t;
-}
-tick(); setInterval(tick,1000);
-
 /* scope checklist persistence */
 const boxes=[...document.querySelectorAll('.chk input')];
 const key='em1151_scope_v1';
