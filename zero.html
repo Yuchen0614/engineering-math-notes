@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工數期末 · 從零開始</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{--ink:#121212;--paper:#f1eee4;--acid:#d9ff3f;--blue:#2b3cff;--red:#ff3b2f;--pink:#ff9ecb;--sky:#b7e3ff;--shadow:5px 5px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.85;font-size:16px}
+.mono{font-family:"Space Grotesk",sans-serif}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:9;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:10px 22px;border-bottom:3px solid var(--ink);font-size:14px}
+.topbar a{color:var(--acid);font-weight:700;text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:34px 20px 90px}
+h1{font-weight:900;font-size:clamp(34px,6vw,58px);line-height:1.1;letter-spacing:-.02em;margin:25px 0 10px}
+h1 span{background:var(--acid);padding:0 8px;border:3px solid var(--ink);display:inline-block;transform:rotate(-1deg);box-shadow:var(--shadow)}
+.lead{font-size:16.5px;margin-bottom:18px}
+.toc{border:3px solid var(--ink);background:#fff;box-shadow:var(--shadow);padding:14px 20px;margin:20px 0 34px}
+.toc ol{padding-left:1.3em}
+.toc a{text-decoration:none;font-weight:700}
+.toc a:hover{color:var(--blue)}
+section.ch{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:22px 26px 26px;margin-bottom:26px}
+.ch-num{font-family:"Space Grotesk",sans-serif;font-weight:700;background:var(--ink);color:var(--acid);padding:2px 10px;font-size:13px}
+section.ch h2{font-size:clamp(23px,3.4vw,31px);font-weight:900;margin:10px 0 4px;letter-spacing:-.01em}
+.ch-sub{color:#555;font-size:14px;margin-bottom:14px}
+h3{font-size:19px;margin:22px 0 8px;padding-left:10px;border-left:5px solid var(--blue)}
+h3.red{border-color:var(--red)}
+h3.grn{border-color:#1a7f37}
+p{margin:8px 0}
+ul,ol{padding-left:1.5em;margin:8px 0}
+li{margin:4px 0}
+.box{border:2.5px solid var(--ink);background:var(--sky);padding:12px 16px;margin:12px 0;box-shadow:3px 3px 0 var(--ink)}
+.box.y{background:#fff3a8}
+.box.r{background:#ffd9d5}
+.box.g{background:#dfffcf}
+.box b.t{display:block;font-size:13px;letter-spacing:.08em;margin-bottom:4px;font-family:"Space Grotesk",sans-serif}
+.ex{border-left:5px solid var(--blue);background:#f4f7ff;padding:10px 16px;margin:10px 0}
+.ex .lab{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:11.5px;background:var(--blue);color:#fff;padding:1px 8px;margin-right:6px}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--acid);font-family:"Space Grotesk",sans-serif;font-weight:700;display:grid;place-items:center;font-size:14px}
+.warn{color:var(--red);font-weight:700}
+.do{border:2.5px dashed var(--ink);padding:10px 14px;margin:12px 0;background:#fffdf5}
+.do b.t{font-family:"Space Grotesk",sans-serif;font-size:12px;background:var(--red);color:#fff;padding:1px 8px;letter-spacing:.06em;margin-right:6px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}
+th,td{border:2px solid var(--ink);padding:6px 10px;text-align:left}
+th{background:var(--ink);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:13px}
+footer{text-align:center;font-size:12.5px;opacity:.7;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="topbar mono"><span>從零開始 · 1151 工數期末</span><a href="./">← 回期末作戰室</a></div>
+<div class="wrap">
+<h1>沒學過也能懂<br><span>工數期末速成</span></h1>
+<p class="lead">這份是給「幾乎沒基礎」的人看的：每一節都從「這在幹嘛」講起，再給步驟，再帶一題。配上小考四題（分離變數、exact、積分因子、特徵值），涵蓋期末範圍 P.18–P.34。</p>
+
+<div class="toc"><b class="mono">目錄</b>
+<ol>
+<li><a href="#c0">預備知識：微分、積分、偏微分（10 分鐘）</a></li>
+<li><a href="#c1">微分方程是什麼？分離變數與初值問題（Q1）</a></li>
+<li><a href="#c2">正合 differential equation（Q2）</a></li>
+<li><a href="#c3">積分因子：不 exact 怎麼辦（Q3）</a></li>
+<li><a href="#c4">矩陣從零：方程組、高斯消去、Rank、行列式、Cramer、反矩陣</a></li>
+<li><a href="#c5">特徵值、特徵向量、對角化（Q4）</a></li>
+<li><a href="#c6">二階 ODE、降階、Euler</a></li>
+<li><a href="#c7">考試不帶小抄：必背清單 + 作答策略</a></li>
+</ol></div>
+
+<!-- CH0 -->
+<section class="ch" id="c0">
+<span class="ch-num">CH 00</span>
+<h2>預備知識：微分、積分、偏微分</h2>
+<p class="ch-sub">不用學深，只要會「查表」和「把變數當常數」。</p>
+
+<h3>① 微分：看變化率</h3>
+<p>$\dfrac{dy}{dx}$ 就是「$y$ 對 $x$ 的變化率」。你只需要背熟下面這張表（考試會反覆用）：</p>
+<table>
+<tr><th>函數 $f(x)$</th><th>微分 $f'(x)$</th><th>白話</th></tr>
+<tr><td>$x^n$</td><td>$nx^{n-1}$</td><td>次方搬下來、次方減 1</td></tr>
+<tr><td>常數 $c$</td><td>$0$</td><td>常數不會變</td></tr>
+<tr><td>$\sin x$</td><td>$\cos x$</td><td>—</td></tr>
+<tr><td>$\cos x$</td><td>$-\sin x$</td><td>負號！</td></tr>
+<tr><td>$e^x$</td><td>$e^x$</td><td>不變</td></tr>
+<tr><td>$e^{ax}$</td><td>$ae^{ax}$</td><td>前面的係數要乘出來</td></tr>
+<tr><td>$\ln x$</td><td>$\dfrac1x$</td><td>—</td></tr>
+</table>
+<p>還有兩條規則：</p>
+<ul>
+<li><b>積的微分</b>（Q2 會用到）：$(uv)'=u'v+uv'$。<br>例：$(y\cos(xy))'$ 對 $x$ 就是 $\cos(xy)+y(-\sin(xy)\cdot y)$。</li>
+<li><b>連鎖律</b>：$\dfrac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$。<br>例：$\dfrac{d}{dx}e^{2y}=2y'\,e^{2y}$（對 $x$ 微，$y$ 是 $x$ 的函數）。</li>
+</ul>
+
+<h3>② 積分：微分的相反</h3>
+<table>
+<tr><th>要積的</th><th>結果</th></tr>
+<tr><td>$\int x^n dx$</td><td>$\dfrac{x^{n+1}}{n+1}+C$</td></tr>
+<tr><td>$\int \sin y\,dy$</td><td>$-\cos y+C$</td></tr>
+<tr><td>$\int \cos y\,dy$</td><td>$\sin y+C$</td></tr>
+<tr><td>$\int e^{ay} dy$</td><td>$\dfrac{e^{ay}}a+C$</td></tr>
+<tr><td>$\int \dfrac1y dy$</td><td>$\ln|y|+C$</td></tr>
+</table>
+<div class="box"><b class="t">重要觀念</b>不定積分一定要加 $C$（常數），因為常數微分是 0。</div>
+
+<h3>③ 偏微分 $\partial$：別的字母當常數</h3>
+<p>看到 $\dfrac{\partial}{\partial x}$（念「偏微 $x$」），就是「只對 $x$ 微，其他字母（像 $y$）當成數字」。<br>
+例：$f(x,y)=x^2y+e^{2y}$：</p>
+<ul>
+<li>$f_x=\dfrac{\partial f}{\partial x}=2xy$（$y$ 當常數；$e^{2y}$ 也是常數，微分=0）</li>
+<li>$f_y=\dfrac{\partial f}{\partial y}=x^2+2e^{2y}$</li>
+</ul>
+<div class="box y"><b class="t">全微分</b>如果 $u=u(x,y)$，則 $du=\dfrac{\partial u}{\partial x}dx+\dfrac{\partial u}{\partial y}dy=u_x\,dx+u_y\,dy$。<br>這就是後面 exact 方程的由來。</div>
+
+<div class="do"><b class="t">自測</b>求 $\dfrac{\partial}{\partial x}(e^{2y}-y\cos(xy))$。<br><b>答案：</b>$2e^{2y}$ 對 $x$ 是 0（不含 $x$）；$-y\cos(xy)$ 對 $x$ 微：$-y\cdot(-\sin(xy)\cdot y)=y^2\sin(xy)$。所以結果 $y^2\sin(xy)$。</div>
+</section>
+
+<!-- CH1 -->
+<section class="ch" id="c1">
+<span class="ch-num">CH 01</span>
+<h2>微分方程＆分離變數（小考 Q1）</h2>
+<p class="ch-sub">「有微分的方程式」叫微分方程 (differential equation)，簡稱 ODE。解它 ＝ 找出滿足方程的函數 $y(x)$。</p>
+
+<h3>什麼是解？</h3>
+<p>例：$y'=2x$，問什麼函數微分後是 $2x$？答案是 $y=x^2+C$。<b>加 $C$ 是因為 $(x^2+C)'=2x$ 不管 $C$ 是多少都對。</b></p>
+<div class="box"><b class="t">初值問題 (IVP)</b>如果有多個解，題目會再給一個條件（例如 $y(0)=\frac\pi2$），讓你算出 $C$ 是多少 —— 最後得到「唯一」的答案。</div>
+
+<h3>分離變數法（看到 $\frac{dy}{dx}=f(x)g(y)$ 就用）</h3>
+<ol class="steps">
+<li>把所有含 $y$ 的東西移到 $dy$ 同一邊、含 $x$ 的移到 $dx$ 邊（當成「分數」交叉相乘）。</li>
+<li>兩邊各自積分。</li>
+<li>如果有初始條件，代入求 $C$。</li>
+</ol>
+
+<h3 class="red">詳細解小考 Q1</h3>
+<div class="ex"><span class="lab">Q1</span>$(y+\sin y)\dfrac{dy}{dx}=\cos x$，$y(0)=\dfrac{\pi}{2}$</div>
+<ol class="steps">
+<li><b>分離。</b>把 $dx$ 乘過去、左邊整個 $(y+\sin y)$ 留在 $dy$ 旁：
+$$(y+\sin y)\,dy=\cos x\,dx$$（左邊只有 $y$、右邊只有 $x$，成功）</li>
+<li><b>兩邊積分。</b>
+$$\int(y+\sin y)dy=\int\cos x\,dx$$
+左邊逐項積：$\int y\,dy=\frac{y^2}{2}$；$\int\sin y\,dy=-\cos y$ → $\frac{y^2}{2}-\cos y$。<br>
+右邊：$\sin x$。<br>
+所以 $$\frac{y^2}{2}-\cos y=\sin x+C$$
+（右邊 $C$ 是一次的，寫哪邊不影響）</li>
+<li><b>代初值 $x=0,\ y=\frac\pi2$。</b>
+$\frac{(\pi/2)^2}{2}-\cos\frac\pi2=\sin0+C$ → $\frac{\pi^2}{8}-0=0+C$ → $C=\frac{\pi^2}{8}$。</li>
+<li><b>寫答案（隱式）：</b>
+$$\boxed{\ \frac{y^2}{2}-\cos y=\sin x+\frac{\pi^2}{8}\ }$$</li>
+</ol>
+<div class="box y"><b class="t">考試提醒</b>① 這題不用（也不能）硬解成 $y=$，留住隱式就好。② $\int\sin y\,dy=-\cos y$ 負號最常漏。③ 初值只影響 $C$。</div>
+
+<div class="do"><b class="t">練一題</b>$y'=3x^2 e^{-y},\ y(0)=0$。<br><b>解：</b>$e^y dy=3x^2 dx\Rightarrow e^y=x^3+C$；$x=0,y=0\Rightarrow1=C$；答 $e^y=x^3+1$（即 $y=\ln(x^3+1)$）。</div>
+</section>
+
+<!-- CH2 -->
+<section class="ch" id="c2">
+<span class="ch-num">CH 02</span>
+<h2>正合微分方程 exact（小考 Q2）</h2>
+<p class="ch-sub">形式：$M(x,y)\,dx+N(x,y)\,dy=0$。想法：它如果剛好是某個函數 $u(x,y)=C$ 的全微分，就「正合」。</p>
+
+<h3>為什麼 exact 條件是 $M_y=N_x$？</h3>
+<p>如果 $M\,dx+N\,dy$ 是全微分 $du=u_xdx+u_ydy$，那必然 $M=u_x,\ N=u_y$。<br>
+微兩次（先 $x$ 再 $y$，或先 $y$ 再 $x$ 結果一樣）：$M_y=u_{xy},\ N_x=u_{yx}$ ⇒ <b>$M_y=N_x$</b>。<br>
+反過來也成立，所以這就是檢查方法。</p>
+<div class="box r"><b class="t">別搞混</b>$M_y$ 是「$M$ 對 $y$ 偏微」；$N_x$ 是「$N$ 對 $x$ 偏微」。課本寫 $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$ 就是這個。</div>
+
+<h3>解題步驟</h3>
+<ol class="steps">
+<li>抓出 $M$、$N$。</li>
+<li>算 $M_y$、$N_x$，看是否相等。相等 → 進下一步。</li>
+<li>把 $M$ 對 $x$ 積分（$y$ 當常數），得到 $u=\int M\,dx+k(y)$。</li>
+<li>把 $u$ 對 $y$ 偏微，令它等於 $N$，求出 $k'(y)$ 再積分成 $k(y)$。</li>
+<li>答案 $u(x,y)=C$。</li>
+</ol>
+
+<h3 class="red">詳細解小考 Q2</h3>
+<div class="ex"><span class="lab">Q2</span>$[e^{2y}-y\cos(xy)]dx+[2xe^{2y}-x\cos(xy)+2y]dy=0$</div>
+<p>$M=e^{2y}-y\cos(xy)$，$N=2xe^{2y}-x\cos(xy)+2y$。</p>
+<ol class="steps">
+<li><b>算 $M_y$：</b>$e^{2y}\to2e^{2y}$；$-y\cos(xy)$ 用積的微分（$y$ 對 $y$ 微=1）：
+$-(1\cdot\cos(xy)+y\cdot(-\sin(xy)\cdot x))=-[\cos(xy)-xy\sin(xy)]$。<br>
+所以 $M_y=2e^{2y}-\cos(xy)+xy\sin(xy)$。</li>
+<li><b>算 $N_x$：</b>$2xe^{2y}\to2e^{2y}$；$-x\cos(xy)\to-[\cos(xy)+x(-\sin(xy)\cdot y)]=-[\cos(xy)-xy\sin(xy)]$；$2y\to0$。<br>
+所以 $N_x=2e^{2y}-\cos(xy)+xy\sin(xy)$。<br>相同 ⇒ <b>exact</b> ✓</li>
+<li><b>積 $M$：</b>
+$$u=\int[e^{2y}-y\cos(xy)]dx=xe^{2y}-\sin(xy)+k(y)$$
+（$\int -y\cos(xy)dx$：$y$ 是常數，$\int\cos(xy)dx=\frac{\sin(xy)}{y}$，乘 $-y$ 得 $-\sin(xy)$）</li>
+<li><b>對 $y$ 微：</b>$u_y=2xe^{2y}-x\cos(xy)+k'(y)$。<br>
+令 $u_y=N$：$k'(y)=2y\Rightarrow k=y^2$。</li>
+<li><b>答案：</b>$\boxed{\ xe^{2y}-\sin(xy)+y^2=C\ }$</li>
+</ol>
+<div class="box g"><b class="t">怎麼驗算</b>把你的答案 $u$ 做全微分：$u_x=M$、$u_y=N$ 都對就安心。</div>
+</section>
+
+<!-- CH3 -->
+<section class="ch" id="c3">
+<span class="ch-num">CH 03</span>
+<h2>積分因子 integrating factor（小考 Q3）</h2>
+<p class="ch-sub">如果驗出 $M_y\ne N_x$（不正合），就想辦法「整條式子乘上一個函數 μ」，讓它變成正合。</p>
+
+<h3>怎麼決定 μ 只含 $x$ 還是只含 $y$？</h3>
+<p>目標：乘 $\mu$ 之後要符合 $(\mu M)_y=(\mu N)_x$。</p>
+<ul>
+<li>若 $\mu=\mu(x)$：條件變成 $\mu M_y=\mu' N+\mu N_x$ ⇒ $\dfrac{\mu'}{\mu}=\dfrac{M_y-N_x}{N}=f(x)$。<br>
+若 $\frac{M_y-N_x}{N}$ <b>只含 $x$</b>，就用 $\mu(x)=e^{\int f(x)dx}$。</li>
+<li>若 $\mu=\mu(y)$：條件變成 $\mu' M+\mu M_y=\mu N_x$ ⇒ $\dfrac{\mu'}{\mu}=\dfrac{N_x-M_y}{M}=g(y)$。<br>
+若 $\frac{N_x-M_y}{M}$ <b>只含 $y$</b>，就用 $\mu(y)=e^{\int g(y)dy}$。</li>
+</ul>
+<div class="box"><b class="t">白話記法</b>先算 $N_x-M_y$。除以 $M$ 若只剩 $y$ → 用 μ(y)。除以 $N$ 若只剩 $x$ → 用 μ(x)。</div>
+
+<h3 class="red">詳細解小考 Q3</h3>
+<div class="ex"><span class="lab">Q3</span>$xy\,dx+(2x^2+3y^2-20)dy=0$</div>
+<ol class="steps">
+<li>$M=xy$，$N=2x^2+3y^2-20$。</li>
+<li>$M_y=x$；$N_x=4x$。不相等 → 不正合。</li>
+<li>$N_x-M_y=3x$。除 $M=xy$：$\dfrac{3x}{xy}=\dfrac3y$（只剩 $y$）⇒ 用 μ(y)。</li>
+<li>$\mu=e^{\int\frac3y dy}=e^{3\ln y}=y^3$。</li>
+<li><b>整條乘 $y^3$：</b>$xy^4dx+(2x^2y^3+3y^5-20y^3)dy=0$。<br>
+驗證：$M_y=4xy^3$；$N_x=4xy^3$ ✓（現在可以照 CH02 做了）</li>
+<li>$u=\int xy^4dx=\dfrac{x^2y^4}{2}+h(y)$。</li>
+<li>$u_y=2x^2y^3+h'(y)$，令 $=N$：$h'(y)=3y^5-20y^3$ → $h(y)=\dfrac{y^6}{2}-5y^4$。</li>
+<li><b>答案：</b>$\boxed{\ \dfrac{x^2y^4}{2}+\dfrac{y^6}{2}-5y^4=C\ }$（同乘 2：$x^2y^4+y^6-10y^4=C$ 也可以）</li>
+</ol>
+<div class="box y"><b class="t">易錯</b>μ 要乘「$dx$ 前的 $M$ 和 $dy$ 前的 $N$ 兩項」；乘完要再驗一次 exact，不然後面白做。</div>
+</section>
+
+<!-- CH4 -->
+<section class="ch" id="c4">
+<span class="ch-num">CH 04</span>
+<h2>矩陣從零</h2>
+<p class="ch-sub">矩陣＝把方程組的係數排成表格，方便有系統地消去。</p>
+
+<h3>① 寫出擴增矩陣</h3>
+<p>方程組 $\begin{cases}2x_1+5x_2=2\\-4x_1+3x_2=-30\end{cases}$ → 只抄係數與常數：$\left[\begin{array}{cc|c}2&5&2\\-4&3&-30\end{array}\right]$（豎線左邊是 $A$，右邊是 $B$）。</p>
+
+<h3>② 高斯消去法：把左下角變成 0</h3>
+<p>允許的三種列運算：① 某列乘常數 ② 兩列交換 ③ 一列加另一列的倍數（最常用）。</p>
+<ol class="steps">
+<li>第 2 列 + 2×第 1 列：$(-4,3,-30)+2(2,5,2)=(0,13,-26)$ → $\left[\begin{array}{cc|c}2&5&2\\0&13&-26\end{array}\right]$</li>
+<li>由最下面：$13x_2=-26\Rightarrow x_2=-2$</li>
+<li>代回第 1 列：$2x_1+5(-2)=2\Rightarrow 2x_1=12\Rightarrow x_1=6$</li>
+</ol>
+<p>三變數的題目（像筆記 P.18 電路例）：一次消一欄，直到上三角，再從最底列往上回代。</p>
+
+<h3>③ 解有幾組？看 Rank（非零列的數量）</h3>
+<table>
+<tr><th>化簡後最後一列長相</th><th>結論</th></tr>
+<tr><td>0 0 0 | 0（整列零）</td><td>無限多組解</td></tr>
+<tr><td>0 0 0 | 6（0＝6 矛盾）</td><td>無解</td></tr>
+<tr><td>非零列數＝未知數個數</td><td>唯一解</td></tr>
+</table>
+<div class="box"><b class="t">Rank 定義</b>$\mathrm{Rank}\,A$＝化簡後非零列數（也等於線性獨立列向量最大數）。$\mathrm{Rank}\,A=\mathrm{Rank}\,\hat A=n$ ⇒ 唯一解；$\mathrm{Rank}\,A<\mathrm{Rank}\,\hat A$ ⇒ 無解；兩者相等但 $<n$ ⇒ 無限多解。</div>
+
+<h3>④ 行列式 (determinant)</h3>
+<ul>
+<li>2×2：$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$（交叉相乘相減）。</li>
+<li>3×3：沿第一列展開，正負正：
+$$D=a\begin{vmatrix}e&f\\h&i\end{vmatrix}-b\begin{vmatrix}d&f\\g&i\end{vmatrix}+c\begin{vmatrix}d&e\\g&h\end{vmatrix}$$
+每個 2×2 再用 $ps-qr$。例 27 得 $-12$。</li>
+<li>$\det A=0$ ⇒ 沒有反矩陣、方程組不是唯一解。</li>
+</ul>
+
+<h3>⑤ Cramer 公式</h3>
+<p>解 $\begin{cases}a_{11}x_1+a_{12}x_2=b_1\\a_{21}x_1+a_{22}x_2=b_2\end{cases}$：$x_1=\dfrac{\begin{vmatrix}b_1&a_{12}\\b_2&a_{22}\end{vmatrix}}{\det A}$，$x_2=\dfrac{\begin{vmatrix}a_{11}&b_1\\a_{21}&b_2\end{vmatrix}}{\det A}$。分子就是把那一欄換成常數欄。</p>
+
+<h3>⑥ 反矩陣 $A^{-1}$</h3>
+<ul>
+<li>意義：$AA^{-1}=I$（單位矩陣，對角線 1）。</li>
+<li>2×2：$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$（對角互換、另兩個變號、除以 det）。</li>
+<li>3×3：寫 $[A\mid I]$，用列運算把左邊變成 $I$，右邊就是 $A^{-1}$（P.23 例 29）。</li>
+</ul>
+<div class="do"><b class="t">小練</b>$A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$，求 $A^{-1}$。<br><b>解：</b>$\det=4-6=-2$；互換→$\begin{bmatrix}4&2\\3&1\end{bmatrix}$；變號→$\begin{bmatrix}4&-2\\-3&1\end{bmatrix}$；除 $-2$→$\begin{bmatrix}-2&1\\1.5&-0.5\end{bmatrix}$。</div>
+</section>
+
+<!-- CH5 -->
+<section class="ch" id="c5">
+<span class="ch-num">CH 05</span>
+<h2>特徵值、特徵向量、對角化（小考 Q4）</h2>
+<p class="ch-sub">$Ax=\lambda x$ 的意思是：矩陣 $A$ 乘向量 $x$，剛好等於把 $x$ 自己放大 $\lambda$ 倍（方向不變）。$\lambda$ 叫 eigenvalue（特徵值），$x$ 叫 eigenvector（特徵向量）。</p>
+
+<h3>求 eigenvalue 的步驟</h3>
+<ol class="steps">
+<li>寫 $A-\lambda I$：<b>只有主對角線減 $\lambda$</b>，其他照抄。</li>
+<li>算 $\det(A-\lambda I)=0$ → 解 $\lambda$（這是高中二次／三次因式分解）。</li>
+</ol>
+<p>2×2 例（筆記例 34）：$A=\begin{bmatrix}-5&2\\2&-2\end{bmatrix}$ → $\begin{vmatrix}-5-\lambda&2\\2&-2-\lambda\end{vmatrix}=(-5-\lambda)(-2-\lambda)-4=\lambda^2+7\lambda+6=(\lambda+1)(\lambda+6)=0$ → $\lambda=-1,-6$。</p>
+
+<h3>求 eigenvector 的步驟</h3>
+<ol class="steps">
+<li>把某個 $\lambda$ 代回 $(A-\lambda I)x=0$。</li>
+<li>用高斯消去把矩陣化簡。</li>
+<li>解出關係式（例如 $x_1+2x_2-3x_3=0$），令自由變數為好算的數（0、1、−1），寫出 $x$。</li>
+</ol>
+<p>例 34 的 $\lambda=-1$：$(A+I)x=0\Rightarrow \begin{bmatrix}-4&2\\2&-1\end{bmatrix}x=0\Rightarrow -2x_1+x_2=0\Rightarrow x_2=2x_1$，取 $x_1=1\Rightarrow x=\begin{bmatrix}1\\2\end{bmatrix}$。</p>
+
+<h3 class="red">詳細解小考 Q4</h3>
+<div class="ex"><span class="lab">Q4</span>$A=\begin{bmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{bmatrix}$：求 (a) eigenvalue (b) eigenvector (c) 模態矩陣 P (d) $D=P^{-1}AP$</div>
+<p><b>(a) 特徵值。</b>寫 $A-\lambda I$：
+$$\begin{vmatrix}-2-\lambda&2&-3\\2&1-\lambda&-6\\-1&-2&-\lambda\end{vmatrix}=0$$
+沿第一列展開（就像 CH04 的 3×3），化簡得 $-\lambda^3-\lambda^2+21\lambda+45=0$，因式分解成 $-(\lambda-5)(\lambda+3)^2=0$。
+（驗算：trace $=-2+1+0=-1$，而 $5+(-3)+(-3)=-1$ ✓；det $=45=5\cdot9$ ✓）
+$$\lambda=5,\quad \lambda=-3\text{（重根，算兩次）}$$</p>
+<p><b>(b) 特徵向量。</b></p>
+<ul>
+<li>$\lambda=5$：$A-5I=\begin{bmatrix}-7&2&-3\\2&-4&-6\\-1&-2&-5\end{bmatrix}$，用列運算解 $(A-5I)x=0$ 得 $x=(1,2,-1)$（驗：$A(1,2,-1)=(5,10,-5)=5(1,2,-1)$ ✓）。</li>
+<li>$\lambda=-3$：$A+3I=\begin{bmatrix}1&2&-3\\2&4&-6\\-1&-2&3\end{bmatrix}$，三列化成同一式子 $x_1+2x_2-3x_3=0$。<br>
+只有一條限制、三個未知數 ⇒ 兩個自由變數：<br>
+令 $x_2=1,x_3=0\Rightarrow x_1=-2\Rightarrow (-2,1,0)$<br>
+令 $x_2=0,x_3=1\Rightarrow x_1=3\Rightarrow (3,0,1)$</li>
+</ul>
+<p><b>(c) 模態矩陣 P。</b>把三個特徵向量「當直行」排成矩陣（順序要跟 λ 對應）：
+$$P=\begin{bmatrix}1&-2&3\\2&1&0\\-1&0&1\end{bmatrix}\qquad\text{對應 }\lambda=5,-3,-3$$</p>
+<p><b>(d) 對角化矩陣 D。</b>公式 $D=P^{-1}AP$，但不用真的算 $P^{-1}$：D 就是「把對應的特徵值放對角線」：
+$$D=\begin{bmatrix}5&0&0\\0&-3&0\\0&0&-3\end{bmatrix}$$
+（驗算：$AP=PD$ 即可。）</p>
+<div class="box"><b class="t">名詞</b>模態矩陣（modal matrix）就是 P；對角化 $A=PDP^{-1}$；若 λ 重根但有足夠特徵向量（本例 3 個），就可對角化。</div>
+</section>
+
+<!-- CH6 -->
+<section class="ch" id="c6">
+<span class="ch-num">CH 06</span>
+<h2>二階 ODE、降階、Euler</h2>
+<p class="ch-sub">期末還會考課堂後半（P.28–P.34），基礎題先顧好。</p>
+
+<h3>① 一階線性公式（P.29）</h3>
+<p>$y'+p(x)y=r(x)$：算 $h=\int p\,dx$，代 $\boxed{y=e^{-h}\left[\int e^h r\,dx+C\right]}$。<br>
+小例：$y'+2y=6,\ y(0)=1$ → $h=2x$，$y=e^{-2x}[3e^{2x}+C]=3+Ce^{-2x}$，$y(0)=1\Rightarrow C=-2$。</p>
+
+<h3>② 常係數齊次 $y''+ay'+by=0$（P.32–33）</h3>
+<ol class="steps">
+<li>令 $y=e^{\lambda x}$，得到特徵方程 $\lambda^2+a\lambda+b=0$。</li>
+<li>看根：</li>
+</ol>
+<table>
+<tr><th>根</th><th>通解</th></tr>
+<tr><td>兩相異實根 $\lambda_1,\lambda_2$</td><td>$y=C_1e^{\lambda_1x}+C_2e^{\lambda_2x}$</td></tr>
+<tr><td>重根 $\lambda=-\frac a2$</td><td>$y=(C_1+C_2x)e^{\lambda x}$</td></tr>
+<tr><td>共軛複根 $-\frac a2\pm ki$</td><td>$y=e^{-\frac a2x}(A\cos kx+B\sin kx)$</td></tr>
+</table>
+<p>例 48：$y''+y'-2y=0$ → $(\lambda+2)(\lambda-1)=0$ → $y=C_1e^{-2x}+C_2e^x$。</p>
+
+<h3>③ 降階法（P.31–32）</h3>
+<p>已知一解 $y_1$，另一解 $y_2=uy_1$，代入後令 $v=u'$ 降成一階；公式 $y_2=y_1\displaystyle\int\frac{e^{-\int p\,dx}}{y_1^2}dx$。<br>
+例：$(x^2-x)y''-xy'+y=0$，$y_1=x$ → $y_2=x\ln|x|+1$。</p>
+
+<h3>④ Euler 方程式（P.33–34）</h3>
+<p>看到 $x^2y''+axy'+by=0$，令 $y=x^m$（$y'=mx^{m-1},y''=m(m-1)x^{m-2}$）→ 得 $m^2+(a-1)m+b=0$ → $y=C_1x^{m_1}+C_2x^{m_2}$。<br>
+例 53：$x^2y''+1.5xy'-0.5y=0$ → $m^2+0.5m-0.5=0$ → $m=-1,0.5$ → $y=C_1x^{-1}+C_2x^{0.5}$。</p>
+
+<h3>⑤ Bernoulli（P.30，略）</h3>
+<p>$y'+p y=q y^a$：令 $u=y^{1-a}$，化為一階線性再用公式。</p>
+</section>
+
+<!-- CH7 -->
+<section class="ch" id="c7">
+<span class="ch-num">CH 07</span>
+<h2>不帶小抄：必背清單 + 作答策略</h2>
+<h3>必背（默寫 3 次到不看也會）</h3>
+<ul>
+<li>exact 條件 $M_y=N_x$；$u=\int Mdx+k(y)$</li>
+<li>μ(x)、μ(y) 兩個公式</li>
+<li>3×3 行列式展開與 2×2 反矩陣公式</li>
+<li>特徵值：$\det(A-\lambda I)=0$；$D$ = 特徵值放對角線</li>
+<li>一階線性公式 $y=e^{-h}[\int e^h r\,dx+C]$</li>
+<li>$\lambda^2+a\lambda+b=0$ 三種根的三種通解</li>
+<li>Euler：$m^2+(a-1)m+b=0$</li>
+</ul>
+<h3>作答策略</h3>
+<ol>
+<li>先掃一遍題目，把 40% 小考同型題（分離變數、exact、IF、特徵值）先拿滿。</li>
+<li>每題寫出「題型名稱 + 第一步」再算，老師依過程給分。</li>
+<li>算完用驗算：exact 把 $u$ 做全微分；特徵值用 trace/det 檢查；反矩陣用 $AA^{-1}=I$。</li>
+<li>時間分配：小考同型 40%、矩陣 25%、二階 ODE 25%、檢查 10%。</li>
+</ol>
+</section>
+
+<footer>資料：1151 工程數學(一) 筆記 P.18–P.34、第二次小考題目與老師公告</footer>
+</div>
+</body>
+</html>
