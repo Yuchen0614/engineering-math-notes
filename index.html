@@ -156,6 +156,18 @@ footer a{color:var(--acid)}
 .tt-row span:last-child{font-family:"Space Grotesk",sans-serif;font-size:12px;opacity:.7;text-align:right}
 
 
+
+.alertbar{border:2.5px solid var(--ink);background:#fff7dc;padding:12px 16px;font-size:14px;margin-bottom:18px;box-shadow:4px 4px 0 var(--ink)}
+.q2grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.q2{border:2.5px solid var(--ink);background:#fff;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
+.qn{font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:700;background:var(--ink);color:var(--acid);padding:1px 8px}
+.q2 h4{font-size:17px;margin:8px 0 6px}
+.q2 .prob{background:#f4f7ff;border-left:3px solid var(--blue);padding:6px 10px;font-size:14.5px;margin:6px 0 8px}
+.q2 ol{padding-left:1.4em;font-size:14px;line-height:1.85}
+.q2 p{font-size:14px}
+.q2 .tip{margin-top:8px;font-size:12.8px;color:#7a5a00;border-top:1px dashed #ccc;padding-top:6px}
+@media(max-width:900px){.q2grid{grid-template-columns:1fr}}
+
 .learn{border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
 .learn-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
 .learn-tabs button{border:2px solid var(--ink);background:var(--paper);padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
@@ -209,14 +221,14 @@ footer a{color:var(--acid)}
 <div class="topbar mono">
   <div class="brand"><span class="dot"></span> EM·FINAL//1151 <small>工數期末作戰室</small></div>
   <nav class="tabs">
-    <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#method">學習法</a><a href="#learn">教學</a><a href="#drill">練功</a><a href="#quiz">快問快答</a><a href="#plan">衝刺順序</a>
+    <a href="#scope">範圍</a><a href="#ammo">公式</a><a href="#method">學習法</a><a href="#learn">教學</a><a href="#drill">練功</a><a href="#quiz2">小考解題</a><a href="#quiz">快問快答</a><a href="#plan">衝刺順序</a>
   </nav>
   <div class="clock">範圍：P.18 高斯消去法 → P.34</div>
 </div>
 
 <div class="ticker mono"><div class="ticker-track" id="ticker">
-  <span>期末範圍：高斯消去法 P.18 → P.34</span><span>上次期中考考到高斯消去法</span><span>所以這次從高斯「往後」考</span><span>解的存在與唯一 × Rank × 行列式 × Cramer × 反矩陣 × 特徵值 × ODE</span><span>P.1–P.17 不在範圍（安心跳過）</span>
-  <span>期末範圍：高斯消去法 P.18 → P.34</span><span>上次期中考考到高斯消去法</span><span>所以這次從高斯「往後」考</span><span>解的存在與唯一 × Rank × 行列式 × Cramer × 反矩陣 × 特徵值 × ODE</span><span>P.1–P.17 不在範圍（安心跳過）</span>
+  <span>期末範圍：高斯消去法 P.18 → P.34</span><span>上次期中考考到高斯消去法</span><span>所以這次從高斯「往後」考</span><span>解的存在與唯一 × Rank × 行列式 × Cramer × 反矩陣 × 特徵值 × ODE</span><span>40% 考題＝第二次小考同型</span><span>不開放小抄、課本、電子產品</span><span>P.1–P.17 不在範圍（安心跳過）</span>
+  <span>期末範圍：高斯消去法 P.18 → P.34</span><span>上次期中考考到高斯消去法</span><span>所以這次從高斯「往後」考</span><span>解的存在與唯一 × Rank × 行列式 × Cramer × 反矩陣 × 特徵值 × ODE</span><span>40% 考題＝第二次小考同型</span><span>不開放小抄、課本、電子產品</span><span>P.1–P.17 不在範圍（安心跳過）</span>
 </div></div>
 
 <header class="hero">
@@ -225,7 +237,7 @@ footer a{color:var(--acid)}
     <div>
       <span class="kicker mono">1151 工程數學(一) 光電二乙 · 期末複習</span>
       <h1 class="big"><span class="out">工數</span><br>期末<span class="hl">範圍</span></h1>
-      <p class="hero-desc">上次期中考只考到<b>高斯消去法</b>，所以這次期末就是<b>從高斯往後考</b>：解的存在與唯一、Rank、行列式、Cramer、反矩陣、特徵值、對角化，一路到 ODE（P.18 → P.34）。P.1–P.17 不用看。</p>
+      <p class="hero-desc">範圍是<b>期中考之後到本週進度</b>（P.18 高斯消去法 → P.34），而且老師說 <b>40% 考題跟第二次小考同型</b>（可分離 ODE、exact、積分因子、特徵值／對角化）。期末<b>不能帶小抄、課本、電子產品</b>，公式要背熟。P.1–P.17 不用看。</p>
       <div class="hero-actions">
         <a class="btn" href="#scope">看範圍地圖 →</a>
         <a class="btn alt" href="#plan">衝刺順序</a>
@@ -306,7 +318,9 @@ footer a{color:var(--acid)}
     </div>
     <div class="ammo-pane" data-p="c">
       <div class="fxgrid">
+        <div class="fx red"><span class="tag">小考 Q1</span><h4>分離變數</h4><p>$g(y)dy=f(x)dx$ 兩邊積分；初值代入求 $C$</p></div>
         <div class="fx"><span class="tag">P.24</span><h4>EXACT</h4><p>$\dfrac{\partial M}{\partial y}=\dfrac{\partial N}{\partial x}\ \Rightarrow\ u=\int M\,dx+k(y)$</p></div>
+        <div class="fx red"><span class="tag">小考 Q3</span><h4>積分因子 μ(y)</h4><p>$\dfrac{N_x-M_y}{M}=g(y)\Rightarrow \mu=e^{\int g(y)dy}$；$\frac{M_y-N_x}{N}=f(x)\Rightarrow\mu=e^{\int f dx}$</p></div>
         <div class="fx blue"><span class="tag">P.29</span><h4>一階線性</h4><p>$y'+p(x)y=r(x)$：$y=e^{-h}\!\left[\int e^h r\,dx+C\right]$，$h=\int p\,dx$</p></div>
         <div class="fx"><span class="tag">P.30</span><h4>BERNOULLI</h4><p>$y'+py=qy^a$，令 $u=y^{1-a}$ 化為線性</p></div>
         <div class="fx red"><span class="tag">P.32–33</span><h4>常係數二階</h4><p>$\lambda^2+a\lambda+b=0$；共軛複根 $y=e^{-\frac a2x}(A\cos kx+B\sin kx)$</p></div>
@@ -420,6 +434,80 @@ footer a{color:var(--acid)}
     <div class="drill-steps" id="drillSteps"></div>
     <div class="drill-score mono" id="drillScore">本回合：0 題　✓ 0　✗ 0　連續正確 0</div>
   </div>
+</section>
+
+
+<section class="blk" id="quiz2">
+  <div class="blk-head">
+    <span class="blk-num mono">★</span>
+    <h2>第二次小考 4 題詳解</h2>
+    <p>老師說 40% 考題跟這次小考同類型 → 這 4 型一定要會。</p>
+  </div>
+  <div class="alertbar"><b>老師公告重點</b> ① 期末不開放 A4 小抄、課本、電子產品（要背公式）　② 範圍：期中考後 → 本週進度（P.18 高斯消去 → P.34）　③ 40% 考題與第二次小考同類型</div>
+
+  <div class="q2grid">
+    <article class="q2">
+      <span class="qn">Q1 · 20%</span>
+      <h4>分離變數＋初值問題</h4>
+      <p class="prob">$(y+\sin y)\dfrac{dy}{dx}=\cos x,\quad y(0)=\dfrac{\pi}{2}$</p>
+      <p><b>在考什麼：</b>所有含 $y$ 的都搬到 $dy$ 邊、含 $x$ 的搬到 $dx$ 邊，兩邊積分，再代初始條件求 $C$。</p>
+      <ol>
+        <li>分離：$(y+\sin y)\,dy=\cos x\,dx$</li>
+        <li>積分：$\displaystyle\int(y+\sin y)dy=\int\cos x\,dx$<br>$\dfrac{y^2}{2}-\cos y=\sin x+C$</li>
+        <li>代 $x=0,\ y=\frac\pi2$：$\dfrac{\pi^2}{8}-0=0+C\Rightarrow C=\dfrac{\pi^2}{8}$</li>
+        <li>答案（隱式）：$\dfrac{y^2}{2}-\cos y=\sin x+\dfrac{\pi^2}{8}$</li>
+      </ol>
+      <p class="tip">考場提醒：$\int\sin y\,dy=-\cos y$，負號別漏；這類答案可以不化成 $y=$。</p>
+    </article>
+
+    <article class="q2">
+      <span class="qn">Q2 · 20%</span>
+      <h4>正合微分方程 (exact)</h4>
+      <p class="prob">$[e^{2y}-y\cos(xy)]dx+[2xe^{2y}-x\cos(xy)+2y]dy=0$</p>
+      <p><b>在考什麼：</b>先驗 $\partial M/\partial y=\partial N/\partial x$；成立 → 積分 $M$ 再對 $y$ 微一次補上缺的項。</p>
+      <ol>
+        <li>$M=e^{2y}-y\cos(xy)$，$M_y=2e^{2y}-[\cos(xy)-xy\sin(xy)]$</li>
+        <li>$N=2xe^{2y}-x\cos(xy)+2y$，$N_x=2e^{2y}-[\cos(xy)-xy\sin(xy)]$</li>
+        <li>$M_y=N_x$ ⇒ exact</li>
+        <li>$u=\int M\,dx=xe^{2y}-\sin(xy)+k(y)$</li>
+        <li>$u_y=2xe^{2y}-x\cos(xy)+k'(y)=N\Rightarrow k'(y)=2y\Rightarrow k=y^2$</li>
+        <li>答案：$xe^{2y}-\sin(xy)+y^2=C$</li>
+      </ol>
+      <p class="tip">$\int\cos(xy)dx=\frac{\sin(xy)}{y}$，題目已配好 $y$ 係數；微 $x\cos(xy)$ 時要乘 $xy\sin(xy)$。</p>
+    </article>
+
+    <article class="q2">
+      <span class="qn">Q3 · 20%</span>
+      <h4>非正合 → 找積分因子 μ(y)</h4>
+      <p class="prob">$xy\,dx+(2x^2+3y^2-20)dy=0$</p>
+      <p><b>在考什麼：</b>驗 exact 不成立，看 $\dfrac{N_x-M_y}{M}$ 是不是只含 $y$；是 → $\mu(y)=e^{\int g(y)dy}$。</p>
+      <ol>
+        <li>$M=xy,\ N=2x^2+3y^2-20$：$M_y=x,\ N_x=4x$，不相等</li>
+        <li>$\dfrac{N_x-M_y}{M}=\dfrac{4x-x}{xy}=\dfrac{3}{y}$（只含 $y$ ⇒ 用 $\mu(y)$）</li>
+        <li>$\dfrac{\mu'}{\mu}=\dfrac3y\Rightarrow \ln\mu=3\ln y\Rightarrow \mu=y^3$</li>
+        <li>乘入：$xy^4dx+(2x^2y^3+3y^5-20y^3)dy=0$（驗 $M_y=4xy^3=N_x$ ✓）</li>
+        <li>$u=\int xy^4dx=\dfrac{x^2y^4}{2}+h(y)$</li>
+        <li>$u_y=2x^2y^3+h'(y)\Rightarrow h'=3y^5-20y^3\Rightarrow h=\dfrac{y^6}{2}-5y^4$</li>
+        <li>答案：$\dfrac{x^2y^4}{2}+\dfrac{y^6}{2}-5y^4=C$</li>
+      </ol>
+      <p class="tip">若是 $\frac{M_y-N_x}{N}$ 只含 $x$，就用 $\mu(x)$；兩種公式要分清楚（見 P.25 推導）。</p>
+    </article>
+
+    <article class="q2">
+      <span class="qn">Q4 · 65%</span>
+      <h4>特徵值 → 特徵向量 → 模態矩陣 → 對角化</h4>
+      <p class="prob">$A=\begin{bmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{bmatrix}$，(a) eigenvalue (b) eigenvectors (c) 模態矩陣 P (d) $D=P^{-1}AP$</p>
+      <p><b>在考什麼：</b>這是筆記 P.26–27 的原矩陣！四個小題是一條龍。</p>
+      <ol>
+        <li>(a) $\det(A-\lambda I)=-\lambda^3-\lambda^2+21\lambda+45=(\lambda-5)(\lambda+3)^2=0$<br>$\lambda=5$（單根）、$\lambda=-3$（重根 2 次）</li>
+        <li>(b) $\lambda=5$：$A-5I=\begin{bmatrix}-7&2&-3\\2&-4&-6\\-1&-2&-5\end{bmatrix}$ 消去得 $x=\begin{bmatrix}1\\2\\-1\end{bmatrix}$<br>$\lambda=-3$：$A+3I=\begin{bmatrix}1&2&-3\\2&4&-6\\-1&-2&3\end{bmatrix}\Rightarrow x_1+2x_2-3x_3=0$<br>取 $x_2=1,x_3=0\Rightarrow\begin{bmatrix}-2\\1\\0\end{bmatrix}$；取 $x_2=0,x_3=1\Rightarrow\begin{bmatrix}3\\0\\1\end{bmatrix}$</li>
+        <li>(c) 模態矩陣＝特徵向量當行排好：$P=\begin{bmatrix}1&-2&3\\2&1&0\\-1&0&1\end{bmatrix}$</li>
+        <li>(d) 對角矩陣就是特徵值放對角線（順序對應 P 的行）：$D=P^{-1}AP=\begin{bmatrix}5&0&0\\0&-3&0\\0&0&-3\end{bmatrix}$</li>
+      </ol>
+      <p class="tip">驗證：$AP=PD$ 比算 $P^{-1}$ 快；特徵向量可任意乘常數，答對就好。</p>
+    </article>
+  </div>
+  <div class="alertbar" style="background:#e9f7ea;border-color:#1a7f37"><b>期末高機率變形題</b> ① 可分離 ODE 改初值 → 照 Q1 步驟 ② exact 改係數 → 先驗 $M_y=N_x$ ③ 非正合改 $\mu(x)$ 或 $\mu(y)$ → 先試係數比 ④ 特徵值／對角化 → 矩陣可能換成 2×2（例 34）或重根 3×3（例 36–38）</div>
 </section>
 
 <section class="blk" id="quiz">
